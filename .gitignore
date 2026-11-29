@@ -3,3 +3,6 @@
 .tools
 public
 .hugo_build.lock
+/cook/refs/
+/cook/stills/
+/cook/compare/

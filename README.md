@@ -6,6 +6,8 @@ The site is built with [Hugo](https://gohugo.io/) and the [PaperMod](https://adi
 
 ## Development
 
+Use Hugo extended 0.166.0, matching the Netlify build.
+
 Run a local preview:
 
 ```powershell
@@ -17,6 +19,20 @@ Run a production build:
 ```powershell
 hugo --gc --minify --enableGitInfo
 ```
+
+Verify the homepage against a separate production build, including links, feeds, and the existing SEO and support checks:
+
+```powershell
+./tests/verify-landing.ps1
+# Or use Hugo from PATH:
+./tests/verify-landing.ps1 -Hugo hugo
+```
+
+This writes to the ignored `.tools/landing-production` directory, so a running local preview cannot overwrite the output being checked.
+
+Homepage copy, tools, and selected articles live in `data/home.yml`. Selected articles must already be published; Hugo reports an error if a selected source is missing or a draft. The homepage has its own layout and stylesheet, while articles and archives retain PaperMod.
+
+The homepage uses self-hosted [DM Sans](https://fonts.google.com/specimen/DM+Sans) and [Caveat](https://fonts.google.com/specimen/Caveat), distributed under the SIL Open Font License. The font files and licenses are in `static/fonts/`. The interface illustration is original SVG code. Existing writing and site content retain the rights below.
 
 ## Rights
 

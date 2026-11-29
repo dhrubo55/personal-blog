@@ -1,0 +1,42 @@
+{{- $pages := where site.RegularPages "Section" "posts" -}}
+{{- $paginator := .Paginate $pages -}}
+<!DOCTYPE html>
+<html lang="{{ .Language.Lang }}" dir="{{ .Language.Direction | default "ltr" }}" data-theme="{{ site.Params.defaultTheme | default "auto" }}">
+<head>
+  {{ partial "head.html" . }}
+  {{ if eq $paginator.PageNumber 1 }}
+    {{ $style := resources.Get "css/landing.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+    <link rel="preload" href="{{ "fonts/dm-sans-regular.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="{{ "fonts/dm-sans-bold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="{{ "fonts/caveat-semibold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
+  {{ end }}
+</head>
+{{ if eq $paginator.PageNumber 1 }}
+<body class="landing" id="top">
+  {{ partial "landing-content.html" . }}
+  {{ $script := resources.Get "js/landing.js" | minify | fingerprint }}
+  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+</body>
+{{ else }}
+<body class="list" id="top">
+  {{ partial "header.html" . }}
+  <main class="main">
+    <header class="page-header"><h1>Writing</h1><p>Notes and investigations from across the stack.</p></header>
+    {{ range $paginator.Pages }}
+      <article class="post-entry">
+        <header class="entry-header"><h2>{{ .Title }}</h2></header>
+        <div class="entry-content"><p>{{ .Summary | plainify | htmlUnescape }}</p></div>
+        <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
+        <a class="entry-link" href="{{ .RelPermalink }}" aria-label="{{ .Title }}"></a>
+      </article>
+    {{ end }}
+    <footer class="page-footer"><nav class="pagination" aria-label="Writing pagination">
+      {{ with $paginator.Prev }}<a class="prev" href="{{ .URL }}">Previous page</a>{{ end }}
+      {{ with $paginator.Next }}<a class="next" href="{{ .URL }}">Next page</a>{{ end }}
+    </nav></footer>
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+{{ end }}
+</html>
