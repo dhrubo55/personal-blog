@@ -1,6 +1,7 @@
 {
   "$schema": "https://unpkg.com/wrangler@4.152.0/config-schema.json",
-  "name": "mohibul",
+  "name": "mohibulsblog",
+  "account_id": "69ad18d83f8843d5f8aa3f4473ce1482",
   "compatibility_date": "2026-10-23",
   "pages_build_output_dir": "./public"
 }

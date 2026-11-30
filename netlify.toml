@@ -6,6 +6,19 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Publish these redirects only after mohibul.me is serving the site on Cloudflare.
+[[redirects]]
+  from = "https://mohibulsblog.netlify.app/*"
+  to = "https://mohibul.me/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://mohibulsblog.netlify.app/*"
+  to = "https://mohibul.me/:splat"
+  status = 301
+  force = true
+
 # Post Processing Settings
 [build.processing]
   skip_processing = false

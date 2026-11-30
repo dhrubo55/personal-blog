@@ -2,7 +2,7 @@
 
 Personal website and writing archive for Mohibul Hassan Chowdhury.
 
-The site is built with [Hugo](https://gohugo.io/) and the [PaperMod](https://adityatelange.github.io/hugo-PaperMod/) theme, then deployed to [Cloudflare Pages](https://mohibul.pages.dev/).
+The site is built with [Hugo](https://gohugo.io/) and the [PaperMod](https://adityatelange.github.io/hugo-PaperMod/) theme, then deployed to Cloudflare Pages. Its configured production domain is [mohibul.me](https://mohibul.me/).
 
 ## Development
 
@@ -23,28 +23,50 @@ npm run build
 
 ## Cloudflare Pages deployment
 
-Install Hugo Extended and Node.js, then sign in to Cloudflare:
+Production runs in the `mohibulsblog` Pages project in Cloudflare account
+`69ad18d83f8843d5f8aa3f4473ce1482`. Its apex domain, `mohibul.me`, points to
+`mohibulsblog.pages.dev` and has SSL enabled.
+
+The project builds pushes to `master` automatically with:
+
+- Build command: `hugo --gc --minify --enableGitInfo`
+- Output directory: `public`
+- Production variables: `HUGO_VERSION=0.166.0` and `HUGO_BASEURL=https://mohibul.me/`
+
+The migration preserved the former Netlify release, commit
+`f5529261ff355b3fedb62c75c4b1ef747e0da9ec`, including its article-list homepage.
+This checkout contains newer design and Markdown features. Promote those to
+`master` only when they are intended for production.
+
+For a reviewed manual deployment from this checkout, install Hugo Extended
+and Node.js, then sign in to the Cloudflare account above:
 
 ```powershell
 npx --yes wrangler@4.152.0 login
 ```
 
-The homepage is `https://mohibul.pages.dev/`, configured as `baseURL` in
+The homepage is `https://mohibul.me/`, configured as `baseURL` in
 `config.yml`. The writing archive is at `/blog/`. Build and deploy with:
 
 ```powershell
 npm run build
-npx --yes wrangler@4.152.0 pages deploy public --project-name mohibul --branch main
+npx --yes wrangler@4.152.0 pages deploy public --project-name mohibulsblog --branch master
 ```
 
-Wrangler uploads `public/` as static assets to the existing `mohibul` Pages
+Wrangler uploads `public/` as static assets to the existing `mohibulsblog` Pages
 project. The deployment uses the free Pages plan and serves the site's custom
-404 page for unknown URLs. Builds and uploads run locally; Git pushes do not
-automatically deploy this Direct Upload project.
+404 page for unknown URLs.
 
-You can also deploy through the Cloudflare dashboard. Zip the contents of
-`public/` with `index.html` at the archive root, open the `mohibul` Pages project,
-choose **Create deployment**, upload the ZIP, and deploy to production.
+Netlify now hosts only permanent redirects from `mohibulsblog.netlify.app`
+to `https://mohibul.me/`, preserving paths and query parameters. HTTP first
+upgrades to HTTPS on Netlify, then redirects to the new domain. Its repository
+is disconnected and the published redirect deployment is locked. Keep that
+Netlify project active so existing links continue to work. The equivalent
+rules are retained in `netlify.toml`.
+
+Migration evidence and the prepared upload packages are saved locally in
+`.tools/domain-migration/`. Cloudflare Registrar still requires verification
+of the domain's contact email at `mohibulhassan100@gmail.com`.
 
 To preview Cloudflare's routing locally:
 
@@ -62,6 +84,10 @@ Remove-Item Env:HUGO_BASEURL
 
 ## Markdown and AI discovery
 
+This section describes the newer build in this checkout. Production remains
+on the release preserved during the domain migration until these changes
+are promoted to `master`.
+
 `npm run build` runs Hugo in an ignored staging directory, generates Markdown
 from the same page sources, verifies route coverage, and copies the completed
 site to `public/`. It replaces the previous generated `public/` directory.
@@ -78,8 +104,8 @@ when its explicit `Accept: text/markdown` quality is higher than HTML, or
 through `/api/md/<path>`. Missing Accept headers, wildcards, and equal quality
 values retain HTML. `/api/md/_catalog` lists every eligible route.
 Raw `hugo server` previews the writing and layout; use `wrangler pages dev`
-after `npm run build` to test the HTTP behavior. The legacy Netlify workflow
-generates static alternates but does not execute the Cloudflare Worker.
+after `npm run build` to test the HTTP behavior. Netlify's published deployment
+serves only the redirects to `mohibul.me`.
 Restart the Wrangler preview after rebuilding. The verifier compares the
 live catalog's build identity with the generated artifact and rejects stale
 Worker processes.
