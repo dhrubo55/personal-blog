@@ -33,6 +33,18 @@
      crossorigin="anonymous"></script>
 {{- end }}
 
+{{- if .IsHome }}
+{{- /* Home landing page: handwriting fonts from Google Fonts and the page stylesheet. */}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Shantell+Sans:wght@400;500&family=Sedgwick+Ave&display=swap">
+{{- with resources.Get "css/pages/landing.css" }}
+{{- with . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{- end }}
+{{- end }}
+
 {{- if .Params.supportStyles }}
 {{- with resources.Get "css/pages/support.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">

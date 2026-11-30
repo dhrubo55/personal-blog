@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hugo-site",
+      "runtimeExecutable": "C:\\Users\\mohibul\\Documents\\projects\\personal-blog\\.tools\\hugo-0.146.7\\hugo.exe",
+      "runtimeArgs": ["server", "--renderToMemory", "--port", "1414", "--bind", "127.0.0.1", "--disableFastRender", "--cacheDir", "C:\\Users\\mohibul\\Documents\\projects\\personal-blog\\.tools\\hugo-cache"],
+      "port": 1414
+    },
+    {
+      "name": "hugo-landing",
+      "runtimeExecutable": "C:\\Users\\mohibul\\Documents\\projects\\personal-blog\\.tools\\hugo-0.146.7\\hugo.exe",
+      "runtimeArgs": ["server", "--renderToMemory", "--port", "1515", "--bind", "127.0.0.1", "--disableFastRender", "--baseURL", "http://127.0.0.1:1515/", "--cacheDir", "C:\\Users\\mohibul\\Documents\\projects\\personal-blog\\.tools\\hugo-cache"],
+      "port": 1515
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{{- /* Home page, page 1. Copy lives in data/landing.yml. */ -}}
+{{- $d := site.Data.landing -}}
+{{- $h := $d.hero -}}
+<div class="landing">
+<svg class="lp-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="lp-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="lp-wobble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="1" seed="3" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="2.8" result="ink"/><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="1" seed="17" result="n2"/><feDisplacementMap in="SourceGraphic" in2="n2" scale="4.6" result="pass"/><feOffset in="pass" dx="1.4" dy="-1.1" result="moved"/><feComponentTransfer in="moved" result="faint"><feFuncA type="linear" slope="0.6"/></feComponentTransfer><feMerge><feMergeNode in="faint"/><feMergeNode in="ink"/></feMerge></filter></svg>
+
+<section class="lp-hero" aria-labelledby="lp-name">
+  <div class="lp-wrap lp-hero__grid">
+    {{ partial "landing/decor.html" (dict "at" "hero" "items" (slice "spark" "plug" "wave" "gear" "spark" "headset" "squiggle" "procs")) }}
+    <div class="lp-hero__text">
+      <div class="lp-namewrap">
+        <h1 id="lp-name" class="lp-name">
+          <span class="lp-name__line">{{ index $h.name 0 }}</span>
+          <span class="lp-name__line lp-name__last">{{ index $h.name 1 }}{{ partial "landing/mark.html" (dict "name" "swoosh" "class" "lp-swoosh draw") }}</span>
+        </h1>
+      </div>
+      <p class="lp-role">{{ $h.role | markdownify }}</p>
+      <p class="lp-lead">{{ $h.lead | markdownify }}</p>
+    </div>
+    <figure class="lp-flow" aria-label="Recent work: calls go to Gemini on Google Cloud and come back as transcripts and insights">
+      <figcaption class="hand">lately:</figcaption>
+      <ol class="lp-flow__steps">
+        {{- range $i, $s := $h.flow }}
+        {{- if $i }}<li class="lp-flow__arrow" aria-hidden="true">{{ partial "landing/mark.html" (dict "name" "down" "class" "draw") }}</li>{{ end }}
+        <li class="lp-flow__step lp-flow__step--{{ $s.doodle }}">{{ partial "landing/doodle.html" $s.doodle }}<span class="hand">{{ $s.label }}</span></li>
+        {{- end }}
+      </ol>
+    </figure>
+  </div>
+</section>
+
+{{- with $d.about }}
+<section class="lp-section lp-about" id="about-me" aria-labelledby="lp-about-title">
+  <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "about" "items" (slice "key" "procs" "wave" "spark" "plug" "database" "logs")) }}
+    <header class="lp-head reveal">
+      <h2 id="lp-about-title">{{ .title }}</h2>
+      {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
+    </header>
+    <div class="lp-about__grid">
+      <div class="lp-prose reveal">
+        {{- range .body }}<p>{{ . | markdownify }}</p>{{ end }}
+        {{- with .more }}<p class="lp-more"><a class="lp-cta" href="{{ .url }}">{{ .text }}</a></p>{{ end }}
+      </div>
+      {{- with .states }}
+      <figure class="lp-states reveal" aria-hidden="true">
+        <svg class="lp-states__svg" viewBox="0 0 220 170" focusable="false">
+          <g class="lp-states__node lp-states__node--a"><ellipse pathLength="1" cx="46" cy="44" rx="31" ry="27" transform="rotate(-6 46 44)"/><path pathLength="1" d="M70.2 27.4c4.6 4.4 6.8 9.6 6.4 15.8"/><text x="46" y="50">{{ index .labels 0 }}</text></g>
+          <g class="lp-states__node lp-states__node--b"><ellipse pathLength="1" cx="174" cy="44" rx="35" ry="27" transform="rotate(5 174 44)"/><path pathLength="1" d="M146.6 26.2c-3.4 3.2-5.4 7.4-5.6 12.2"/><text x="174" y="50">{{ index .labels 1 }}</text></g>
+          <g class="lp-states__node lp-states__node--c"><ellipse pathLength="1" cx="110" cy="128" rx="37" ry="27" transform="rotate(-3 110 128)"/><path pathLength="1" d="M141.4 114.2c3.6 3.8 5.4 8.4 5 13.6"/><text x="110" y="134">{{ index .labels 2 }}</text></g>
+          <g class="lp-states__edges"><path pathLength="1" d="M80 34c20-12 42-13 58-4"/><path pathLength="1" d="M132.9 21.4 138 30l-10 .2"/><path pathLength="1" d="M168 74c-4 14-12 24-26 32"/><path pathLength="1" d="M152 106.4 142 106l5.2-8.6"/><path pathLength="1" d="M73 124c-18-6-28-20-29-44"/><path pathLength="1" d="M39.6 89.2 44 80l5.8 8.4"/></g>
+        </svg>
+        <figcaption class="hand">{{ .note }}</figcaption>
+      </figure>
+      {{- end }}
+    </div>
+    <div class="lp-tools reveal">
+      <p class="lp-tools__title">{{ .tools_title }}</p>
+      <ol class="lp-stack">
+        {{- range .tools }}
+        <li class="lp-layer">
+          <span class="lp-layer__label hand">{{ .group }}</span>
+          <ul class="lp-layer__items">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with $d.work }}
+<section class="lp-section lp-work" id="work" aria-labelledby="lp-work-title">
+  <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "work" "items" (slice "check" "squiggle" "spark" "wave" "key" "squiggle")) }}
+    <header class="lp-head reveal">
+      <h2 id="lp-work-title">{{ .title }}</h2>
+      {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
+    </header>
+    <ol class="lp-jobs">
+      {{- range $job := .jobs }}
+      <li class="lp-job reveal">
+        {{ partial "landing/mark.html" (dict "name" "rule" "class" "lp-job__rule draw") }}
+        <div class="lp-job__side">
+          <h3 class="lp-job__company">{{ with .url }}<a href="{{ . }}" rel="noopener">{{ $job.company }}</a>{{ else }}{{ .company }}{{ end }}</h3>
+          <p class="lp-job__role">{{ .role }}</p>
+          <p class="lp-job__dates hand">{{ .dates }}</p>
+          {{- with .side }}
+          <p class="lp-job__note hand">{{ partial "landing/doodle.html" .doodle }}<span>{{ .note }}</span></p>
+          {{- end }}
+        </div>
+        <div class="lp-job__body">
+          <p class="lp-job__intro">{{ .intro | markdownify }}</p>
+          {{- with .items }}
+          <ul class="lp-job__items">
+            {{- range . }}
+            <li>
+              <span class="lp-job__icon lp-job__icon--{{ .icon }}">{{ partial "landing/doodle.html" .icon }}</span>
+              <div><h4>{{ .title }}</h4><p>{{ .text }}</p></div>
+            </li>
+            {{- end }}
+          </ul>
+          {{- end }}
+          {{- with .link }}
+          <a class="lp-arrowlink" href="{{ .url }}">{{ .text }}{{ partial "landing/mark.html" (dict "name" "ne") }}</a>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{ partial "landing/mark.html" (dict "name" "rule" "class" "lp-jobs__end draw") }}
+  </div>
+</section>
+{{- end }}
+
+{{- with $d.process }}
+<section class="lp-section lp-process" id="how-i-work" aria-labelledby="lp-process-title">
+  <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "process" "items" (slice "gear" "spark" "squiggle" "procs")) }}
+    <header class="lp-head reveal">
+      <h2 id="lp-process-title">{{ .title }}</h2>
+      {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
+    </header>
+    <p class="lp-intro reveal">{{ .intro }}</p>
+    <div class="lp-route reveal">
+      {{ partial "landing/mark.html" (dict "name" "route" "class" "lp-route__line draw") }}
+      <ol class="lp-route__stops">
+        {{- range .steps }}
+        <li class="lp-stop lp-stop--{{ .tint }}">
+          <span class="lp-stop__node">{{ partial "landing/doodle.html" .doodle }}</span>
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with $d.writing }}
+<section class="lp-section lp-writing" id="writing" aria-labelledby="lp-writing-title">
+  <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "writing" "items" (slice "pencil" "squiggle" "spark" "check" "gear" "spark")) }}
+    <header class="lp-head reveal">
+      <h2 id="lp-writing-title">{{ .title }}</h2>
+      {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
+    </header>
+    <p class="lp-intro reveal">{{ .intro }}</p>
+    <div class="lp-writing__grid">
+      <div class="reveal">
+        <p class="lp-tag hand">{{ .latest_label }}</p>
+        <ul class="lp-posts">
+          {{- range first .posts $.pages.ByDate.Reverse }}
+          <li>
+            <a class="lp-post" href="{{ .RelPermalink }}">
+              <time class="lp-post__date hand" datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2006" }}</time>
+              <span class="lp-post__title">{{ .Title }}</span>
+              <span class="lp-post__sub">{{ .ReadingTime }} min read</span>
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+        {{- with .more }}
+        <a class="lp-arrowlink" href="{{ .url }}">{{ .text }}{{ partial "landing/mark.html" (dict "name" "ne") }}</a>
+        {{- end }}
+      </div>
+      <div class="reveal">
+        <p class="lp-tag lp-tag--blue hand">{{ .around_label }}</p>
+        <ul class="lp-places">
+          {{- range .links }}
+          <li>
+            <a class="lp-place lp-place--{{ .icon }}" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>
+              <span class="lp-place__icon">{{ partial "landing/doodle.html" .icon }}</span>
+              <span class="lp-place__title">{{ replace (htmlEscape .title) ";" ";<wbr>" | safeHTML }}</span>
+              <span class="lp-place__sub">{{ .text }}</span>
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with $d.contact }}
+<section class="lp-section lp-contact" id="say-hi" aria-labelledby="lp-contact-title">
+  <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "contact" "items" (slice "bubbles" "at" "spark" "phone" "squiggle" "plug")) }}
+    <header class="lp-head reveal">
+      <h2 id="lp-contact-title" class="lp-contact__title">{{ .title }}</h2>
+      {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
+    </header>
+    <p class="lp-intro reveal">{{ .text }}</p>
+    <ul class="lp-ccards reveal">
+      {{- range .cards }}
+      <li>
+        <a class="lp-ccard" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>
+          <span class="lp-ccard__icon">{{ partial "landing/doodle.html" .icon }}</span>
+          <span class="lp-ccard__text"><strong>{{ .title }}</strong><span>{{ .text }}</span></span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="lp-sign reveal"><span class="hand">{{ .signoff }}</span><span class="lp-sign__name">{{ .signature }}</span></p>
+  </div>
+</section>
+{{- end }}
+
+</div>

@@ -1,0 +1,13 @@
+{{- /* Hand-drawn strokes (underlines, rules, arrows). Usage: partial "landing/mark.html" (dict "name" "under" "class" "x") */ -}}
+{{- $marks := dict
+  "under"    (dict "box" "0 0 220 18" "fit" "none" "d" `<path d="M4 12.4c40-4.6 92-6 140-4.4 14 .5 22-1.6 20-4.8-2-3-8-1.6-7.6 1.8.6 4.6 12 6.2 26 5.6 12-.5 24-2 31-3.6"/>`)
+  "swoosh"   (dict "box" "0 0 420 36" "fit" "none" "d" `<path d="M6 22.5c70-12.4 170-17.2 262-13.1 52 2.3 98 6 146 .8"/><path d="M42 29.8c96-8.2 214-9.1 330-3.9"/>`)
+  "rule"     (dict "box" "0 0 1000 14" "fit" "none" "d" `<path d="M3 7.6c60-4.6 130 2.8 212-.4s150-5.2 236-1.8 160 4.6 250 1.2 140-3.8 296-.6"/><path d="M548 10.2c90 1.6 180-.6 272-2.8"/>`)
+  "up"       (dict "box" "0 0 60 60" "fit" "xMidYMid meet" "d" `<path d="M54.2 52.4C32.4 50.7 17.8 35.8 14.6 8.8"/><path d="M5.6 19.4l8.7-11.3 9.3 10.6"/>`)
+  "down"     (dict "box" "0 0 40 70" "fit" "xMidYMid meet" "d" `<path d="M19.4 4.2c-5.8 20.1-4.4 39.6 2.3 59.4"/><path d="M11.4 51.2l10.4 12.6 8.2-13.4"/>`)
+  "ne"       (dict "box" "0 0 24 24" "fit" "xMidYMid meet" "d" `<path d="M5.4 18.8 18.2 5.9"/><path d="M8.6 5.4l9.8.3.2 9.9"/>`)
+  "route"    (dict "box" "0 0 1000 40" "fit" "none" "d" `<path d="M8 23.6c58-9.4 118-10.2 196-2.4 72 7.2 140 6.6 200-1.2 64-8.4 130-7.6 204 .4 70 7.4 136 6.2 196-1.8 58-7.4 116-6.6 180 1.6"/><path d="M970.6 11.2l16.2 9.6-16.8 8.6"/>`)
+-}}
+{{- $m := index $marks .name -}}
+<svg class="mark mark--{{ .name }}{{ with .class }} {{ . }}{{ end }}" viewBox="{{ $m.box }}" preserveAspectRatio="{{ $m.fit }}" aria-hidden="true" focusable="false">{{ replace $m.d "<path " `<path pathLength="1" ` | safeHTML }}</svg>
+{{- /**/ -}}

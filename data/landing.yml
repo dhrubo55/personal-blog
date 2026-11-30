@@ -1,0 +1,107 @@
+# Copy for the home page (layouts/index.html, page 1 only).
+# Markdown is allowed in "intro", "text" and "body" fields. Avoid em dashes.
+
+hero:
+  name: ["Mohibul", "Hassan"]
+  role: "Full stack software engineer at [Cefalo](https://www.cefalo.com/). I work as a forward deployed engineer inside [Telemagic](https://www.telemagic.no/)'s team, on their contact centre platform."
+  lead: "Java and Erlang on the back, Vue 3 and AngularJS on the front. Lately, a lot of *Gemini on Google Cloud*."
+  flow:
+    - { label: "calls come in", doodle: "phone" }
+    - { label: "Gemini on GCP", doodle: "cloud" }
+    - { label: "transcripts & insights", doodle: "note" }
+
+about:
+  title: "the short version"
+  body:
+    - "I've spent 7+ years building backend and full stack systems for clients in the US and Europe. Through Cefalo I'm embedded with Telemagic's team as their forward deployed engineer: same standups, same codebase, same production systems."
+    - "I like the part of the job where a tidy abstraction meets an untidy production system. That has meant call transcription, database migrations, payments, and failures that cross Java services, Erlang state machines and SQL."
+  more: { text: "the long version", url: "/about/" }
+  states: { labels: ["idle", "ringing", "talking"], note: "a call, the way Erlang sees it" }
+  tools_title: "the stack, top to bottom"
+  tools:
+    - group: "front end"
+      items: ["Vue 3", "AngularJS", "TypeScript", "JavaScript"]
+    - group: "back end"
+      items: ["Java", "Jersey", "Spring Security", "Erlang"]
+    - group: "cloud & AI"
+      items: ["Google Cloud", "Vertex AI", "Gemini"]
+
+work:
+  title: "where I've worked"
+  jobs:
+    - company: "Cefalo"
+      url: "https://www.cefalo.com/"
+      role: "Full stack software engineer, FDE with Telemagic"
+      dates: "2022 to now"
+      side: { note: "on the contact centre team", doodle: "headset" }
+      intro: "Through Cefalo I work as a forward deployed engineer with [Telemagic](https://www.telemagic.no/). I sit inside their team and ship across the whole stack of their contact centre platform."
+      items:
+        - icon: "cloud"
+          title: "Gemini on Google Cloud"
+          text: "I helped architect and ship call transcription and conversation intelligence on Vertex AI and Gemini."
+        - icon: "layers"
+          title: "Full stack features"
+          text: "Java services with Jersey and Spring Security, Erlang state machines, and front ends in Vue 3 and AngularJS, written in JavaScript and TypeScript."
+        - icon: "database"
+          title: "A 68 million record cleanup"
+          text: "I led a database cleanup after analysing about 68 million records and their cross-system dependencies. The migration removed 8 write triggers and 4 unused tables."
+        - icon: "magnifier"
+          title: "Production investigations"
+          text: "I trace failures that cross Java services, Erlang state machines, SQL and messaging, then write down what the evidence shows."
+      link: { text: "read the case studies", url: "/case-studies/" }
+    - company: "Brain Station 23"
+      role: "Software engineer"
+      dates: "2020 to 2022"
+      intro: "Built Spring Boot APIs, tenant-aware authorization and Stripe billing, and shipped features for a healthcare platform."
+    - company: "Welldev"
+      role: "Junior software engineer"
+      dates: "2019 to 2020"
+      intro: "Where I started: Spring Boot and PostgreSQL on the back end, Vue.js and Nuxt.js on the front, with Storybook and Docker in the mix."
+
+process:
+  title: "from ticket to fix"
+  intro: "Most of my week is tickets on a live contact centre platform. A typical one goes like this."
+  steps:
+    - title: "read the report"
+      text: "Who is affected, since when, and what they expected to happen."
+      doodle: "chat"
+      tint: "blue"
+    - title: "follow the logs"
+      text: "Java and Erlang logs first, then the SQL, until the timeline adds up."
+      doodle: "logs"
+      tint: "mint"
+    - title: "reproduce it"
+      text: "On a test server, with data shaped like production's."
+      doodle: "magnifier"
+      tint: "amber"
+    - title: "fix the cause"
+      text: "Vue, AngularJS, Java, Erlang or SQL: wherever it turns out to start."
+      doodle: "layers"
+      tint: "coral"
+    - title: "write it up"
+      text: "A note on the ticket with the evidence, so the next person starts from there."
+      doodle: "pencil"
+      tint: "blue"
+
+writing:
+  title: "writing & other things"
+  intro: "I write investigations that start with a concrete question, show the evidence, and say what the evidence can't prove."
+  latest_label: "latest posts"
+  posts: 4
+  more: { text: "all writing", url: "/blog/" }
+  around_label: "beyond the blog"
+  links:
+    - { title: "Java Learning Atlas", text: "100 Java posts, by topic", url: "/java/100daysofjava/graph/", icon: "map" }
+    - { title: "Case studies", text: "the work, with evidence", url: "/case-studies/", icon: "folder" }
+    - { title: "Chaos;Code;Clarity", text: "my newsletter on Substack", url: "https://chaoscodeclarity.substack.com/", icon: "mail" }
+    - { title: "Resume", text: "one page, as a PDF", url: "/resume.pdf", icon: "file" }
+
+contact:
+  title: "let's talk"
+  text: "Want to talk about a backend or AI problem, a senior role, or something you read here? Email is the quickest way to reach me."
+  cards:
+    - { title: "Email", text: "mohibulhassan100@gmail.com", url: "mailto:mohibulhassan100@gmail.com", icon: "mail" }
+    - { title: "LinkedIn", text: "in/mohibulhassan", url: "https://www.linkedin.com/in/mohibulhassan/", icon: "linkedin" }
+    - { title: "GitHub", text: "dhrubo55", url: "https://github.com/dhrubo55", icon: "github" }
+  signoff: "cheers,"
+  signature: "Mohibul"

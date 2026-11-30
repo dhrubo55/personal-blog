@@ -1,0 +1,66 @@
+# Implementation notes
+
+## 2026-11-30 17:20 +0600 — Landing page revamp pushed to `landing-page-revamp` for work on another device
+
+- **Done:** Owner asked to push the changes to a separate branch. Branch `landing-page-revamp` starts from `codex/cloudflare-workers-deployment` (`7682b87`) and has three commits: the uncommitted edits that predate the cook run (README, `netlify.toml`, `wrangler.jsonc`, `static/resume.*`, three plan docs), the landing page with this ledger, and the cook state (`cook/BRIEF.md`, `SHOTS.md`, `ROUNDS.md`, `cook/harness/`). Nothing deployed; the stills are still not approved.
+- **Not pushed (stay on this machine):** the repository is public, so the screenshots are left out: `cook/refs/` (captures of the two reference sites), `cook/stills/`, `cook/compare/`, `cook/scratch/`, `cook/refs-check.jpg`, `cook-archive/` (the earlier session's run) and `.hallmark/` (mockups from 2026-11-27). About 160 MB in total.
+- **Next:** On the other device: `git fetch origin && git switch landing-page-revamp`, `npm ci`, then `npm run build` and `npm test`. To resume the cook loop there, re-capture the references with `cook/harness/shoot.mjs` and re-render stills with `cook/harness/stills.mjs`.
+- **Open:** Everything under the 15:12 entry below. Also: `cook/BRIEF.md`, `ROUNDS.md` and this file name the two reference sites, and they are now in a public branch.
+
+## 2026-11-30 15:12 +0600 — Landing page revamp, cook run 2: stopped at the 16:02 cap after round 10, stills not approved
+
+- **Done:** New home page built from scratch, in msar.dev's hand-drawn style on kiriti.dev's job timeline. The earlier session's page and its files are in `cook-archive/2026-11-30-prior-session/`; the entries below describe that earlier run. Ten build, render, compare and critique rounds. Files of this run: `layouts/index.html`, `layouts/_partials/landing/` (`page.html`, `decor.html`, `doodle.html`, `mark.html`), `assets/css/pages/landing.css`, `data/landing.yml`, `layouts/_partials/extend_head.html` (Google Fonts and the page stylesheet on the home page only), `config.yml` `homeInfoParams` (text for the home page's Markdown twin), `cook/`. Nothing committed, pushed or deployed.
+- **Evidence:** All scores, measurements and decisions: `cook/ROUNDS.md`. Round 10 state: `npm run build` exit 0 (161 Markdown routes); `npm test` 34 pass, 0 fail; browser preview 0 console errors, no horizontal overflow, `/page/2/` and `/blog/` 200. Stills: `cook/stills/r10/`; side by side with the references: `cook/compare/r10/`.
+- **Next:** Owner approves the stills or says what to change. Then decide on the open items below and commit.
+- **Open:**
+  - The bar of 99 is not met. Critic medians are 49 to 75; detail density is the weakest (49 to 54.5).
+  - Critic A flagged the process section's ticket cards as a restyle of the reference's sticky notes in rounds 7, 9 and 10. A different device would need a redesign of that section.
+  - `npm run verify:ai` exits 1 against the `.tools/ai-baseline` snapshot taken before the new home page ("HTML changed outside allowed metadata: /"). Refreshing the snapshot is the owner's call.
+  - `config.yml` also changes `baseURL` to `https://mohibul.me/`; this ledger does not record which session made that change. Check it before committing.
+  - Not checked: Safari, Firefox, a real phone, a screen reader.
+
+## 2026-11-30 12:42 +0600 — Landing page revamp (cook run): stopped at the 3 hour cap after round 7, stills not approved
+
+- **Done:** Seven build, render, compare and critique rounds on the new home page. The session was down from about 12:03 to 12:38 and resumed on the owner's "continue"; round 7 scoring was finished after that. The working tree is the round 7 state. Nothing is committed, pushed or deployed. Files of this run: `layouts/index.html`, `layouts/_partials/landing.html`, `landing-frame.html`, `landing-icon.html`, `landing-sketch.html`, `assets/css/extended/landing.css`, `data/home.yml`, `config.yml` (`homeInfoParams`), `.claude/launch.json`, `cook/`, this file. Round 7 changed: stick figures in the hero sketch, a wider gap between the hero text and the sketch, one link style, the marker underline on every section heading again, a 2px hover line, a left-aligned phone menu.
+- **Evidence:** Every round's critic scores, measurements and decisions are in `cook/ROUNDS.md`. Round 7 critic medians (three critics, because the first two differed by up to 18 points): five page shots 2093 of 2500, phone shot 414 of 500, hand-drawn close-up 386 of 500, interaction 7 of 10. Round 6 scored 2110, 410, 403 and 7.5, so by the medians round 7 is not an improvement on the desktop shots or the hand-drawn close-up and is 4 points higher on the phone shot; the difference is smaller than the spread between the critics, and the same-model critic (B) scored round 7 higher than round 6 (2125 against 2106). On the round 7 state at 11:59: `npm run build` exit 0; `npm test` 34 of 34 pass; `npm run verify:ai` exit 1 against the old `.tools/ai-baseline` snapshot ("HTML changed outside allowed metadata: /") and exit 0 with the snapshot set aside ("Verified 161 Markdown documents"); the snapshot was put back unchanged. Logs: `cook/compare/r07/build.log`, `test.log`, `verify-with-snapshot.log`, `verify-snapshot-aside.log`. `node cook/harness/measure.mjs` at 11:58 (`cook/compare/r07/measure.txt`): phone overflow 0, 5 `a.entry-link` anchors, 0 em dashes, page height 3187px desktop and 4791px phone. Stills: `cook/stills/r07/`; side by side with the references: `cook/compare/r07/`.
+- **Next:** Owner looks at the stills and either approves them or says what to change. After approval: decide whether to refresh `.tools/ai-baseline`, then commit. To go back to round 6, copy the three files in `cook/backup/r06/` over `assets/css/extended/landing.css`, `data/home.yml` and `layouts/_partials/landing-sketch.html`, then run the build and the tests again.
+- **Open:**
+  - Every scored dimension is below the 99.9 bar and interaction is below 9 of 10. The critics' remaining gaps are listed under Round 7 in `cook/ROUNDS.md`.
+  - Not acted on, owner's call: the desktop menu has seven items and no current-page marker (critics asked for fewer in every round); a webfont closer to the reference faces (needs a download approval); post titles in mixed case (published titles); the footer name and "All rights reserved" (site config); chip labels in the pen font; the length of the Cefalo entry (the three ticked items).
+  - Copy to confirm: the "How I work" texts, the Brain Station 23 and Welldev sentences (expanded from the résumé), the "Say hello" heading and sentence, the remark "much of my recent work" next to the AI and cloud chips.
+  - Consistency: the home page names Telemagic while `/case-studies/` says customer names are omitted; the home page says "full stack software engineer" while `/about/` and the earlier entry say "Senior Software Engineer II"; the earlier entry says "No quoted figures" while the Cefalo entry has 68 million records, 8 triggers and 4 tables (the owner ticked "68M-record database cleanup").
+  - `npm run verify:ai` fails against the stale snapshot on any HTML change; the owner decides whether to refresh it.
+  - Home page only: slate palette, hidden theme credit, scroll-to-top hidden from 761px up. Phones show four menu items in the header and Search and Support in a row above the footer (`phone_more` in `data/home.yml` plus one CSS block). The "Older posts" link is not on the home page; `/page/2/` still exists.
+  - Unused after this run: `layouts/_partials/home_info.html`, the `.home-*` rules in `site.css`, `layouts/_partials/landing-icon.html` (used only if a "How I work" item gets an `icon` key), `cook/harness/menu-end.mjs`.
+  - Not checked: Safari, Firefox, a real phone, a screen reader, fonts on macOS or Linux (the page uses system fonts: Sitka, Segoe UI and Ink Free on Windows, fallbacks elsewhere).
+  - `README.md`, `netlify.toml`, `static/resume.pdf`, `static/resume.tex` and `wrangler.jsonc` were already modified before this run and were not touched by it.
+
+## 2026-11-30 10:36 +0600 — Landing page revamp (cook run): round 2 rendered, critics scoring
+
+- **Done:** New home page in this checkout (`codex/cloudflare-workers-deployment`, nothing committed). Layout follows kiriti.dev (960px column, 184px + 728px job timeline); hand-drawn touches follow the owner's "Blend of both" answer (marker underlines, sketched arrow, outlined tilted chips and notes, hero sketch, CSS-only scroll-in). Files: `layouts/index.html`, `layouts/_partials/landing.html`, `landing-frame.html`, `landing-icon.html`, `landing-sketch.html`, `assets/css/extended/landing.css`, `data/home.yml`, `config.yml` (`params.homeInfoParams`). Run state and all decisions: `cook/BRIEF.md`, `cook/ROUNDS.md`.
+- **Evidence:** Round 1 critic medians and measurements are in `cook/ROUNDS.md`. Round 2 stills: `cook/stills/r02/`; side by side with the references: `cook/compare/r02/`. `node cook/harness/measure.mjs` at 10:35: phone overflow 0, 5 `a.entry-link` anchors, 0 em dashes, contrast 5.67 or higher in both themes.
+- **Next:** Log round 2 scores, fix the critics' top gaps, re-run `npm run build`, `npm test` and `npm run verify:ai` after the last change. Stop by 12:51.
+- **Open:** Owner has not yet approved the stills. `npm run verify:ai` fails against the stale `.tools/ai-baseline` snapshot on any HTML change (see the 10:17 decision in `cook/ROUNDS.md`); the owner decides whether to refresh it. The home page names Telemagic and quotes the 68 million figure, as chosen at intake; the 2026-11-06 entry below records the opposite preference ("No quoted figures") for the other portfolio work.
+
+## 2026-11-06 18:42 +0600 — Phase 0 committed, Phase 1 implemented (uncommitted)
+
+- **Done (Phase 0):** Committed the live portfolio source as `1c2c850` on `codex/fde-portfolio` in `~/.codex/worktrees/search-lighthouse-quality/personal-blog`. Not pushed. Deleted the `.impeccable/live/` leftovers.
+- **Owner answers:** Senior Software Engineer II everywhere. No quoted figures: show career breadth, 4 recent years of CPaaS product engineering with ownership, 7+ years backend, Baeldung author. Use real article titles on the homepage. Draft the work-with-me structure; the owner fills in the facts.
+- **Done (Phase 1, in the worktree):**
+  - Evidence row under the intro (`data/portfolio.json` `evidence`, `layouts/index.html`, CSS). The context line is rewritten around Cefalo and CPaaS ownership.
+  - Short-title overrides removed. The hero résumé link is removed; the sidebar button stays.
+  - Nav: "Work" renamed to "Case studies"; a "Work with me" header link added; `aria-current` with a teal underline (Writing is current on `/posts/`). The header link is hidden at 360px and below.
+  - `/blog/` retitled "Writing", and its summary typo fixed.
+  - `config.yml` description uses Senior Software Engineer II. `images: [images/og-default.png]` is set, with a 1200x630 PNG rendered from the site fonts. `site-page-images.html` now falls back to it on every page, so twitter:card is `summary_large_image`.
+  - Markdown home alternate includes the evidence list (`scripts/ai/registry.mjs`), with a test.
+  - `docs/design/work-with-me-draft.md` holds the engagement structure with [TODO]s. It is not published.
+- **Evidence:** `npm test` passes 35/35. `npm run build` succeeds. `npm run audit:site` reports 0 defects in 169 pages. `verify:ai` passes 161 docs once the stale Oct 29 `.tools/ai-baseline` snapshot is set aside; with it in place, the check fails on intended HTML changes (stylesheet hash, og:image). The impeccable detector reports 0 findings on the changed templates; on the built homepage it reports only `overused-font`, which is dismissed because DESIGN.md pins those fonts. Browser checks at 1280 light and 375 dark showed no overflow and 44px targets; 320, 360 and 820 were checked for layout only.
+- **Next:** Owner reviews the copy ("CPaaS", "own", "Four years") and commits Phase 1. Refresh or delete `.tools/ai-baseline`. Then Phase 2 (article reading experience).
+- **Open:** Merge path between `codex/fde-portfolio` and `codex/cloudflare-workers-deployment`. Work-with-me facts. Deployment.
+
+## 2026-11-06 18:29 +0600 — Portfolio design review: plan written
+
+- **Done:** Ran three isolated assessments of https://mohibul.pages.dev/: A1 (impeccable critique), A2 (ui-ux-pro-max, interface-design, apple-design) and B (impeccable detect plus Lighthouse 13.5.0). Re-verified each finding on the live site. Wrote `2026-11-06-portfolio-design-improvements-plan.md`.
+- **Evidence:** 20 findings were verified; 2 detector findings were dropped as false positives. Lighthouse scores 100 for A11y, BP and SEO on every page. Performance is 100 on the homepage, 97 on day99 (mobile) and 88 on the Atlas (mobile). Raw outputs are in the session scratchpad: detect.json and lh-*.json.
+- **Next:** Owner approves the plan and answers its four questions. Phase 0 commits the uncommitted portfolio source in the fde-portfolio worktree.
+- **Open:** `design-taste-frontend` is disabled for model invocation, so it was not applied. The `.impeccable/live/` folder created in the worktree has not been deleted.
