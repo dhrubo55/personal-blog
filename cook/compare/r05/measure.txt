@@ -1,0 +1,147 @@
+== desktop dark
+{
+ "bg": "rgb(27, 31, 42)",
+ "rule": "rgb(53, 58, 75)",
+ "marker": "rgb(223, 162, 70)",
+ "contrast": {
+  "h1": "rgb(236, 235, 230) on rgb(27, 31, 42) = 13.79",
+  "heroBody": "rgb(228, 227, 222) on rgb(27, 31, 42) = 12.81",
+  "link": "rgb(234, 198, 132) on rgb(27, 31, 42) = 10.12",
+  "entryMeta": "color(srgb 0.809412 0.812549 0.824706) on rgb(27, 31, 42) = 1.27",
+  "entryBody": "rgb(228, 227, 222) on rgb(27, 31, 42) = 12.81",
+  "noteBody": "missing",
+  "chip": "rgb(236, 235, 230) on rgb(27, 31, 42) = 13.79",
+  "postDate": "rgb(180, 183, 196) on rgb(27, 31, 42) = 8.24",
+  "footer": "rgb(180, 183, 196) on rgb(27, 31, 42) = 8.24"
+ },
+ "sizes": {
+  "h1": "46px",
+  "h2": "30px",
+  "h3": "27px",
+  "heroBody": "19px/30.78px",
+  "entryBody": "18px/29.16px",
+  "meta": "14px"
+ },
+ "boxes": {
+  "landing": {
+   "x": 240,
+   "w": 960,
+   "h": 2896
+  },
+  "header": {
+   "x": 216,
+   "w": 1008,
+   "h": 153
+  },
+  "entryHead": {
+   "x": 240,
+   "w": 184,
+   "h": 312
+  },
+  "entryBody": {
+   "x": 472,
+   "w": 728,
+   "h": 312
+  },
+  "sketch": {
+   "x": 952,
+   "w": 248,
+   "h": 286
+  }
+ },
+ "pageHeight": 3146,
+ "overflowX": 0,
+ "entryLinks": 5,
+ "emDashesInLanding": 0,
+ "smallTapTargets": 2
+}
+== desktop light
+{
+ "bg": "rgb(248, 247, 244)",
+ "rule": "rgb(222, 219, 212)",
+ "marker": "rgb(227, 165, 58)",
+ "contrast": {
+  "h1": "rgb(36, 35, 33) on rgb(248, 247, 244) = 14.66",
+  "heroBody": "rgb(55, 53, 48) on rgb(248, 247, 244) = 11.43",
+  "link": "rgb(122, 75, 18) on rgb(248, 247, 244) = 6.9",
+  "entryMeta": "color(srgb 0.296863 0.287255 0.265882) on rgb(248, 247, 244) = 19.57",
+  "entryBody": "rgb(55, 53, 48) on rgb(248, 247, 244) = 11.43",
+  "noteBody": "missing",
+  "chip": "rgb(36, 35, 33) on rgb(248, 247, 244) = 14.66",
+  "postDate": "rgb(101, 98, 92) on rgb(248, 247, 244) = 5.67",
+  "footer": "rgb(101, 98, 92) on rgb(248, 247, 244) = 5.67"
+ },
+ "sizes": {
+  "h1": "46px",
+  "h2": "30px",
+  "h3": "27px",
+  "heroBody": "19px/30.78px",
+  "entryBody": "18px/29.16px",
+  "meta": "14px"
+ },
+ "boxes": {
+  "landing": {
+   "x": 240,
+   "w": 960,
+   "h": 2896
+  },
+  "header": {
+   "x": 216,
+   "w": 1008,
+   "h": 153
+  },
+  "entryHead": {
+   "x": 240,
+   "w": 184,
+   "h": 312
+  },
+  "entryBody": {
+   "x": 472,
+   "w": 728,
+   "h": 312
+  },
+  "sketch": {
+   "x": 952,
+   "w": 248,
+   "h": 286
+  }
+ },
+ "pageHeight": 3146,
+ "overflowX": 0,
+ "entryLinks": 5,
+ "emDashesInLanding": 0,
+ "smallTapTargets": 2
+}
+== phone dark
+{
+ "overflowX": 0,
+ "pageHeight": 4842,
+ "smallTapTargets": 1,
+ "boxes": {
+  "landing": {
+   "x": 22,
+   "w": 346,
+   "h": 4580
+  },
+  "header": {
+   "x": 0,
+   "w": 390,
+   "h": 126
+  },
+  "entryHead": {
+   "x": 22,
+   "w": 346,
+   "h": 83
+  },
+  "entryBody": {
+   "x": 22,
+   "w": 346,
+   "h": 492
+  },
+  "sketch": {
+   "x": 0,
+   "w": 0,
+   "h": 0
+  }
+ }
+}

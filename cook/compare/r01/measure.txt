@@ -1,0 +1,147 @@
+== desktop dark
+{
+ "bg": "rgb(27, 31, 42)",
+ "rule": "rgb(53, 58, 75)",
+ "marker": "rgb(223, 162, 70)",
+ "contrast": {
+  "h1": "rgb(236, 235, 230) on rgb(27, 31, 42) = 13.79",
+  "heroBody": "rgb(228, 227, 222) on rgb(27, 31, 42) = 12.81",
+  "link": "rgb(232, 207, 163) on rgb(27, 31, 42) = 10.88",
+  "entryMeta": "rgb(180, 183, 196) on rgb(27, 31, 42) = 8.24",
+  "entryBody": "rgb(228, 227, 222) on rgb(27, 31, 42) = 12.81",
+  "noteBody": "rgb(180, 183, 196) on rgb(33, 38, 52) = 7.55",
+  "chip": "rgb(236, 235, 230) on rgb(33, 38, 52) = 12.64",
+  "postDate": "rgb(180, 183, 196) on rgb(27, 31, 42) = 8.24",
+  "footer": "rgb(180, 183, 196) on rgb(27, 31, 42) = 8.24"
+ },
+ "sizes": {
+  "h1": "44px",
+  "h2": "29px",
+  "h3": "26px",
+  "heroBody": "18px/30.6px",
+  "entryBody": "17px/28.9px",
+  "meta": "13px"
+ },
+ "boxes": {
+  "landing": {
+   "x": 240,
+   "w": 960,
+   "h": 2977
+  },
+  "header": {
+   "x": 216,
+   "w": 1008,
+   "h": 140
+  },
+  "entryHead": {
+   "x": 240,
+   "w": 208,
+   "h": 279
+  },
+  "entryBody": {
+   "x": 496,
+   "w": 704,
+   "h": 279
+  },
+  "sketch": {
+   "x": 980,
+   "w": 220,
+   "h": 232
+  }
+ },
+ "pageHeight": 3216,
+ "overflowX": 0,
+ "entryLinks": 5,
+ "emDashesInLanding": 0,
+ "smallTapTargets": 10
+}
+== desktop light
+{
+ "bg": "rgb(248, 247, 244)",
+ "rule": "rgb(222, 219, 212)",
+ "marker": "rgb(227, 165, 58)",
+ "contrast": {
+  "h1": "rgb(36, 35, 33) on rgb(248, 247, 244) = 14.66",
+  "heroBody": "rgb(55, 53, 48) on rgb(248, 247, 244) = 11.43",
+  "link": "rgb(122, 75, 18) on rgb(248, 247, 244) = 6.9",
+  "entryMeta": "rgb(101, 98, 92) on rgb(248, 247, 244) = 5.67",
+  "entryBody": "rgb(55, 53, 48) on rgb(248, 247, 244) = 11.43",
+  "noteBody": "rgb(101, 98, 92) on rgb(253, 252, 249) = 5.92",
+  "chip": "rgb(36, 35, 33) on rgb(253, 252, 249) = 15.3",
+  "postDate": "rgb(101, 98, 92) on rgb(248, 247, 244) = 5.67",
+  "footer": "rgb(101, 98, 92) on rgb(248, 247, 244) = 5.67"
+ },
+ "sizes": {
+  "h1": "44px",
+  "h2": "29px",
+  "h3": "26px",
+  "heroBody": "18px/30.6px",
+  "entryBody": "17px/28.9px",
+  "meta": "13px"
+ },
+ "boxes": {
+  "landing": {
+   "x": 240,
+   "w": 960,
+   "h": 2977
+  },
+  "header": {
+   "x": 216,
+   "w": 1008,
+   "h": 140
+  },
+  "entryHead": {
+   "x": 240,
+   "w": 208,
+   "h": 279
+  },
+  "entryBody": {
+   "x": 496,
+   "w": 704,
+   "h": 279
+  },
+  "sketch": {
+   "x": 980,
+   "w": 220,
+   "h": 232
+  }
+ },
+ "pageHeight": 3216,
+ "overflowX": 0,
+ "entryLinks": 5,
+ "emDashesInLanding": 0,
+ "smallTapTargets": 10
+}
+== phone dark
+{
+ "overflowX": 0,
+ "pageHeight": 5164,
+ "smallTapTargets": 12,
+ "boxes": {
+  "landing": {
+   "x": 22,
+   "w": 346,
+   "h": 4843
+  },
+  "header": {
+   "x": 0,
+   "w": 390,
+   "h": 164
+  },
+  "entryHead": {
+   "x": 22,
+   "w": 346,
+   "h": 82
+  },
+  "entryBody": {
+   "x": 22,
+   "w": 346,
+   "h": 510
+  },
+  "sketch": {
+   "x": 22,
+   "w": 200,
+   "h": 211
+  }
+ }
+}
