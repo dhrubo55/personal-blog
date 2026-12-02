@@ -1,0 +1,86 @@
+{{- /* Hero sketch, shown when data/home.yml has no portrait.
+       It draws the sentence next to it: someone from Cefalo working inside
+       Telemagic's team. Hand-written paths, no external assets, no fills.
+       Every shape is one pen line: the box is a closed line with a slight
+       wobble, and the people are stick figures (head loop, body, arms, legs).
+       The amber figure, "me", has one arm raised.
+       The figure paths start at the head centre. The "Big" copies are the
+       same paths with every number multiplied by 1.35, for the tall layout.
+       Two layouts of the same drawing: a tall one beside the hero text, and a
+       sideways one that sits under the heading on narrow screens. CSS shows
+       one of the two. */ -}}
+{{- $head := "M-5 1C-5.9-2.8-3-6 .8-5.6c3.4.4 5.5 3.3 4.9 6.5-.6 3.1-3.6 5.2-6.7 4.6-2.5-.5-4.2-2.6-4.2-5.3" -}}
+{{- $body := "M.3 6c.5 4.6-.5 9.4-.7 14.2" -}}
+{{- $arms := "M-8.6 11.8c2.8-1.2 5.8-1.6 8.8-1 3 .6 5.8.4 8.4-.8" -}}
+{{- $armsMe := "M-8.2 13.6c2.8-1.6 5.4-2.6 8.2-2.8 3.3-.5 6.8-2.6 9.4-6.2" -}}
+{{- $legs := "M-6.6 30.4c2.6-3.2 4.6-6.6 6.2-10.2 1.8 3.4 4 6.6 6.800 9.4" -}}
+{{- $headBig := "M-6.8 1.4C-8 -3.8 -4.1 -8.1 1.1 -7.6c4.6 0.5 7.4 4.5 6.6 8.8 -0.8 4.2 -4.9 7 -9 6.2 -3.4 -0.7 -5.7 -3.5 -5.7 -7.2" -}}
+{{- $bodyBig := "M0.4 8.1c0.7 6.2 -0.7 12.7 -0.9 19.2" -}}
+{{- $armsBig := "M-11.6 15.9c3.8 -1.6 7.8 -2.2 11.9 -1.4 4.1 0.8 7.8 0.5 11.3 -1.1" -}}
+{{- $armsMeBig := "M-11.1 18.4c3.8 -2.2 7.3 -3.5 11.1 -3.8 4.5 -0.7 9.2 -3.5 12.7 -8.4" -}}
+{{- $legsBig := "M-8.9 41c3.5 -4.3 6.2 -8.9 8.4 -13.8 2.4 4.6 5.4 8.9 9.2 12.7" -}}
+<svg class="landing-sketch landing-sketch-tall" role="img" aria-label="Sketch: an engineer from Cefalo working inside Telemagic’s engineering team" viewBox="0 0 208 281">
+  <path d="M12.5 30.6C13.8 16.4 27.8 8.3 46.2 8.9c18.7.6 31.8 10 31.3 24.3-.5 13.8-14.4 22.5-33.4 21.9C25.9 54.5 11.1 44.9 12.5 30.6"/>
+  <text x="45" y="37" text-anchor="middle">Cefalo</text>
+
+  <path d="M43.5 59.5c-4 12-5.2 35.1 5.5 47.5"/>
+  <path d="M39.2 104.4c3.4.6 6.6 1.5 9.8 2.6-1.4-3-2.4-6.2-3-9.6"/>
+  <text x="60" y="88" transform="rotate(-3 60 88)">forward deployed</text>
+
+  <path d="M3.4 117.6c31-3 64-1 99-2.4 34-1.2 68 1.6 101 .6 2.6 26 .6 54 1.8 81 1 27 0 54-1.2 80-33 2.6-66-.2-100 1.6-34 1.6-68 .6-100.4-1.2-2.4-27 0-54-1.6-81-1-26 .2-52 1.4-78.6z"/>
+
+  <g class="is-me" transform="translate(52 151)">
+    <path d="{{ $headBig }}"/>
+    <path d="{{ $bodyBig }}"/>
+    <path d="{{ $armsMeBig }}"/>
+    <path d="{{ $legsBig }}"/>
+    <text x="0" y="59" text-anchor="middle">me</text>
+  </g>
+  <g transform="translate(104 150.6) scale(-1 1)">
+    <path d="{{ $headBig }}"/>
+    <path d="{{ $bodyBig }}"/>
+    <path d="{{ $armsBig }}"/>
+    <path d="{{ $legsBig }}"/>
+  </g>
+  <g transform="translate(156 151.3) rotate(4)">
+    <path d="{{ $headBig }}"/>
+    <path d="{{ $bodyBig }}"/>
+    <path d="{{ $armsBig }}"/>
+    <path d="{{ $legsBig }}"/>
+  </g>
+  <text x="104" y="251" text-anchor="middle">Telemagic’s team</text>
+</svg>
+<svg class="landing-sketch landing-sketch-wide" role="img" aria-label="Sketch: an engineer from Cefalo working inside Telemagic’s engineering team" viewBox="0 0 346 94">
+  <g transform="translate(-8 16.500)">
+    <path d="M12.5 30.6C13.8 16.4 27.8 8.3 46.2 8.9c18.7.6 31.8 10 31.3 24.3-.5 13.8-14.4 22.5-33.4 21.9C25.9 54.5 11.1 44.9 12.5 30.6"/>
+  </g>
+  <text x="37" y="53.500" text-anchor="middle">Cefalo</text>
+
+  <text x="121" y="20" text-anchor="middle">forward</text>
+  <text x="121" y="37" text-anchor="middle">deployed</text>
+  <path d="M76 48c28 7 58 7 88 1"/>
+  <path d="M155.4 46.4c3 .6 5.9 1.5 8.6 2.6-2.6 1.6-4.9 3.5-7 5.7"/>
+
+  <path d="M179.4 7.4c27-1.8 55-.6 82-1.6 28-1 55 .8 82.4.2 1.8 14 .4 28 1 42 .6 14 .2 28-.8 41.6-27 1.8-55 0-82 1-28 1-55 .6-82.4-.8-1.6-14-.2-28-1-41-.8-14-.2-27.6.8-41.4z"/>
+
+  <g class="is-me" transform="translate(209.500 19)">
+    <path d="{{ $head }}"/>
+    <path d="{{ $body }}"/>
+    <path d="{{ $armsMe }}"/>
+    <path d="{{ $legs }}"/>
+    <text x="0" y="43" text-anchor="middle">me</text>
+  </g>
+  <g transform="translate(261.700 18.800) scale(-1 1)">
+    <path d="{{ $head }}"/>
+    <path d="{{ $body }}"/>
+    <path d="{{ $arms }}"/>
+    <path d="{{ $legs }}"/>
+  </g>
+  <g transform="translate(314 19.200) rotate(4)">
+    <path d="{{ $head }}"/>
+    <path d="{{ $body }}"/>
+    <path d="{{ $arms }}"/>
+    <path d="{{ $legs }}"/>
+  </g>
+  <text class="is-small" x="261.700" y="80" text-anchor="middle">Telemagic’s team</text>
+</svg>

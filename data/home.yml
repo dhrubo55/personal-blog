@@ -1,0 +1,101 @@
+# Copy for the home page (layouts/index.html, layouts/_partials/landing.html).
+# Paragraphs accept Markdown. Internal URLs are written without a leading slash.
+#
+# The hero heading and intro are NOT here. They live in config.yml under
+# params.homeInfoParams, because the Markdown copy of the home page reads them
+# from there (scripts/ai/registry.mjs).
+
+# Optional hero photo. Put the file in static/ and uncomment:
+# portrait:
+#   src: images/portrait.jpg
+#   alt: Portrait of Mohibul Hassan Chowdhury
+
+# Word in the hero heading that gets the marker underline.
+hero_mark: Mohibul
+
+links:
+  - label: Email
+    url: mailto:mohibulhassan100@gmail.com
+  - label: GitHub
+    url: https://github.com/dhrubo55
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/mohibulhassan/
+  - label: Resume
+    url: resume.pdf
+
+# In a section heading, words between asterisks get the marker underline.
+# Every section heading has one. To drop it from a heading, remove its asterisks.
+work:
+  heading: "Where I've *worked*"
+  entries:
+    - company: Cefalo
+      subtitle: Forward deployed engineer
+      period: 2022 to present
+      paragraphs:
+        - "Through Cefalo I work as a forward deployed engineer with [Telemagic](https://www.telemagic.no/), as part of their engineering team. The work is full stack: Java services built on Jersey and Spring Security, Erlang, and front ends in Vue 3 and AngularJS, written in JavaScript and TypeScript."
+        - "Recently a good share of it has been integrating Gemini on Google Cloud. I helped architect and ship call transcription and conversation-intelligence workflows on Vertex AI."
+        - "I also led a database cleanup after analysing about 68 million records and their dependencies across systems. The migration removed 8 write triggers and 4 unused tables."
+      link:
+        label: Read the case studies
+        url: case-studies/
+    - company: Brain Station 23
+      subtitle: Software engineer
+      period: 2020 to 2022
+      paragraphs:
+        - "I built Spring Boot REST APIs on JPA and Hibernate, and an authentication and authorization system with hierarchical roles across tenants. I also integrated Stripe billing, added JUnit and Mockito tests, and worked on a multi-tenant healthcare platform with a Java back end and an AngularJS front end."
+    - company: Welldev
+      subtitle: Junior software engineer
+      period: 2019 to 2020
+      paragraphs:
+        - "I built a chatbot interface in Vue.js and Nuxt.js, and REST services in Spring Boot with PostgreSQL. I also set up a Storybook component library and Dockerized the development environments."
+
+approach:
+  heading: "How I *work*"
+  # Optional per item: icon: team, lens or layers (layouts/_partials/landing-icon.html). It shows above the title.
+  items:
+    - title: In the client's team
+      text: "I work in the client's codebase and alongside their engineers, so a question gets answered where the work happens and nothing waits on a handover."
+    - title: Cause before code
+      text: "A ticket usually describes a symptom. I read the code and the data until the cause is clear, then make the smallest change that fixes it."
+    - title: Across the stack
+      text: "Back end, front end and database changes ship together. I stay with them after release, watch how they behave in production, and fix what comes up."
+
+stack:
+  heading: "What I *work with*"
+  groups:
+    - label: Languages
+      items: [Java, JavaScript, TypeScript, Erlang]
+    - label: Frameworks
+      items: [Jersey, Spring Security, Vue 3, AngularJS]
+    # note: optional hand-written remark next to the group, with a sketched arrow.
+    - label: AI and cloud
+      items: [Gemini, Vertex AI, Google Cloud]
+      note: much of my recent work
+
+writing:
+  heading: "*Writing*"
+  intro: "I write investigations that start with a concrete question, show the evidence, and say what the evidence cannot prove. Most are about Java and how production systems behave. I also write for Baeldung and publish [Chaos;Code;Clarity](https://chaoscodeclarity.substack.com/), a newsletter about software engineering and AI."
+  links:
+    - label: All writing
+      url: blog/
+    - label: Java Learning Atlas
+      url: java/100daysofjava/graph/
+
+contact:
+  heading: "Say *hello*"
+  text: "I'm open to conversations about senior engineering roles, backend and AI architecture, and focused consulting work."
+  # The one main link of the section.
+  action:
+    label: mohibulhassan100@gmail.com
+    url: mailto:mohibulhassan100@gmail.com
+  # A quieter line under it. The hero has the same links as a row.
+  also: "You can also find me on [GitHub](https://github.com/dhrubo55) and [LinkedIn](https://www.linkedin.com/in/mohibulhassan/), or read my [resume](/resume.pdf)."
+
+# Menu items that the phone header leaves out on the home page. They are shown
+# in a row above the footer on phones (see the last block of
+# assets/css/extended/landing.css).
+phone_more:
+  - label: Search
+    url: search/
+  - label: Support
+    url: support/

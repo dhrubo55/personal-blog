@@ -1,0 +1,137 @@
+{{- /* Home page, first page only. Copy: data/home.yml and params.homeInfoParams.
+       Layout follows a two-column job timeline; the hand-drawn parts (marker
+       underlines, arrows, icons, chip outlines) are inline SVG and CSS, no
+       images or font files. */ -}}
+{{- $page := .page }}
+{{- $paginator := .paginator }}
+{{- $home := site.Data.home }}
+{{- $info := site.Params.homeInfoParams }}
+{{- $arrow := `<svg class="landing-arrow" aria-hidden="true" viewBox="0 0 20 12"><path d="M1.5 6.6c4.6-.9 9.600-1.100 16.300-.5"/><path d="M13.200 2.100c1.500 1.600 3.200 2.900 5 3.900-2 1-3.600 2.400-4.800 4.200"/></svg>` | safeHTML }}
+{{- $pointer := `<svg class="landing-pointer" aria-hidden="true" viewBox="0 0 60 24"><path d="M58 7.500C42 2 22 4.500 4.500 15.500"/><path d="M9.800 5.600c-2.400 3.100-4.200 6.400-5.300 9.900 3.700-.9 7.400-1.400 11-1.500"/></svg>` | safeHTML }}
+{{- $shapes := slice "a" "b" "c" }}
+<div class="landing">
+
+  <section class="landing-hero{{ if $home.portrait }} has-portrait{{ end }}" aria-labelledby="home-title">
+    <div class="landing-hero-copy">
+      {{- $title := $info.Title | markdownify }}
+      {{- with $home.hero_mark }}
+      {{- $title = replace $title . (printf `<span class="landing-mark">%s</span>` .) 1 }}
+      {{- end }}
+      <h1 id="home-title">{{ $title | safeHTML }}</h1>
+      {{ $page.RenderString (dict "display" "block") $info.Content }}
+      {{- with $home.links }}
+      <ul class="landing-links" aria-label="Contact and profiles">
+        {{- range . }}
+        <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+    {{- with $home.portrait }}
+    <img class="landing-portrait" src="{{ .src | relURL }}" alt="{{ .alt }}" width="184" height="208">
+    {{- else }}
+    {{- partial "landing-sketch.html" . }}
+    {{- end }}
+  </section>
+
+  {{- with $home.work }}
+  <section class="landing-section landing-work" aria-labelledby="work-title">
+    <h2 id="work-title">{{ replaceRE `<em>(.+?)</em>` `<span class="landing-mark">$1</span>` (.heading | markdownify) | safeHTML }}</h2>
+    {{- range .entries }}
+    <article class="landing-entry">
+      <header class="landing-entry-head">
+        <h3>{{ .company }}</h3>
+        <p class="landing-entry-role">{{ .subtitle }}</p>
+        <p class="landing-entry-period">{{ .period }}</p>
+      </header>
+      <div class="landing-entry-body">
+        {{- range .paragraphs }}
+        <p>{{ . | markdownify }}</p>
+        {{- end }}
+        {{- with .link }}
+        <p><a class="landing-more" href="{{ .url | relURL }}"><span>{{ .label }}</span>{{ $arrow }}</a></p>
+        {{- end }}
+      </div>
+    </article>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with $home.approach }}
+  <section class="landing-section landing-approach" aria-labelledby="approach-title">
+    <h2 id="approach-title">{{ replaceRE `<em>(.+?)</em>` `<span class="landing-mark">$1</span>` (.heading | markdownify) | safeHTML }}</h2>
+    {{- range .items }}
+    <div class="landing-way">
+      <h3>{{ with .icon }}{{ partial "landing-icon.html" . }}{{ end }}<span>{{ .title | markdownify }}</span></h3>
+      <p>{{ .text | markdownify }}</p>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with $home.stack }}
+  <section class="landing-section landing-stack" aria-labelledby="stack-title">
+    <h2 id="stack-title">{{ replaceRE `<em>(.+?)</em>` `<span class="landing-mark">$1</span>` (.heading | markdownify) | safeHTML }}</h2>
+    <dl>
+      {{- range $g, $group := .groups }}
+      <div class="landing-stack-group{{ if $group.note }} is-noted{{ end }}">
+        <dt>{{ $group.label }}</dt>
+        <dd>
+          <ul>
+            {{- range $i, $item := $group.items }}
+            <li>{{ partial "landing-frame.html" (index $shapes (mod (add $i $g) 3)) }}{{ $item }}</li>
+            {{- end }}
+          </ul>
+          {{- with $group.note }}
+          <p class="landing-aside">{{ $pointer }}{{ . }}</p>
+          {{- end }}
+        </dd>
+      </div>
+      {{- end }}
+    </dl>
+  </section>
+  {{- end }}
+
+  {{- with $home.writing }}
+  <section class="landing-section landing-writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">{{ replaceRE `<em>(.+?)</em>` `<span class="landing-mark">$1</span>` (.heading | markdownify) | safeHTML }}</h2>
+    <p class="landing-lead">{{ .intro | markdownify }}</p>
+    <div class="landing-posts">
+      {{- range $paginator.Pages }}
+      <article class="landing-post">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        <h3><span>{{ .Title | markdownify }}</span>{{ $arrow }}</h3>
+        <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+      </article>
+      {{- end }}
+    </div>
+    <p class="landing-more-row">
+      {{- range $i, $link := .links }}
+      <a class="landing-more{{ if eq $i 0 }} is-main{{ end }}" href="{{ $link.url | relURL }}"><span>{{ $link.label }}</span>{{ if eq $i 0 }}{{ $arrow }}{{ end }}</a>
+      {{- end }}
+    </p>
+  </section>
+  {{- end }}
+
+  {{- with $home.contact }}
+  <section class="landing-section landing-contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">{{ replaceRE `<em>(.+?)</em>` `<span class="landing-mark">$1</span>` (.heading | markdownify) | safeHTML }}</h2>
+    <p class="landing-lead">{{ .text | markdownify }}</p>
+    {{- with .action }}
+    <p class="landing-contact-action"><a class="landing-more" href="{{ .url | relURL }}"><span>{{ .label }}</span>{{ $arrow }}</a></p>
+    {{- end }}
+    {{- with .also }}
+    <p class="landing-contact-also">{{ . | markdownify }}</p>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with $home.phone_more }}
+  <nav class="landing-phone-more" aria-label="More pages">
+    {{- range . }}
+    <a href="{{ .url | relURL }}">{{ .label }}</a>
+    {{- end }}
+  </nav>
+  {{- end }}
+
+</div>
