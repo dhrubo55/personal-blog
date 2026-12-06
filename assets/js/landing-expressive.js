@@ -1,16 +1,17 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reducedMotion.matches || location.hash || !window.IntersectionObserver || !Element.prototype.animate) return;
+  if (!window.IntersectionObserver || !Element.prototype.animate) return;
 
   const active = new Set();
   const entrances = new Map();
   const easing = 'cubic-bezier(.16, 1, .3, 1)';
-  let stopped = false;
+  let stopped = Boolean(reducedMotion.matches || location.hash || window.scrollY > 0);
+  let diagramReady = stopped;
   const observer = new IntersectionObserver(entries => {
     if (stopped) return;
     for (const entry of entries) {
       const entrance = entrances.get(entry.target);
-      if (!entry.isIntersecting || entry.intersectionRatio < entrance.minimum) continue;
+      if (!entrance || !entry.isIntersecting || entry.intersectionRatio < entrance.minimum) continue;
       observer.unobserve(entry.target);
       entrances.delete(entry.target);
       entry.target.classList.remove('expressive-pending');
@@ -40,6 +41,7 @@
   }
 
   function revealWhenReached(element, play, includeVisible = false, minimum = .08) {
+    if (stopped) return;
     const bounds = element.getBoundingClientRect();
     if (bounds.top < window.innerHeight && bounds.bottom > 0) {
       if (!includeVisible) return;
@@ -56,7 +58,9 @@
   }
 
   function finishEntrances() {
+    if (stopped) return;
     stopped = true;
+    diagramReady = true;
     observer.disconnect();
     entrances.clear();
     for (const animation of active) animation.cancel();
@@ -65,14 +69,31 @@
   }
 
   // A destination or a keyboard action should never wait for an entrance.
-  document.addEventListener('keydown', finishEntrances, { once: true, capture: true });
+  document.addEventListener('keydown', event => {
+    finishEntrances();
+    if (event.target !== loopButton) setLoopPaused(true);
+  }, { capture: true });
   document.addEventListener('focusin', event => {
-    if (event.target.matches(':focus-visible') || event.target.closest('.expressive-pending')) finishEntrances();
+    if (event.target.matches(':focus-visible') || event.target.closest('.expressive-pending')) {
+      finishEntrances();
+      if (event.target !== loopButton) setLoopPaused(true);
+    }
   });
-  window.addEventListener('hashchange', finishEntrances, { once: true });
-  window.addEventListener('beforeprint', finishEntrances);
-  reducedMotion.addEventListener('change', event => { if (event.matches) finishEntrances(); });
-  window.addEventListener('pageshow', event => { if (event.persisted || window.scrollY > 0) finishEntrances(); });
+  window.addEventListener('hashchange', () => { finishEntrances(); refreshLoopVisibility(); });
+  window.addEventListener('beforeprint', () => {
+    finishEntrances();
+    flowState.printing = true;
+    syncLoop();
+  });
+  window.addEventListener('afterprint', () => { flowState.printing = false; syncLoop(); });
+  reducedMotion.addEventListener('change', event => { if (event.matches) finishEntrances(); syncLoop(); });
+  document.addEventListener('visibilitychange', syncLoop);
+  window.addEventListener('pagehide', () => { flowState.pageActive = false; syncLoop(); });
+  window.addEventListener('pageshow', event => {
+    flowState.pageActive = true;
+    if (event.persisted || window.scrollY > 0) finishEntrances();
+    refreshLoopVisibility();
+  });
 
   enter(document.querySelector('.landing-hello'), { duration: 360, distance: 7, blur: 1 });
   enter(document.getElementById('hero-title'), { duration: 520, delay: 55, distance: 10, blur: 2 });
@@ -138,19 +159,80 @@
     { node: 2, delay: 610, duration: 200 },
     { node: 0, delay: 900, duration: 180 }
   ];
-  let flowAnimation;
-  function playSketchFlow() {
-    if (stopped || flowAnimation?.playState === 'running') return;
-    for (const leg of legs) animate(leg.marker, leg.frames, { delay: leg.delay, duration: leg.duration, easing: 'cubic-bezier(.4, 0, .2, 1)' });
-    for (const step of acknowledge) {
-      flowAnimation = animate(feedback[step.node], [
-        { opacity: 0, easing },
+  const cycleDuration = 1080 + 2000;
+  function createLoop(element, segments) {
+    const frames = [
+      { ...segments[0].frames[0], offset: 0 },
+      ...segments.flatMap(segment => segment.frames.map(frame => ({
+        ...frame, offset: (segment.delay + frame.offset * segment.duration) / cycleDuration
+      }))),
+      { ...segments.at(-1).frames.at(-1), offset: 1 }
+    ];
+    const animation = element.animate(frames, { duration: cycleDuration, iterations: Infinity, easing: 'linear', fill: 'both' });
+    animation.pause();
+    animation.currentTime = 0;
+    return animation;
+  }
+  // Each outline owns one timeline, including both frontend acknowledgements.
+  const flowAnimations = [
+    ...legs.map(leg => createLoop(leg.marker, [leg])),
+    ...feedback.map((outline, node) => createLoop(outline, acknowledge.filter(step => step.node === node).map(step => ({
+      ...step,
+      frames: [
+        { opacity: 0, offset: 0, easing },
         { opacity: 1, offset: .2 },
         { opacity: 1, offset: .6, easing: 'cubic-bezier(.4, 0, 1, 1)' },
-        { opacity: 0 }
-      ], { delay: step.delay, duration: step.duration, easing: 'linear', fill: 'none' });
+        { opacity: 0, offset: 1 }
+      ]
+    }))))
+  ];
+  const flowState = { playing: false, inView: false, userPaused: false, printing: false, pageActive: false };
+  const loopButton = document.createElement('button');
+  loopButton.type = 'button';
+  loopButton.className = 'sketch-motion-toggle';
+  // The illustration stays decorative; its motion control is keyboard accessible.
+  for (const child of sketch.children) child.setAttribute('aria-hidden', 'true');
+  sketch.removeAttribute('aria-hidden');
+  sketch.append(loopButton);
+  loopButton.addEventListener('click', () => setLoopPaused(!flowState.userPaused));
+
+  function setLoopPaused(paused) {
+    flowState.userPaused = paused;
+    syncLoop();
+  }
+  function syncLoop() {
+    const label = flowState.userPaused ? 'Resume animation' : 'Pause animation';
+    loopButton.textContent = label;
+    loopButton.hidden = reducedMotion.matches;
+    const playing = diagramReady && flowState.inView && flowState.pageActive && !flowState.userPaused && !flowState.printing && !document.hidden && !reducedMotion.matches;
+    if (playing === flowState.playing) return;
+    flowState.playing = playing;
+    const startTime = document.timeline.currentTime;
+    for (const animation of flowAnimations) {
+      if (playing) {
+        animation.currentTime = 0;
+        animation.play();
+        animation.startTime = startTime;
+      } else {
+        animation.pause();
+        animation.currentTime = 0;
+      }
     }
   }
+  function refreshLoopVisibility() {
+    const bounds = sketch.getBoundingClientRect();
+    const visibleHeight = Math.min(bounds.bottom, window.innerHeight - 24) - Math.max(bounds.top, 0);
+    flowState.inView = visibleHeight / bounds.height >= .45;
+    syncLoop();
+  }
+  const flowObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      flowState.inView = entry.isIntersecting && entry.intersectionRatio >= .45;
+      syncLoop();
+    }
+  }, { threshold: [0, .45], rootMargin: '0px 0px -24px 0px' });
+  flowObserver.observe(sketch);
+  refreshLoopVisibility();
 
   revealWhenReached(sketch, () => {
     enter(stages[0], { duration: 260, delay: 80, distance: 6 });
@@ -161,11 +243,9 @@
     enter(bridge, { duration: 180, delay: 180, distance: 0 });
     enter(sketch.querySelector('.sketch-note-top'), { duration: 220, delay: 180, distance: 3 });
     enter(sketch.querySelector('.sketch-note-bottom'), { duration: 220, delay: 400, distance: 3 });
-    playSketchFlow();
+    diagramReady = true;
+    refreshLoopVisibility();
   }, true, .45);
-  sketch.addEventListener('pointerenter', () => {
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !sketch.classList.contains('expressive-pending')) playSketchFlow();
-  });
 
   const sections = document.querySelectorAll('.landing-about, .landing-tool-group, .lp-head, .lp-job, .lp-intro, .lp-writing__grid > div, .lp-newsletter__panel, .lp-ccards, .lp-sign');
   for (const element of sections) {

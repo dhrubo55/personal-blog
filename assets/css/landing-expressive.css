@@ -1,4 +1,4 @@
-/* Loaded only by the expressive comparison preview. */
+/* Motion for the homepage. */
 .landing[data-motion-variant="expressive"] .landing-name-stroke { transform-origin: left center; }
 .motion-sketch-browser { --node-accent: var(--landing-accent); }
 .motion-sketch-services { --node-accent: var(--landing-teal); }
@@ -16,6 +16,26 @@
 .motion-sketch-packet--request { fill: var(--landing-teal); }
 .motion-sketch-packet--read { fill: var(--landing-yellow); }
 .motion-sketch-packet--response { fill: var(--landing-accent); }
+.sketch-motion-toggle {
+  position: absolute;
+  left: 2%;
+  bottom: -31px;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--landing-muted);
+  font: 400 12px/1.4 "DM Sans", sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transform: rotate(-1deg);
+  cursor: pointer;
+}
+.sketch-motion-toggle:hover { color: var(--landing-accent); }
+.sketch-motion-toggle[hidden] { display: none; }
+@media print {
+  .sketch-motion-toggle { display: none !important; }
+}
 @media screen {
   .landing[data-motion-variant="expressive"] .expressive-pending { opacity: 0; }
 }

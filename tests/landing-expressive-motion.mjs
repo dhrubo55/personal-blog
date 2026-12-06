@@ -41,13 +41,38 @@ const runningCount = page => page.evaluate(() => document.getAnimations().filter
 const settled = page => page.waitForTimeout(1200);
 
 try {
-  await check('option 2 runs a finite headline and illustration sequence', async () => {
+  await check('the diagram repeats automatically with a two-second quiet interval', async () => {
+    const { context, page } = await open();
+    try {
+      const loops = await page.locator('.motion-sketch-packet').evaluateAll(elements => elements.flatMap(el => el.getAnimations()).filter(a => a.effect.getTiming().iterations === Infinity).length);
+      assert.equal(loops, 3, 'All three markers should loop without a hover');
+      await page.waitForFunction(() => {
+        const marker = document.querySelector('.motion-sketch-packet--read');
+        return marker.getAnimations().some(a => a.effect.getComputedTiming().currentIteration >= 1) && Number(getComputedStyle(marker).opacity) > .8;
+      }, null, { timeout: 6500 });
+      await page.evaluate(() => {
+        window.flowLoops = document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity);
+        for (const animation of window.flowLoops) animation.pause();
+      });
+      for (const time of [1400, 2800]) {
+        await page.evaluate(time => { for (const animation of window.flowLoops) animation.currentTime = time; }, time);
+        assert.equal(await page.locator('.motion-sketch-packet, .motion-sketch-feedback').evaluateAll(elements => elements.every(el => Number(getComputedStyle(el).opacity) === 0)), true, 'The diagram should rest between cycles');
+      }
+      for (const time of [600, 3680]) {
+        await page.evaluate(time => { for (const animation of window.flowLoops) animation.currentTime = time; }, time);
+        assert.ok(await page.locator('.motion-sketch-packet--read').evaluate(el => Number(getComputedStyle(el).opacity) > .8), 'The next cycle should repeat the same visible flow');
+      }
+      assert.equal(await page.locator('.motion-sketch-browser').evaluate(el => el.getAnimations().length), 0, 'The browser node should remain still after its entrance');
+    } finally { await context.close(); }
+  });
+
+  await check('the intro enters once while only request feedback loops', async () => {
     const { context, page, errors } = await open();
     try {
       assert.equal(await page.locator('body').getAttribute('data-motion-variant'), 'expressive');
       const samples = await page.evaluate(() => window.entranceSamples);
       assert.ok(samples.some(a => a.id === 'hero-title'), 'The headline should enter');
-      const diagram = samples.filter(a => a.target?.startsWith('motion-sketch-'));
+      const diagram = samples.filter(a => a.target?.startsWith('motion-sketch-') && a.timing.iterations === 1);
       assert.ok(diagram.length >= 3, 'The illustration should have a composed sequence');
       assert.ok(new Set(diagram.map(a => a.timing.delay)).size >= 3, 'Diagram stages should enter in order');
       for (const animation of diagram) {
@@ -59,15 +84,20 @@ try {
         assert.ok(packet.frames.length >= 12, 'Markers should follow the curved connections rather than a straight shortcut');
       }
       for (const animation of samples) {
-        assert.equal(animation.timing.iterations, 1, 'Entrances must not loop');
-        assert.ok(animation.timing.duration + animation.timing.delay <= 1100, 'The intro should finish promptly');
+        if (animation.timing.iterations === Infinity) {
+          assert.match(animation.target, /motion-sketch-(?:packet|feedback)/, 'Only the flow markers and acknowledgements may loop');
+          assert.equal(animation.timing.duration, 3080);
+        } else {
+          assert.equal(animation.timing.iterations, 1, 'Page and node entrances must not loop');
+          assert.ok(animation.timing.duration + animation.timing.delay <= 1100, 'The intro should finish promptly');
+        }
         for (const frame of animation.frames) {
           assert.ok(Object.keys(frame).every(key => ['offset', 'computedOffset', 'easing', 'composite', 'opacity', 'transform', 'filter'].includes(key)), `Unexpected animated property: ${JSON.stringify(frame)}`);
         }
       }
       await page.screenshot({ path: `${output}/desktop-in-motion.png` });
       await settled(page);
-      assert.equal(await runningCount(page), 0, 'The intro should settle completely');
+      assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations !== Infinity && a.playState === 'running').length), 0, 'The intro should settle completely');
       assert.equal(await page.locator('h1').evaluate(el => getComputedStyle(el).opacity), '1');
       await page.screenshot({ path: `${output}/desktop-settled.png` });
       await page.locator('#theme-toggle').click();
@@ -92,30 +122,65 @@ try {
     } finally { await context.close(); }
   });
 
-  await check('hover replays the settled request flow without rebuilding or queuing it', async () => {
+  await check('the accessible control pauses and resumes one shared flow', async () => {
     const { context, page } = await open();
     try {
       await settled(page);
       await page.locator('#theme-toggle').click();
       await page.waitForTimeout(250);
-      const sketch = page.locator('.landing-sketch');
-      await sketch.hover();
-      await page.waitForFunction(() => document.getAnimations().filter(a => a.effect.target.matches('.motion-sketch-packet')).length === 3);
-      const wrappers = await sketch.locator('[class^="motion-sketch-"]').count();
-      assert.equal(await page.locator('.motion-sketch-browser').evaluate(el => el.getAnimations().length), 0, 'Hover should replay the flow, not the node entrance');
-      await page.mouse.move(0, 0);
-      await sketch.hover();
-      const packetCount = await page.evaluate(() => document.getAnimations().filter(a => a.effect.target.matches('.motion-sketch-packet')).length);
-      assert.ok(packetCount <= 3, 'Rapid re-entry must not queue duplicate flows');
-      assert.equal(await sketch.locator('[class^="motion-sketch-"]').count(), wrappers);
-      await settled(page);
+      const control = page.getByRole('button', { name: 'Pause animation', exact: true });
+      assert.equal(await control.count(), 1, 'The accessible name should match the visible label');
+      await control.click();
+      assert.equal(await page.getByRole('button', { name: 'Resume animation', exact: true }).isVisible(), true);
       assert.equal(await runningCount(page), 0);
-      const hiddenPackets = await page.locator('.motion-sketch-packet').evaluateAll(elements => elements.every(el => getComputedStyle(el).opacity === '0'));
-      assert.equal(hiddenPackets, true, 'The finished diagram should be still');
+      await page.waitForTimeout(3300);
+      assert.equal(await runningCount(page), 0, 'Manual pause must persist across a complete cycle');
+      await page.getByRole('button', { name: 'Resume animation', exact: true }).focus();
+      await page.keyboard.press('Space');
+      assert.equal(await page.getByRole('button', { name: 'Pause animation', exact: true }).isVisible(), true);
+      assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity && a.playState === 'running').length), 6);
+      await page.getByRole('button', { name: 'Pause animation', exact: true }).click({ clickCount: 4, delay: 20 });
+      assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity).length), 6, 'Rapid toggles must not add duplicate loops');
+      assert.equal(await page.locator('.motion-sketch-browser').evaluate(el => el.getAnimations().length), 0, 'Resuming must not rebuild the diagram');
       await page.keyboard.press('Tab');
-      await page.mouse.move(0, 0);
-      await sketch.hover();
-      assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.target.matches('.motion-sketch-packet')).length), 0, 'Keyboard use should keep the diagram static');
+      assert.equal(await runningCount(page), 0, 'Keyboard navigation should pause the diagram');
+    } finally { await context.close(); }
+  });
+
+  await check('offscreen loops stay paused and resume when the diagram returns', async () => {
+    const { context, page } = await open();
+    try {
+      await settled(page);
+      await page.locator('#work').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector('.motion-sketch-packet').getAnimations().every(a => a.playState === 'paused' && a.currentTime === 0));
+      await page.waitForTimeout(3300);
+      assert.equal(await page.locator('.motion-sketch-packet').first().evaluate(el => el.getAnimations().every(a => a.currentTime === 0)), true);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForFunction(() => document.querySelector('.motion-sketch-packet').getAnimations().every(a => a.playState === 'running'));
+    } finally { await context.close(); }
+  });
+
+  await check('visibility and page lifecycle events suspend and restore the existing loop', async () => {
+    const { context, page } = await open();
+    try {
+      await settled(page);
+      // Emulate the document visibility boundary, which headless tabs keep visible.
+      await page.evaluate(() => {
+        Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      assert.equal(await runningCount(page), 0);
+      assert.equal(await page.locator('.motion-sketch-packet').first().evaluate(el => el.getAnimations().every(a => a.currentTime === 0)), true);
+      await page.evaluate(() => {
+        Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+        document.dispatchEvent(new Event('visibilitychange'));
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity && a.playState === 'running').length), 6);
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+      assert.equal(await runningCount(page), 0);
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+      assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity && a.playState === 'running').length), 6);
     } finally { await context.close(); }
   });
 
@@ -165,7 +230,10 @@ try {
       assert.equal(await page.locator('.lp-writing .lp-head').evaluate(el => getComputedStyle(el).opacity), '1');
       await page.goto(`${url}?deep-link-check#contact`, { waitUntil: 'domcontentloaded' });
       assert.equal(await pendingCount(page), 0);
-      assert.equal((await page.evaluate(() => window.entranceSamples)).length, 0);
+      assert.equal((await page.evaluate(() => window.entranceSamples)).filter(a => a.timing.iterations !== Infinity).length, 0);
+      await page.waitForFunction(() => document.querySelector('.motion-sketch-packet').getAnimations().every(a => a.playState === 'paused'));
+      await page.locator('.combined-top-link').click();
+      await page.waitForFunction(() => document.querySelector('.motion-sketch-packet').getAnimations().every(a => a.playState === 'running'));
     } finally { await context.close(); }
   });
 
@@ -173,8 +241,11 @@ try {
     const reduced = await open({ reducedMotion: 'reduce' });
     try {
       assert.equal(await pendingCount(reduced.page), 0);
-      assert.equal((await reduced.page.evaluate(() => window.entranceSamples)).length, 0);
+      assert.equal(await runningCount(reduced.page), 0);
+      assert.equal((await reduced.page.evaluate(() => window.entranceSamples)).filter(a => a.timing.iterations !== Infinity).length, 0);
       assert.equal(await reduced.page.locator('h1').evaluate(el => getComputedStyle(el).opacity), '1');
+      await reduced.page.emulateMedia({ reducedMotion: 'no-preference' });
+      await reduced.page.waitForFunction(() => document.querySelector('.motion-sketch-packet')?.getAnimations().some(a => a.playState === 'running'));
     } finally { await reduced.context.close(); }
     const { context, page } = await open();
     try {
@@ -199,6 +270,14 @@ try {
         await page.waitForFunction(() => document.getAnimations().some(a => a.effect.target.getAttribute('class')?.startsWith('motion-sketch-')));
         await settled(page);
         assert.equal(await sketch.evaluate(el => getComputedStyle(el).opacity), '1');
+        const control = page.getByRole('button', { name: 'Pause animation', exact: true });
+        assert.equal(await control.isVisible(), true);
+        const overlap = await control.evaluate(el => {
+          const a = el.getBoundingClientRect();
+          const b = document.querySelector('.sketch-note-bottom').getBoundingClientRect();
+          return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        });
+        assert.equal(overlap, 0, 'The pause control must not overlap the handwritten note');
         await page.screenshot({ path: `${output}/mobile-${width}-diagram.png` });
         await page.locator('.lp-ccards').scrollIntoViewIfNeeded();
         await settled(page);
@@ -209,14 +288,28 @@ try {
     });
   }
 
-  await check('printing shows offscreen content and finishes active entrances', async () => {
+  await check('printing shows all content and preserves the visitors pause choice', async () => {
     const { context, page } = await open();
     try {
       await page.emulateMedia({ media: 'print' });
       assert.equal(await page.locator('.lp-job').first().evaluate(el => getComputedStyle(el).opacity), '1', 'Offscreen entries must be visible in print media');
+      await page.evaluate(() => {
+        window.addEventListener('beforeprint', () => {
+          window.printMotionState = {
+            running: document.getAnimations().filter(a => a.playState === 'running').length,
+            controlDisplay: getComputedStyle(document.querySelector('.sketch-motion-toggle')).display
+          };
+        });
+      });
       await page.pdf({ path: `${output}/print-check.pdf`, printBackground: true });
       assert.equal(await pendingCount(page), 0, 'Native printing should reveal all remaining content');
-      assert.equal(await runningCount(page), 0, 'Native printing should finish active entrances');
+      assert.deepEqual(await page.evaluate(() => window.printMotionState), { running: 0, controlDisplay: 'none' });
+      await page.emulateMedia({ media: 'screen' });
+      assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity && a.playState === 'running').length), 6, 'A previously running loop should resume after printing');
+      await page.getByRole('button', { name: 'Pause animation', exact: true }).click();
+      await page.pdf({ path: `${output}/print-paused-check.pdf` });
+      assert.equal(await runningCount(page), 0, 'A manually paused loop should stay paused after printing');
+      assert.equal(await page.getByRole('button', { name: 'Resume animation', exact: true }).isVisible(), true);
     } finally { await context.close(); }
   });
 
