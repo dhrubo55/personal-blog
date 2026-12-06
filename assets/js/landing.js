@@ -14,3 +14,9 @@ themeToggle.addEventListener('click', () => {
   try { localStorage.setItem('pref-theme', nextTheme); } catch { /* The theme still works when storage is blocked. */ }
   updateThemeLabel();
 });
+
+const topLink = document.querySelector(".combined-top-link");
+const updateTopLink = () => { topLink.hidden = window.scrollY < 600; };
+updateTopLink();
+window.addEventListener("scroll", updateTopLink, { passive: true });
+window.addEventListener("pageshow", updateTopLink);

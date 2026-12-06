@@ -1,0 +1,80 @@
+[
+  {
+    "name": "JavaScript",
+    "file": "javascript.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/javascript/javascript-original.svg",
+    "sha256": "0656ff65fc8eeacda5c78d7f9ffe91ec1eb919db64f56e0b7dcd460af4bbd36c"
+  },
+  {
+    "name": "TypeScript",
+    "file": "typescript.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/typescript/typescript-original.svg",
+    "sha256": "c9191199f4049920c2fc19035b8a6664f37f4689fcd9e8434e786097e78863f0"
+  },
+  {
+    "name": "Vue 3",
+    "file": "vue.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/vuejs/vuejs-original.svg",
+    "sha256": "4cc1153600c0845c645ac6c718c11d516d6899079a0dc406e3d62f68b1d02c49"
+  },
+  {
+    "name": "AngularJS",
+    "file": "angularjs.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/angularjs/angularjs-original.svg",
+    "sha256": "cf86e31141b6a1c2cf40a7eafebed7db0b3843137f7445bb70398f1887cb9641"
+  },
+  {
+    "name": "Java",
+    "file": "java.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/java/java-original.svg",
+    "sha256": "7582e518a9c02425f97155e5a3bd39d1a3a7d421b78caf9c8df7443dad3edc5d"
+  },
+  {
+    "name": "Spring Boot",
+    "file": "spring.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/spring/spring-original.svg",
+    "sha256": "4bae92720d27acb7d8cde3bed758a26aed07cd81c353f59ab379b8dd651ff973"
+  },
+  {
+    "name": "Erlang",
+    "file": "erlang.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/erlang/erlang-original.svg",
+    "sha256": "b605010afdc6ac75a2c53ebbf079bbcc47948133fcb1765f8b5eec8494a6d9c0"
+  },
+  {
+    "name": "MySQL",
+    "file": "mysql.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/mysql/mysql-original.svg",
+    "sha256": "f73fa5d6b9da33fbf540ff96f5360c24b6d29d883ecfe6fcaecf89a8d3456067"
+  },
+  {
+    "name": "PostgreSQL",
+    "file": "postgresql.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/postgresql/postgresql-original.svg",
+    "sha256": "f220a436258ed014c512ba4f9c0de6b9e5c2c4b55331a0a29f8c7a1a12c36443"
+  },
+  {
+    "name": "Docker",
+    "file": "docker.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/docker/docker-original.svg",
+    "sha256": "3fd830ea69431ed7a0b8d068cd5b34ad3f00a1a78195d50f13ff56713f2462e1"
+  },
+  {
+    "name": "Git",
+    "file": "git.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/git/git-original.svg",
+    "sha256": "717a57ea97bf7e86de721dab3e68afac66332a10676d5c9abce4ae6a5a9c9983"
+  },
+  {
+    "name": "Google Vertex AI",
+    "file": "google-cloud.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/googlecloud/googlecloud-original.svg",
+    "sha256": "1615b3e53228faa14378f1abb2b78e5f6c3f0ec562bc37db3efde885714e6c2f"
+  },
+  {
+    "name": "Gemini",
+    "file": "gemini.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/15.0.0/icons/googlegemini.svg",
+    "sha256": "404eba6940a54e63d40edcce2d2e7cb2b3dbfec765e7a1d523662b6f4e0d6747"
+  }
+]

@@ -1,0 +1,19 @@
+<header class="header site-header">
+  <nav class="header-nav" aria-label="Main navigation">
+    <a class="site-wordmark" href="{{ "" | absLangURL }}" accesskey="h" aria-label="Mohibul Hassan, home">mohibul<span>.</span></a>
+    <ul id="menu" class="menu">
+      {{- $currentPage := . -}}
+      {{- range slice (dict "Name" "About" "URL" "about/") (dict "Name" "Writing" "URL" "blog/") (dict "Name" "Résumé" "URL" "resume.pdf") (dict "Name" "Say hello" "URL" "#contact") (dict "Name" "RSS" "URL" "index.xml") -}}
+        {{- $url := .URL | absLangURL -}}
+        {{- $active := eq (strings.TrimSuffix "/" $url) (strings.TrimSuffix "/" $currentPage.Permalink) -}}
+        <li><a href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}><span{{ if $active }} class="active"{{ end }}>{{ .Name }}</span></a></li>
+      {{- end }}
+    </ul>
+    {{- if not site.Params.disableThemeToggle }}
+    <button id="theme-toggle" class="theme-toggle" accesskey="t" title="Toggle theme (Alt + T)" aria-label="Toggle theme">
+      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    {{- end }}
+  </nav>
+</header>

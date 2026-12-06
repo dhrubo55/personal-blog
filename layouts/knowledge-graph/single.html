@@ -15,8 +15,11 @@
     <p class="java-graph-kicker">Interactive Atlas</p>
     <h1>{{ .Title }}</h1>
     <p>{{ .Description | default "Explore the 100DaysOfJava journey as a connected knowledge graph. Zoom, search, filter by topic, and jump straight into any post." }}</p>
+  <p class="java-graph-help">Scroll to zoom. Drag to pan. Select a node for details.</p>
   </header>
 
+  <details class="java-graph-explainer-details">
+    <summary>How to read the map</summary>
   <section class="java-graph-explainer" aria-label="How to read this graph">
     <article>
       <h2>What this is</h2>
@@ -32,6 +35,7 @@
     </article>
   </section>
 
+  </details>
   <section class="java-graph-toolbar" aria-label="Graph controls">
     <label class="java-graph-control java-graph-control-search">
       <span>Search</span>

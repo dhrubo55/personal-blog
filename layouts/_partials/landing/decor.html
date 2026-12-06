@@ -1,0 +1,5 @@
+{{- /* Scattered margin doodles for one section. Positions live in landing.css under .lp-decor--AT.
+   Usage: partial "landing/decor.html" (dict "at" "hero" "items" (slice "spark" "braces")) */ -}}
+<div class="lp-decor lp-decor--{{ .at }}" aria-hidden="true">
+  {{- range .items }}<span class="lp-decor__item lp-decor__item--{{ . }}">{{ partial "landing/doodle.html" . }}</span>{{ end -}}
+</div>

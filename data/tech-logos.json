@@ -1,0 +1,15 @@
+{
+  "JavaScript": "/tech/javascript.svg",
+  "TypeScript": "/tech/typescript.svg",
+  "Vue 3": "/tech/vue.svg",
+  "AngularJS": "/tech/angularjs.svg",
+  "Java": "/tech/java.svg",
+  "Spring Boot": "/tech/spring.svg",
+  "Erlang": "/tech/erlang.svg",
+  "MySQL": "/tech/mysql.svg",
+  "PostgreSQL": "/tech/postgresql.svg",
+  "Docker": "/tech/docker.svg",
+  "Git": "/tech/git.svg",
+  "Google Vertex AI": "/tech/google-cloud.svg",
+  "Gemini": "/tech/gemini.svg"
+}
