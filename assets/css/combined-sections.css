@@ -75,8 +75,8 @@ body.combined-landing {
 [data-theme="light"] :is(.lp-decor--hero .lp-decor__item:nth-child(6), .lp-decor--about .lp-decor__item:nth-child(3), .lp-decor--contact .lp-decor__item:nth-child(4)) { opacity: 0.55; }
 .landing-sections .doodle { filter: url(#lp-wobble); }
 
-.lp-section { padding: 88px 0; }
-.lp-head { position: relative; display: inline-block; margin-bottom: 40px; }
+.lp-section { padding: 64px 0; }
+.lp-head { position: relative; display: inline-block; margin-bottom: 32px; }
 .lp-head h2 {
   font-family: var(--lp-display);
   font-weight: 400;
@@ -439,15 +439,15 @@ body.combined-landing {
   --lp-amber: #865b0c;
 }
 body.combined-landing { background: var(--landing-bg); }
-.landing-sections { padding-top: 16px; background-blend-mode: normal; }
+.landing-sections { padding-top: 0; background-blend-mode: normal; }
 .landing-sections .lp-wrap { width: min(1080px, calc(100% - 96px)); max-width: none; padding-inline: 0; }
 .landing-sections :is(h2,h3,h4) { color: var(--lp-ink); }
 .landing-sections .lp-head h2 { font-family: var(--lp-display); font-weight: 400; }
 .landing-sections .lp-job__company { font-family: var(--lp-display); font-size: 40px; font-weight: 400; line-height: 1.05; margin-bottom: 8px; }
-.landing-sections .lp-job__intro { margin-bottom: 36px; }
+.landing-sections .lp-job__intro { margin-bottom: 24px; }
 .landing-sections .lp-job__items p { margin-top: 6px; font-size: 16.5px; }
 .landing-sections .lp-job__role { font-size: 16px; }
-.landing-sections .lp-intro { margin: -6px 0 40px; }
+.landing-sections .lp-intro { margin: 0 0 32px; }
 .landing-sections .lp-tag { margin-bottom: 14px; }
 .landing-sections .lp-tag--blue { margin-bottom: 22px; }
 .landing-sections .lp-sign { margin-top: 34px; padding-inline-end: 12px; }
@@ -487,20 +487,43 @@ body.combined-landing { background: var(--landing-bg); }
 .combined-top-link { position: fixed; inset: auto 24px 24px auto; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--landing-muted); border-radius: 50%; background: var(--landing-bg); color: var(--landing-ink); z-index: 10; }
 .combined-top-link[hidden] { display: none; }
 .combined-top-link:hover { border-color: var(--landing-accent); }
-@media (max-width: 700px) {
+@media (max-width: 720px) {
   .landing-sections .lp-wrap { width: calc(100% - 48px); }
-  .landing-sections .lp-section { padding-block: 48px; }
+  .landing-sections .lp-section { padding-block: 40px; }
   .landing-sections .lp-job__company { font-size: 36px; }
-  .landing-sections .lp-job__items p { font-size: 16.5px; }
+  .landing-sections .lp-job__items p { font-size: 17px; }
   .landing-sections .lp-post__title { font-size: 18px; }
   .landing-sections .lp-places { margin-top: 2px; }
   .landing-tool-tags li { padding: 7px 9px; font-size: 13px; }
   .combined-top-link { display: none; }
 }
+@media (max-width: 520px) {
+  /* Give titles the full reading width; keep the date with its post. */
+  .landing-sections .lp-post { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding-block: 16px; }
+  .landing-sections .lp-post__date { grid-row: auto; justify-self: start; margin-bottom: 4px; }
+  .landing-sections .lp-post__title { line-height: 1.6; }
+  .landing-sections .lp-job__items li { row-gap: 8px; }
+  .landing-sections .lp-places { padding-inline: 40px 16px; }
+  .landing-sections .lp-places::after {
+    background:
+      linear-gradient(90deg, transparent 0 22px, color-mix(in srgb, var(--lp-coral) 60%, transparent) 22px 24px, transparent 24px),
+      repeating-linear-gradient(180deg, transparent 0 calc(var(--rule) - 1.5px), color-mix(in srgb, var(--lp-blue) 30%, transparent) calc(var(--rule) - 1.5px) var(--rule));
+  }
+  /* Keep every doodle, in the space above the heading instead of over text. */
+  .lp-decor--writing .lp-decor__item:nth-child(1) { top: -32px; right: 8px; width: 32px; height: 32px; }
+  .lp-decor--writing .lp-decor__item:nth-child(3) { top: -32px; left: auto; right: 64px; width: 24px; height: 24px; }
+  .lp-decor--work .lp-decor__item:nth-child(1) { top: -32px; right: 4px; width: 32px; height: 32px; }
+  .lp-decor--work .lp-decor__item:nth-child(2) { top: -28px; right: 56px; width: 36px; height: 28px; }
+  .lp-decor--work .lp-decor__item:nth-child(3) { top: -28px; left: auto; right: 108px; width: 24px; height: 24px; }
+  /* Let addresses use the full card width on narrow phones. */
+  .landing-sections .lp-ccard { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px 12px; }
+  .landing-sections .lp-ccard__icon .doodle { width: 32px; height: 32px; }
+  .landing-sections .lp-ccard__text { display: contents; }
+  .landing-sections .lp-ccard__text span { grid-column: 1 / -1; font-size: 16px; }
+}
 @media (max-width: 430px) {
   .landing-sections .lp-wrap { width: calc(100% - 44px); }
   .landing-sections .lp-head h2 { font-size: clamp(35px, 9vw, 40px); }
-  .landing-sections .lp-post { grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lp-title-ink { transition: none; }
@@ -558,7 +581,7 @@ body.combined-landing { background: var(--landing-bg); }
   background: color-mix(in srgb, var(--lp-blue) 18%, transparent);
   outline-color: var(--lp-blue);
 }
-@media (max-width: 700px) {
+@media (max-width: 720px) {
   .lp-newsletter__panel { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 24px; padding: 28px 24px; }
   .landing-sections .lp-newsletter p { font-size: 17px; }
 }

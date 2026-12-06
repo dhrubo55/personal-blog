@@ -106,7 +106,7 @@
       <li>
         <a class="lp-ccard" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>
           <span class="lp-ccard__icon">{{ partial "landing/doodle.html" .icon }}</span>
-          <span class="lp-ccard__text"><strong>{{ .title }}</strong><span>{{ .text }}</span></span>
+          <span class="lp-ccard__text"><strong>{{ .title }}</strong><span>{{ if hasPrefix .url "mailto:" }}{{ replace (htmlEscape .text) "@" "<wbr>@" | safeHTML }}{{ else }}{{ .text }}{{ end }}</span></span>
         </a>
       </li>
       {{- end }}

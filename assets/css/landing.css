@@ -350,11 +350,11 @@
 }
 .sketch-node-label {
   fill:var(--landing-ink);
-  font:14px "DM Sans",sans-serif
+  font:16px "DM Sans",sans-serif
 }
 .sketch-window-label {
   fill:var(--landing-muted);
-  font:10px "DM Sans",sans-serif
+  font:16px "DM Sans",sans-serif
 }
 .landing-section {
   border-top:1px solid var(--landing-border);
@@ -684,6 +684,9 @@
   .sketch-note {
     font-size:23px
   }
+  .sketch-node-label,.sketch-window-label {
+    font-size:22px
+  }
   .landing-about {
     gap:35px;
     grid-template-columns:1fr 1.6fr
@@ -767,8 +770,8 @@
     margin-top:20px!important
   }
   .landing-sketch {
-    width:min(245px,80%);
-    margin:18px auto 5px
+    width:min(360px,100%);
+    margin:28px auto 20px
   }
   .sketch-note-top {
     font-size:23px;
@@ -794,7 +797,7 @@
     font-size:22px
   }
   .landing-about-copy p {
-    font-size:15px
+    font-size:16px
   }
   .landing h2 {
     font-size:25px
@@ -834,6 +837,7 @@
     padding-top:1px
   }
   .landing-tool-group>p {
+    font-size:16px;
     min-height:0;
     max-width:none;
     margin-top:12px
