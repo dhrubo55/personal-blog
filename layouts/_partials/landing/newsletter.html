@@ -6,11 +6,10 @@
         <h2 id="lp-newsletter-title">{{ .title }}</h2>
         <p>{{ .description }}</p>
       </div>
-      {{- $publication := .url }}
-      {{- with (.url | default .fallback_url) }}
+      {{- with .url }}
       <a class="lp-newsletter__link" href="{{ . }}" rel="noopener">
         {{ partial "landing/doodle.html" "mail" }}
-        <span>{{ if $publication }}{{ hugo.Data.newsletter.link_text }}{{ else }}{{ hugo.Data.newsletter.fallback_text }}{{ end }}</span>
+        <span>{{ hugo.Data.newsletter.link_text }}</span>
       </a>
       {{- end }}
     </div>

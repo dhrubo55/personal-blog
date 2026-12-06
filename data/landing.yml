@@ -44,7 +44,6 @@ work:
           text: "Java services with Jersey and Spring Security, Erlang state machines, and front ends in Vue 3 and AngularJS, written in JavaScript and TypeScript."
         - icon: "database"
           title: "A 68 million record cleanup"
-          featured: true
           text: "I led a database cleanup after analysing about 68 million records and their cross-system dependencies. The migration removed 8 write triggers and 4 unused tables."
         - icon: "magnifier"
           title: "Production investigations"

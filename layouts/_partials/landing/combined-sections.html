@@ -2,9 +2,11 @@
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" -}}
 <div class="landing-sections">
+<svg class="lp-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="lp-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="lp-wobble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="1" seed="3" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="2.8" result="ink"/><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="1" seed="17" result="n2"/><feDisplacementMap in="SourceGraphic" in2="n2" scale="4.6" result="pass"/><feOffset in="pass" dx="1.4" dy="-1.1" result="moved"/><feComponentTransfer in="moved" result="faint"><feFuncA type="linear" slope="0.6"/></feComponentTransfer><feMerge><feMergeNode in="faint"/><feMergeNode in="ink"/></feMerge></filter></svg>
 {{- with $d.work }}
 <section class="lp-section lp-work" id="work" aria-labelledby="lp-work-title">
   <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "work" "items" (slice "check" "squiggle" "spark" "wave" "key" "squiggle")) }}
     <header class="lp-head reveal">
       <h2 id="lp-work-title">{{ .title }}</h2>
       {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
@@ -12,6 +14,7 @@
     <ol class="lp-jobs">
       {{- range $job := .jobs }}
       <li class="lp-job reveal">
+        {{ partial "landing/mark.html" (dict "name" "rule" "class" "lp-job__rule draw") }}
         <div class="lp-job__side">
           <h3 class="lp-job__company">{{ with .url }}<a href="{{ . }}" rel="noopener">{{ $job.company }}</a>{{ else }}{{ .company }}{{ end }}</h3>
           <p class="lp-job__role">{{ .role }}</p>
@@ -25,7 +28,7 @@
           {{- with .items }}
           <ul class="lp-job__items">
             {{- range . }}
-            <li{{ if .featured }} class="lp-job__item--featured"{{ end }}>
+            <li>
               <span class="lp-job__icon lp-job__icon--{{ .icon }}">{{ partial "landing/doodle.html" .icon }}</span>
               <div><h4>{{ .title }}</h4><p>{{ .text }}</p></div>
             </li>
@@ -39,12 +42,14 @@
       </li>
       {{- end }}
     </ol>
+    {{ partial "landing/mark.html" (dict "name" "rule" "class" "lp-jobs__end draw") }}
   </div>
 </section>
 {{- end }}
 {{- with $d.writing }}
 <section class="lp-section lp-writing" id="writing" aria-labelledby="lp-writing-title">
   <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "writing" "items" (slice "pencil" "squiggle" "spark" "check" "gear" "spark")) }}
     <header class="lp-head reveal">
       <h2 id="lp-writing-title">{{ .title }}</h2>
       {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
@@ -90,6 +95,7 @@
 {{- with $d.contact }}
 <section class="lp-section lp-contact" id="contact" aria-labelledby="lp-contact-title">
   <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "contact" "items" (slice "bubbles" "at" "spark" "phone" "squiggle" "plug")) }}
     <header class="lp-head reveal">
       <h2 id="lp-contact-title" class="lp-contact__title">{{ .title }}</h2>
       {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}

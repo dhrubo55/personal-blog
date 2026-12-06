@@ -354,10 +354,8 @@
 }
 .sketch-window-label {
   fill:var(--landing-muted);
-  font:12px "DM Sans",sans-serif
+  font:10px "DM Sans",sans-serif
 }
-.stack-sketch-mobile { display:none }
-.stack-sketch-mobile text { fill:var(--landing-ink);font:16px "DM Sans",sans-serif }
 .landing-section {
   border-top:1px solid var(--landing-border);
   scroll-margin-top:32px;
@@ -769,12 +767,9 @@
     margin-top:20px!important
   }
   .landing-sketch {
-    width:100%;
-    max-width:320px;
-    margin:24px auto 16px
+    width:min(245px,80%);
+    margin:18px auto 5px
   }
-  .stack-sketch { display:none }
-  .stack-sketch-mobile { display:block;width:100%;max-width:280px;height:auto;margin:0 auto }
   .sketch-note-top {
     font-size:23px;
     top:-10px
