@@ -39,6 +39,10 @@ async function open(options = {}) {
 const pendingCount = page => page.locator('.expressive-pending').count();
 const runningCount = page => page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length);
 const settled = page => page.waitForTimeout(1200);
+const flowStart = 250;
+const flowEnd = 1350;
+const pauseDuration = 2000;
+const cycleDuration = flowEnd - flowStart + pauseDuration;
 
 try {
   await check('the diagram repeats automatically with a two-second quiet interval', async () => {
@@ -49,18 +53,48 @@ try {
       await page.waitForFunction(() => {
         const marker = document.querySelector('.motion-sketch-packet--read');
         return marker.getAnimations().some(a => a.effect.getComputedTiming().currentIteration >= 1) && Number(getComputedStyle(marker).opacity) > .8;
-      }, null, { timeout: 6500 });
+      }, null, { timeout: 7500 });
       await page.evaluate(() => {
         window.flowLoops = document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity);
         for (const animation of window.flowLoops) animation.pause();
       });
-      for (const time of [1400, 2800]) {
+      const visiblePause = await page.evaluate(() => {
+        const ranges = window.flowLoops.map(animation => {
+          const frames = animation.effect.getKeyframes();
+          const first = frames.findIndex(frame => Number(frame.opacity) > 0);
+          const last = frames.findLastIndex(frame => Number(frame.opacity) > 0);
+          const duration = animation.effect.getTiming().duration;
+          return { start: frames[first - 1].computedOffset * duration, end: frames[last + 1].computedOffset * duration };
+        });
+        return window.flowLoops[0].effect.getTiming().duration - (Math.max(...ranges.map(range => range.end)) - Math.min(...ranges.map(range => range.start)));
+      });
+      assert.ok(Math.abs(visiblePause - pauseDuration) < .01, `The visible pause should remain two seconds, got ${visiblePause}ms`);
+      for (const time of [flowEnd + 100, cycleDuration + flowStart - 100]) {
         await page.evaluate(time => { for (const animation of window.flowLoops) animation.currentTime = time; }, time);
         assert.equal(await page.locator('.motion-sketch-packet, .motion-sketch-feedback').evaluateAll(elements => elements.every(el => Number(getComputedStyle(el).opacity) === 0)), true, 'The diagram should rest between cycles');
       }
-      for (const time of [600, 3680]) {
+      for (const time of [750, cycleDuration + 750]) {
         await page.evaluate(time => { for (const animation of window.flowLoops) animation.currentTime = time; }, time);
         assert.ok(await page.locator('.motion-sketch-packet--read').evaluate(el => Number(getComputedStyle(el).opacity) > .8), 'The next cycle should repeat the same visible flow');
+      }
+      for (const [time, end] of [[355, false], [595, true]]) {
+        await page.evaluate(time => { for (const animation of window.flowLoops) animation.currentTime = time; }, time);
+        const sample = await page.evaluate(end => {
+          const marker = document.querySelector('.motion-sketch-packet--request');
+          const guide = document.querySelector('.motion-sketch-guide');
+          const length = guide.getTotalLength();
+          const endpoint = guide.getPointAtLength(end ? length : 0);
+          const linear = guide.getPointAtLength(length * (end ? .9 : .1));
+          const style = getComputedStyle(marker);
+          const position = new DOMMatrixReadOnly(style.transform);
+          return {
+            distance: Math.hypot(position.e - endpoint.x, position.f - endpoint.y),
+            linearDistance: Math.hypot(linear.x - endpoint.x, linear.y - endpoint.y),
+            opacity: Number(style.opacity)
+          };
+        }, end);
+        assert.ok(sample.distance < sample.linearDistance * .5, 'Markers should accelerate and settle gently');
+        assert.ok(sample.opacity > 0 && sample.opacity < .9, 'Markers should fade smoothly at both ends');
       }
       assert.equal(await page.locator('.motion-sketch-browser').evaluate(el => el.getAnimations().length), 0, 'The browser node should remain still after its entrance');
     } finally { await context.close(); }
@@ -86,7 +120,7 @@ try {
       for (const animation of samples) {
         if (animation.timing.iterations === Infinity) {
           assert.match(animation.target, /motion-sketch-(?:packet|feedback)/, 'Only the flow markers and acknowledgements may loop');
-          assert.equal(animation.timing.duration, 3080);
+          assert.equal(animation.timing.duration, cycleDuration);
         } else {
           assert.equal(animation.timing.iterations, 1, 'Page and node entrances must not loop');
           assert.ok(animation.timing.duration + animation.timing.delay <= 1100, 'The intro should finish promptly');
@@ -114,7 +148,7 @@ try {
         window.frozenFlow = document.getAnimations();
         for (const animation of window.frozenFlow) animation.pause();
       });
-      for (const time of [300, 970]) {
+      for (const time of [375, 1210]) {
         await page.evaluate(time => { for (const animation of window.frozenFlow) animation.currentTime = time; }, time);
         const opacity = await page.locator('.motion-sketch-browser .motion-sketch-feedback').evaluate(el => Number(getComputedStyle(el).opacity));
         assert.ok(opacity > .8, `The frontend acknowledgement should be visible at ${time}ms, got ${opacity}`);
@@ -133,7 +167,7 @@ try {
       await control.click();
       assert.equal(await page.getByRole('button', { name: 'Resume animation', exact: true }).isVisible(), true);
       assert.equal(await runningCount(page), 0);
-      await page.waitForTimeout(3300);
+      await page.waitForTimeout(cycleDuration + 200);
       assert.equal(await runningCount(page), 0, 'Manual pause must persist across a complete cycle');
       await page.getByRole('button', { name: 'Resume animation', exact: true }).focus();
       await page.keyboard.press('Space');
@@ -153,7 +187,7 @@ try {
       await settled(page);
       await page.locator('#work').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelector('.motion-sketch-packet').getAnimations().every(a => a.playState === 'paused' && a.currentTime === 0));
-      await page.waitForTimeout(3300);
+      await page.waitForTimeout(cycleDuration + 200);
       assert.equal(await page.locator('.motion-sketch-packet').first().evaluate(el => el.getAnimations().every(a => a.currentTime === 0)), true);
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForFunction(() => document.querySelector('.motion-sketch-packet').getAnimations().every(a => a.playState === 'running'));

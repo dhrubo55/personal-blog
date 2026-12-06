@@ -137,6 +137,7 @@
     panel.after(outline);
     return outline;
   });
+  const smoothStep = progress => progress * progress * (3 - 2 * progress);
   const legs = [
     { name: 'request', d: 'M215 232v32q0 16-16 16h-39q-15 0-15 15v16', delay: 260, duration: 240 },
     { name: 'read', d: bridgePath, delay: 520, duration: 120 },
@@ -146,10 +147,11 @@
     const marker = makeSVG('circle', { class: `motion-sketch-packet motion-sketch-packet--${leg.name}`, r: 3.5 });
     svg.append(guide, marker);
     const length = guide.getTotalLength();
-    const frames = Array.from({ length: 25 }, (_, index) => {
-      const offset = index / 24;
-      const point = guide.getPointAtLength(length * offset);
-      return { offset, transform: `translate(${point.x}px, ${point.y}px)`, opacity: index === 0 || index === 24 ? 0 : 1 };
+    const frames = Array.from({ length: 49 }, (_, index) => {
+      const offset = index / 48;
+      const point = guide.getPointAtLength(length * smoothStep(offset));
+      const fade = Math.min(1, offset / .16, (1 - offset) / .16);
+      return { offset, transform: `translate(${point.x}px, ${point.y}px)`, opacity: smoothStep(fade) };
     });
     return { ...leg, marker, frames };
   });
@@ -159,12 +161,19 @@
     { node: 2, delay: 610, duration: 200 },
     { node: 0, delay: 900, duration: 180 }
   ];
-  const cycleDuration = 1080 + 2000;
+  const flowTimeScale = 1.25;
+  const pauseDuration = 2000;
+  const flowSegments = [...legs, ...acknowledge];
+  const flowStart = Math.min(...flowSegments.map(segment => segment.delay));
+  const flowEnd = Math.max(...flowSegments.map(segment => segment.delay + segment.duration));
+  const flowDuration = (flowEnd - flowStart) * flowTimeScale;
+  const cycleDuration = flowDuration + pauseDuration;
+  // The leading rest and trailing rest together form the two-second pause.
   function createLoop(element, segments) {
     const frames = [
       { ...segments[0].frames[0], offset: 0 },
       ...segments.flatMap(segment => segment.frames.map(frame => ({
-        ...frame, offset: (segment.delay + frame.offset * segment.duration) / cycleDuration
+        ...frame, offset: (segment.delay + frame.offset * segment.duration) * flowTimeScale / cycleDuration
       }))),
       { ...segments.at(-1).frames.at(-1), offset: 1 }
     ];
@@ -179,9 +188,9 @@
     ...feedback.map((outline, node) => createLoop(outline, acknowledge.filter(step => step.node === node).map(step => ({
       ...step,
       frames: [
-        { opacity: 0, offset: 0, easing },
+        { opacity: 0, offset: 0, easing: 'cubic-bezier(.4, 0, .6, 1)' },
         { opacity: 1, offset: .2 },
-        { opacity: 1, offset: .6, easing: 'cubic-bezier(.4, 0, 1, 1)' },
+        { opacity: 1, offset: .6, easing: 'cubic-bezier(.4, 0, .6, 1)' },
         { opacity: 0, offset: 1 }
       ]
     }))))
