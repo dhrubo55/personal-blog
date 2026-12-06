@@ -39,8 +39,8 @@ async function open(options = {}) {
 const pendingCount = page => page.locator('.expressive-pending').count();
 const runningCount = page => page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length);
 const settled = page => page.waitForTimeout(1200);
-const flowStart = 250;
-const flowEnd = 1350;
+const flowStart = 300;
+const flowEnd = 1620;
 const pauseDuration = 2000;
 const cycleDuration = flowEnd - flowStart + pauseDuration;
 
@@ -73,11 +73,11 @@ try {
         await page.evaluate(time => { for (const animation of window.flowLoops) animation.currentTime = time; }, time);
         assert.equal(await page.locator('.motion-sketch-packet, .motion-sketch-feedback').evaluateAll(elements => elements.every(el => Number(getComputedStyle(el).opacity) === 0)), true, 'The diagram should rest between cycles');
       }
-      for (const time of [750, cycleDuration + 750]) {
+      for (const time of [900, cycleDuration + 900]) {
         await page.evaluate(time => { for (const animation of window.flowLoops) animation.currentTime = time; }, time);
         assert.ok(await page.locator('.motion-sketch-packet--read').evaluate(el => Number(getComputedStyle(el).opacity) > .8), 'The next cycle should repeat the same visible flow');
       }
-      for (const [time, end] of [[355, false], [595, true]]) {
+      for (const [time, end] of [[426, false], [714, true]]) {
         await page.evaluate(time => { for (const animation of window.flowLoops) animation.currentTime = time; }, time);
         const sample = await page.evaluate(end => {
           const marker = document.querySelector('.motion-sketch-packet--request');
@@ -148,7 +148,7 @@ try {
         window.frozenFlow = document.getAnimations();
         for (const animation of window.frozenFlow) animation.pause();
       });
-      for (const time of [375, 1210]) {
+      for (const time of [450, 1450]) {
         await page.evaluate(time => { for (const animation of window.frozenFlow) animation.currentTime = time; }, time);
         const opacity = await page.locator('.motion-sketch-browser .motion-sketch-feedback').evaluate(el => Number(getComputedStyle(el).opacity));
         assert.ok(opacity > .8, `The frontend acknowledgement should be visible at ${time}ms, got ${opacity}`);
@@ -156,26 +156,33 @@ try {
     } finally { await context.close(); }
   });
 
-  await check('the accessible control pauses and resumes one shared flow', async () => {
+  await check('the diagram itself controls playback without a separate pause button', async () => {
     const { context, page } = await open();
     try {
       await settled(page);
       await page.locator('#theme-toggle').click();
       await page.waitForTimeout(250);
-      const control = page.getByRole('button', { name: 'Pause animation', exact: true });
-      assert.equal(await control.count(), 1, 'The accessible name should match the visible label');
+      const control = page.getByRole('button', { name: 'Pause diagram animation', exact: true });
+      assert.equal(await control.count(), 1, 'The diagram should remain keyboard accessible');
+      assert.equal(await control.locator('svg.stack-sketch').count(), 1, 'The artwork itself should be the playback target');
+      assert.equal(await page.locator('.sketch-motion-toggle').count(), 0, 'The separate pause button should be removed');
+      assert.equal((await page.locator('.landing-sketch').innerText()).includes('Pause animation'), false);
       await control.click();
-      assert.equal(await page.getByRole('button', { name: 'Resume animation', exact: true }).isVisible(), true);
+      assert.equal(await page.getByRole('button', { name: 'Resume diagram animation', exact: true }).isVisible(), true);
       assert.equal(await runningCount(page), 0);
       await page.waitForTimeout(cycleDuration + 200);
       assert.equal(await runningCount(page), 0, 'Manual pause must persist across a complete cycle');
-      await page.getByRole('button', { name: 'Resume animation', exact: true }).focus();
+      await page.getByRole('button', { name: 'Resume diagram animation', exact: true }).focus();
       await page.keyboard.press('Space');
-      assert.equal(await page.getByRole('button', { name: 'Pause animation', exact: true }).isVisible(), true);
+      assert.equal(await page.getByRole('button', { name: 'Pause diagram animation', exact: true }).isVisible(), true);
       assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity && a.playState === 'running').length), 6);
-      await page.getByRole('button', { name: 'Pause animation', exact: true }).click({ clickCount: 4, delay: 20 });
+      await page.getByRole('button', { name: 'Pause diagram animation', exact: true }).click({ clickCount: 4, delay: 20 });
       assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity).length), 6, 'Rapid toggles must not add duplicate loops');
       assert.equal(await page.locator('.motion-sketch-browser').evaluate(el => el.getAnimations().length), 0, 'Resuming must not rebuild the diagram');
+      await page.keyboard.press('Enter');
+      assert.equal(await runningCount(page), 0, 'Enter should pause the diagram');
+      await page.keyboard.press('Enter');
+      assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity && a.playState === 'running').length), 6);
       await page.keyboard.press('Tab');
       assert.equal(await runningCount(page), 0, 'Keyboard navigation should pause the diagram');
     } finally { await context.close(); }
@@ -278,8 +285,11 @@ try {
       assert.equal(await runningCount(reduced.page), 0);
       assert.equal((await reduced.page.evaluate(() => window.entranceSamples)).filter(a => a.timing.iterations !== Infinity).length, 0);
       assert.equal(await reduced.page.locator('h1').evaluate(el => getComputedStyle(el).opacity), '1');
+      assert.equal(await reduced.page.locator('.sketch-playback').isDisabled(), true);
+      assert.equal(await reduced.page.getByRole('button', { name: 'System diagram', exact: true }).count(), 0, 'A static reduced-motion diagram should not be announced as a disabled control');
       await reduced.page.emulateMedia({ reducedMotion: 'no-preference' });
       await reduced.page.waitForFunction(() => document.querySelector('.motion-sketch-packet')?.getAnimations().some(a => a.playState === 'running'));
+      assert.equal(await reduced.page.getByRole('button', { name: 'Pause diagram animation', exact: true }).count(), 1);
     } finally { await reduced.context.close(); }
     const { context, page } = await open();
     try {
@@ -304,14 +314,10 @@ try {
         await page.waitForFunction(() => document.getAnimations().some(a => a.effect.target.getAttribute('class')?.startsWith('motion-sketch-')));
         await settled(page);
         assert.equal(await sketch.evaluate(el => getComputedStyle(el).opacity), '1');
-        const control = page.getByRole('button', { name: 'Pause animation', exact: true });
+        const control = page.getByRole('button', { name: 'Pause diagram animation', exact: true });
         assert.equal(await control.isVisible(), true);
-        const overlap = await control.evaluate(el => {
-          const a = el.getBoundingClientRect();
-          const b = document.querySelector('.sketch-note-bottom').getBoundingClientRect();
-          return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-        });
-        assert.equal(overlap, 0, 'The pause control must not overlap the handwritten note');
+        assert.equal(await control.locator('svg.stack-sketch').count(), 1);
+        assert.equal(await page.locator('.sketch-motion-toggle').count(), 0);
         await page.screenshot({ path: `${output}/mobile-${width}-diagram.png` });
         await page.locator('.lp-ccards').scrollIntoViewIfNeeded();
         await settled(page);
@@ -331,19 +337,19 @@ try {
         window.addEventListener('beforeprint', () => {
           window.printMotionState = {
             running: document.getAnimations().filter(a => a.playState === 'running').length,
-            controlDisplay: getComputedStyle(document.querySelector('.sketch-motion-toggle')).display
+            diagramVisible: document.querySelector('.stack-sketch').getBoundingClientRect().height > 0
           };
         });
       });
       await page.pdf({ path: `${output}/print-check.pdf`, printBackground: true });
       assert.equal(await pendingCount(page), 0, 'Native printing should reveal all remaining content');
-      assert.deepEqual(await page.evaluate(() => window.printMotionState), { running: 0, controlDisplay: 'none' });
+      assert.deepEqual(await page.evaluate(() => window.printMotionState), { running: 0, diagramVisible: true });
       await page.emulateMedia({ media: 'screen' });
       assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity && a.playState === 'running').length), 6, 'A previously running loop should resume after printing');
-      await page.getByRole('button', { name: 'Pause animation', exact: true }).click();
+      await page.getByRole('button', { name: 'Pause diagram animation', exact: true }).click();
       await page.pdf({ path: `${output}/print-paused-check.pdf` });
       assert.equal(await runningCount(page), 0, 'A manually paused loop should stay paused after printing');
-      assert.equal(await page.getByRole('button', { name: 'Resume animation', exact: true }).isVisible(), true);
+      assert.equal(await page.getByRole('button', { name: 'Resume diagram animation', exact: true }).isVisible(), true);
     } finally { await context.close(); }
   });
 

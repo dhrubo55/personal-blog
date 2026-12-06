@@ -161,7 +161,7 @@
     { node: 2, delay: 610, duration: 200 },
     { node: 0, delay: 900, duration: 180 }
   ];
-  const flowTimeScale = 1.25;
+  const flowTimeScale = 1.5;
   const pauseDuration = 2000;
   const flowSegments = [...legs, ...acknowledge];
   const flowStart = Math.min(...flowSegments.map(segment => segment.delay));
@@ -198,11 +198,12 @@
   const flowState = { playing: false, inView: false, userPaused: false, printing: false, pageActive: false };
   const loopButton = document.createElement('button');
   loopButton.type = 'button';
-  loopButton.className = 'sketch-motion-toggle';
-  // The illustration stays decorative; its motion control is keyboard accessible.
+  loopButton.className = 'sketch-playback';
+  // Use the artwork as a native, keyboard-accessible playback control.
   for (const child of sketch.children) child.setAttribute('aria-hidden', 'true');
   sketch.removeAttribute('aria-hidden');
-  sketch.append(loopButton);
+  svg.before(loopButton);
+  loopButton.append(svg);
   loopButton.addEventListener('click', () => setLoopPaused(!flowState.userPaused));
 
   function setLoopPaused(paused) {
@@ -210,9 +211,10 @@
     syncLoop();
   }
   function syncLoop() {
-    const label = flowState.userPaused ? 'Resume animation' : 'Pause animation';
-    loopButton.textContent = label;
-    loopButton.hidden = reducedMotion.matches;
+    const label = flowState.userPaused ? 'Resume diagram animation' : 'Pause diagram animation';
+    loopButton.setAttribute('aria-label', reducedMotion.matches ? 'System diagram' : label);
+    loopButton.setAttribute('aria-hidden', String(reducedMotion.matches));
+    loopButton.disabled = reducedMotion.matches;
     const playing = diagramReady && flowState.inView && flowState.pageActive && !flowState.userPaused && !flowState.printing && !document.hidden && !reducedMotion.matches;
     if (playing === flowState.playing) return;
     flowState.playing = playing;
