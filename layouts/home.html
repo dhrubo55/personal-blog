@@ -6,9 +6,6 @@
 <head>
   {{ partial "head.html" . }}
   {{ if eq $paginator.PageNumber 1 }}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Shantell+Sans:wght@400;500&family=Sedgwick+Ave&display=swap">
     {{ $style := resources.Get "css/landing.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
     {{ $combined := resources.Get "css/combined-sections.css" | minify | fingerprint }}

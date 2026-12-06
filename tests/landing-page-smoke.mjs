@@ -83,7 +83,9 @@ test('Latent Abstractions has a dedicated newsletter section between writing and
   const newsletter = html.slice(start, section('contact'));
   assert.match(newsletter, /Latent Abstractions/);
   const link = newsletter.match(/<a\b[^>]*class=["']?lp-newsletter__link["']?[^>]*>/)?.[0] || '';
-  if (link) assert.match(link, /href=["']?https:\/\//, 'Newsletter link must use a confirmed HTTPS publication URL');
+  assert.ok(link, 'Newsletter needs a working next step');
+  assert.match(link, /href=["']?(?:https:\/\/|mailto:mohibulhassan100@gmail\.com\?subject=Latent)/, 'Use the confirmed publication URL or the author email fallback');
+  if (link.includes('mailto:')) assert.match(newsletter, /Ask about the newsletter/, 'Email fallback must describe its actual action');
   assert.ok(!plain.includes('Chaos;'), 'Homepage must use the current newsletter name');
   assert.match(html, /class=["']?lp-place lp-place--mail["']? href=["']?#newsletter/);
 });

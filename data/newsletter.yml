@@ -1,4 +1,6 @@
 title: "Latent Abstractions"
-description: "Notes on software engineering, systems, and AI."
+description: "Full-stack engineering, system design and applied AI, for developers building real applications."
 url: ""
 link_text: "Read the newsletter"
+fallback_url: "mailto:mohibulhassan100@gmail.com?subject=Latent%20Abstractions"
+fallback_text: "Ask about the newsletter"
