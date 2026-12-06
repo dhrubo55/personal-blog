@@ -1,0 +1,18 @@
+{{- with hugo.Data.newsletter }}
+<section class="lp-section lp-newsletter" id="newsletter" aria-labelledby="lp-newsletter-title">
+  <div class="lp-wrap">
+    <div class="lp-newsletter__panel">
+      <div class="lp-newsletter__copy">
+        <h2 id="lp-newsletter-title">{{ .title }}</h2>
+        <p>{{ .description }}</p>
+      </div>
+      {{- with .url }}
+      <a class="lp-newsletter__link" href="{{ . }}" rel="noopener">
+        {{ partial "landing/doodle.html" "mail" }}
+        <span>{{ hugo.Data.newsletter.link_text }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

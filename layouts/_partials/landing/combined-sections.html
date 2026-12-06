@@ -1,0 +1,118 @@
+{{- $d := hugo.Data.landing -}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" -}}
+<div class="landing-sections">
+<svg class="lp-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="lp-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="lp-wobble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="1" seed="3" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="2.8" result="ink"/><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="1" seed="17" result="n2"/><feDisplacementMap in="SourceGraphic" in2="n2" scale="4.6" result="pass"/><feOffset in="pass" dx="1.4" dy="-1.1" result="moved"/><feComponentTransfer in="moved" result="faint"><feFuncA type="linear" slope="0.6"/></feComponentTransfer><feMerge><feMergeNode in="faint"/><feMergeNode in="ink"/></feMerge></filter></svg>
+{{- with $d.work }}
+<section class="lp-section lp-work" id="work" aria-labelledby="lp-work-title">
+  <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "work" "items" (slice "check" "squiggle" "spark" "wave" "key" "squiggle")) }}
+    <header class="lp-head reveal">
+      <h2 id="lp-work-title">{{ .title }}</h2>
+      {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
+    </header>
+    <ol class="lp-jobs">
+      {{- range $job := .jobs }}
+      <li class="lp-job reveal">
+        {{ partial "landing/mark.html" (dict "name" "rule" "class" "lp-job__rule draw") }}
+        <div class="lp-job__side">
+          <h3 class="lp-job__company">{{ with .url }}<a href="{{ . }}" rel="noopener">{{ $job.company }}</a>{{ else }}{{ .company }}{{ end }}</h3>
+          <p class="lp-job__role">{{ .role }}</p>
+          <p class="lp-job__dates hand">{{ .dates }}</p>
+          {{- with .side }}
+          <p class="lp-job__note hand">{{ partial "landing/doodle.html" .doodle }}<span>{{ .note }}</span></p>
+          {{- end }}
+        </div>
+        <div class="lp-job__body">
+          <p class="lp-job__intro">{{ .intro | markdownify }}</p>
+          {{- with .items }}
+          <ul class="lp-job__items">
+            {{- range . }}
+            <li>
+              <span class="lp-job__icon lp-job__icon--{{ .icon }}">{{ partial "landing/doodle.html" .icon }}</span>
+              <div><h4>{{ .title }}</h4><p>{{ .text }}</p></div>
+            </li>
+            {{- end }}
+          </ul>
+          {{- end }}
+          {{- with .link }}
+          <a class="lp-arrowlink" href="{{ .url }}">{{ .text }}{{ partial "landing/mark.html" (dict "name" "ne") }}</a>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{ partial "landing/mark.html" (dict "name" "rule" "class" "lp-jobs__end draw") }}
+  </div>
+</section>
+{{- end }}
+{{- with $d.writing }}
+<section class="lp-section lp-writing" id="writing" aria-labelledby="lp-writing-title">
+  <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "writing" "items" (slice "pencil" "squiggle" "spark" "check" "gear" "spark")) }}
+    <header class="lp-head reveal">
+      <h2 id="lp-writing-title">{{ .title }}</h2>
+      {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
+    </header>
+    <p class="lp-intro reveal">{{ .intro }}</p>
+    <div class="lp-writing__grid">
+      <div class="reveal">
+        <p class="lp-tag hand">{{ .latest_label }}</p>
+        <ul class="lp-posts">
+          {{- range first .posts $pages.ByDate.Reverse }}
+          <li>
+            <a class="lp-post" href="{{ .RelPermalink }}">
+              <time class="lp-post__date hand" datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2006" }}</time>
+              <span class="lp-post__title"><span class="lp-title-ink">{{ .Title }}</span></span>
+              <span class="lp-post__sub">{{ .ReadingTime }} min read</span>
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+        {{- with .more }}
+        <a class="lp-arrowlink" href="{{ .url }}">{{ .text }}{{ partial "landing/mark.html" (dict "name" "ne") }}</a>
+        {{- end }}
+      </div>
+      <div class="reveal">
+        <p class="lp-tag lp-tag--blue hand">{{ .around_label }}</p>
+        <ul class="lp-places">
+          {{- range .links }}
+          <li>
+            <a class="lp-place lp-place--{{ .icon }}" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>
+              <span class="lp-place__icon">{{ partial "landing/doodle.html" .icon }}</span>
+              <span class="lp-place__title"><span class="lp-title-ink">{{ replace (htmlEscape .title) ";" ";<wbr>" | safeHTML }}</span></span>
+              <span class="lp-place__sub">{{ .text }}</span>
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}
+{{ partial "landing/newsletter.html" . }}
+{{- with $d.contact }}
+<section class="lp-section lp-contact" id="contact" aria-labelledby="lp-contact-title">
+  <div class="lp-wrap">
+    {{ partial "landing/decor.html" (dict "at" "contact" "items" (slice "bubbles" "at" "spark" "phone" "squiggle" "plug")) }}
+    <header class="lp-head reveal">
+      <h2 id="lp-contact-title" class="lp-contact__title">{{ .title }}</h2>
+      {{ partial "landing/mark.html" (dict "name" "under" "class" "draw") }}
+    </header>
+    <p class="lp-intro reveal">{{ .text }}</p>
+    <ul class="lp-ccards reveal">
+      {{- range .cards }}
+      <li>
+        <a class="lp-ccard" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>
+          <span class="lp-ccard__icon">{{ partial "landing/doodle.html" .icon }}</span>
+          <span class="lp-ccard__text"><strong>{{ .title }}</strong><span>{{ .text }}</span></span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="lp-sign reveal"><span class="hand">{{ .signoff }}</span><span class="lp-sign__name">{{ .signature }}</span></p>
+  </div>
+</section>
+{{- end }}
+</div>

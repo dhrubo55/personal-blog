@@ -1,0 +1,11 @@
+<nav class="site-explore" aria-label="More to explore">
+  <span>More to explore</span>
+  {{- range site.Menus.main -}}
+    {{- $path := strings.TrimSuffix "/" (strings.TrimPrefix "/" .URL) -}}
+    {{- if not (in (slice "about" "blog" "resume.pdf" "#contact") $path) -}}
+      {{- $label := .Name -}}
+      {{- if eq .Identifier "100DaysOfJava-knowledge-graph" }}{{ $label = "Java Atlas" }}{{ end -}}
+      <a href="{{ .URL | absLangURL }}">{{ $label }}</a>
+    {{- end -}}
+  {{- end }}
+</nav>

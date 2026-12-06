@@ -1,4 +1,4 @@
-baseURL: "https://mohibulsblog.netlify.app"
+baseURL: "https://mohibul.me/"
 locale: "en-US"
 title: "Mohibul Hassan"
 copyright: "© 2026 Mohibul Hassan Chowdhury. All rights reserved."
@@ -41,7 +41,7 @@ params:
   env: production
   title: Mohibul Hassan
   author: Mohibul Hassan Chowdhury
-  description: "Personal website for Mohibul Hassan where I share content based on my experiences as an Software Engineer and AI enthusiast"
+  description: "Mohibul Hassan is a full-stack software engineer working with JavaScript, TypeScript, Vue, AngularJS, Java, Spring, MySQL, and Erlang. Notes on building software and understanding how it works."
   keywords:
   - Mohibul Hassan Chowdhury
   - software engineering
@@ -49,7 +49,7 @@ params:
   - Spring Boot
   - artificial intelligence
   - technical writing
-  images: ['profile-pic.jpg']
+  images: ['icons/android-chrome-512x512.png']
   ShowCodeCopyButtons: true
   pygmentsUseClasses: true
   schema:
@@ -80,6 +80,7 @@ params:
     favicon: icons/favicon.ico
     favicon16x16: icons/favicon-16x16.png
     favicon32x32: icons/favicon-32x32.png
+    safari_pinned_tab: icons/safari-pinned-tab.svg
     apple_touch_icon: icons/apple-touch-icon.png
     android-chrome: icons/android-chrome-512x512.png
     disableHLJS: true

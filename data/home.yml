@@ -1,0 +1,25 @@
+intro: "I build web interfaces and the services behind them, and write about how the pieces work."
+role: "Full-stack software engineer."
+about:
+  - "I'm a Senior Software Engineer II at Cefalo. My work spans frontend interfaces, Java services, databases, and Erlang systems. Before Cefalo, I worked at Brain Station 23 and Welldev."
+  - "I like the part of engineering where a tidy abstraction meets an untidy system. My writing follows that curiosity into Java, concurrency, performance, and the decisions behind the code."
+tools:
+  - label: "In the browser"
+    description: "Interfaces and the details people interact with."
+    items: ["JavaScript", "TypeScript", "Vue 3", "AngularJS"]
+  - label: "Behind the scenes"
+    description: "Services, state, and the connections between them."
+    items: ["Java", "Spring Boot", "Erlang", "MySQL", "PostgreSQL"]
+  - label: "Around the edges"
+    description: "Shipping software and exploring new tools."
+    items: ["Docker", "Git", "Google Vertex AI", "Gemini"]
+writing:
+  - page: "posts/day99.md"
+    topic: "Concurrency"
+    note: "Two small servers, a public benchmark, and what one workload can tell us."
+  - page: "posts/day100-spliterator.md"
+    topic: "Performance"
+    note: "A file-processing experiment, a Spliterator, and the limits of the result."
+  - page: "posts/day100-capstone.md"
+    topic: "Learning in public"
+    note: "How learning Java became an investigation into how systems behave."

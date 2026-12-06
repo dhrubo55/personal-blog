@@ -236,7 +236,7 @@
       }
       const ordered = [sourceTopic, targetTopic].sort();
       const bridgeKey = `${ordered[0]}::${ordered[1]}`;
-      bridgeMap.set(bridgeKey, (bridgeMap.get(bridgeKey) || 0) + 1);
+      bridgeMap.set(bridgeKey, { source: ordered[0], target: ordered[1], weight: (bridgeMap.get(bridgeKey)?.weight || 0) + 1 });
     });
 
     const nodes = [...visibleTopics.values()].map((topicNode) => ({
@@ -252,8 +252,7 @@
       }
     }));
 
-    const edges = [...bridgeMap.entries()].map(([bridgeKey, weight], index) => {
-      const [source, target] = bridgeKey.split("::");
+    const edges = [...bridgeMap.values()].map(({ source, target, weight }, index) => {
       return {
         data: {
           id: `bridge-${index}`,
@@ -270,6 +269,7 @@
   };
 
   const selectPostNode = (node) => {
+    if (hoverEl) hoverEl.classList.remove("is-visible");
     if (!node || !cy) {
       return;
     }
@@ -297,7 +297,7 @@
             "background-color": "data(color)",
             label: "data(label)",
             color: "#e9f8ff",
-            "font-family": "Space Grotesk",
+            "font-family": "DM Sans",
             "font-size": 10,
             "font-weight": 600,
             "text-wrap": "wrap",
@@ -457,6 +457,7 @@
         }
       : {
           name: "cose",
+          randomize: true,
           animate: true,
           animationDuration: 520,
           fit: true,
@@ -467,7 +468,7 @@
           gravity: 0.22
         };
 
-    cy.layout(options).run();
+    cy.layout({ ...options, animate: false }).run();
   };
 
   const updateInspector = (nodeId) => {
@@ -478,7 +479,8 @@
 
     inspectorTitleEl.textContent = node.title;
     const dayLabel = node.day > 0 ? `Day ${node.day}` : "Unnumbered";
-    inspectorMetaEl.textContent = `${dayLabel} - ${node.topic} - ${node.date}`;
+    const dateLabel = String(node.date || "").replaceAll("-", "\u2011");
+    inspectorMetaEl.textContent = `${dayLabel} · ${node.topic} · ${dateLabel}`;
     inspectorSummaryEl.textContent = node.summary;
 
     if (node.url) {
