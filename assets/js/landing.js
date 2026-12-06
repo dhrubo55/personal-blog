@@ -16,7 +16,21 @@ themeToggle.addEventListener('click', () => {
 });
 
 const topLink = document.querySelector(".combined-top-link");
-const updateTopLink = () => { topLink.hidden = window.scrollY < 600; };
+const updateTopLink = () => {
+  const visible = window.scrollY >= 600 || document.activeElement === topLink;
+  if (topLink.dataset.visible === String(visible)) return;
+  topLink.dataset.visible = String(visible);
+  topLink.inert = !visible;
+  topLink.setAttribute('aria-hidden', String(!visible));
+};
 updateTopLink();
+topLink.hidden = false;
+topLink.addEventListener('blur', updateTopLink);
 window.addEventListener("scroll", updateTopLink, { passive: true });
 window.addEventListener("pageshow", updateTopLink);
+
+// Keyboard navigation gets immediate feedback, including scroll-triggered controls.
+document.addEventListener('keydown', () => { document.body.dataset.motionInput = 'keyboard'; });
+const usePointerMotion = () => { delete document.body.dataset.motionInput; };
+document.addEventListener('pointerdown', usePointerMotion, { passive: true });
+window.addEventListener('wheel', usePointerMotion, { passive: true });

@@ -13,16 +13,24 @@
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
     {{ $combined := resources.Get "css/combined-sections.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $combined.RelPermalink }}" integrity="{{ $combined.Data.Integrity }}">
+    {{ if eq site.Params.motionvariant "expressive" }}
+      {{ $motion := resources.Get "css/landing-expressive.css" | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ $motion.RelPermalink }}" integrity="{{ $motion.Data.Integrity }}">
+    {{ end }}
     <link rel="preload" href="{{ "fonts/dm-sans-regular.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="{{ "fonts/dm-sans-bold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="{{ "fonts/caveat-semibold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
   {{ end }}
 </head>
 {{ if eq $paginator.PageNumber 1 }}
-<body class="landing combined-landing" id="top">
+<body class="landing combined-landing" id="top"{{ if eq site.Params.motionvariant "expressive" }} data-motion-variant="expressive"{{ end }}>
   {{ partial "landing-content.html" . }}
   {{ $script := resources.Get "js/landing.js" | minify | fingerprint }}
   <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{ if eq site.Params.motionvariant "expressive" }}
+    {{ $motion := resources.Get "js/landing-expressive.js" | minify | fingerprint }}
+    <script src="{{ $motion.RelPermalink }}" integrity="{{ $motion.Data.Integrity }}" defer></script>
+  {{ end }}
 </body>
 {{ else }}
 <body class="site-page list" id="top">

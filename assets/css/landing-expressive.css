@@ -1,0 +1,31 @@
+/* Loaded only by the expressive comparison preview. */
+.landing[data-motion-variant="expressive"] .landing-name-stroke { transform-origin: left center; }
+.motion-sketch-browser { --node-accent: var(--landing-accent); }
+.motion-sketch-services { --node-accent: var(--landing-teal); }
+.motion-sketch-data { --node-accent: var(--landing-yellow); }
+.motion-sketch-feedback {
+  fill: color-mix(in srgb, var(--node-accent) 7%, transparent);
+  stroke: var(--node-accent);
+  stroke-width: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+.motion-sketch-bridge { fill: none; stroke: var(--landing-teal); stroke-width: 1.6; stroke-dasharray: 3 4; opacity: .7; }
+.motion-sketch-guide { fill: none; stroke: none; }
+.motion-sketch-packet { opacity: 0; stroke: var(--landing-bg); stroke-width: 1.25; pointer-events: none; }
+.motion-sketch-packet--request { fill: var(--landing-teal); }
+.motion-sketch-packet--read { fill: var(--landing-yellow); }
+.motion-sketch-packet--response { fill: var(--landing-accent); }
+@media screen {
+  .landing[data-motion-variant="expressive"] .expressive-pending { opacity: 0; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .landing[data-motion-variant="expressive"] .landing-button:hover:not(:focus-visible) { transform: translateY(-2px); }
+  .landing[data-motion-variant="expressive"] .landing-button:active:not(:focus-visible) { transform: scale(.98); }
+  .landing[data-motion-variant="expressive"] .lp-ccard:hover:not(:focus-visible) { transform: translateY(-4px) rotate(calc(var(--r) * -.4)); }
+  .landing[data-motion-variant="expressive"] .lp-ccard:active:not(:focus-visible) { transform: scale(.99); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing[data-motion-variant="expressive"] .expressive-pending { opacity: 1; }
+}

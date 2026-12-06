@@ -39,6 +39,7 @@ outputs:
   term: [HTML, RSS, ATOM]
 params:
   env: production
+  motionVariant: expressive
   title: Mohibul Hassan
   author: Mohibul Hassan Chowdhury
   description: "Mohibul Hassan is a full-stack software engineer working with JavaScript, TypeScript, Vue, AngularJS, Java, Spring, MySQL, and Erlang. Notes on building software and understanding how it works."
