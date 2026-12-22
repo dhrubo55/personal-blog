@@ -3,6 +3,7 @@ category = ["Java", "100DaysOfJava"]
 date = 2025-12-23T00:00:00Z
 description = "Deep dive into Java 21 Virtual Threads implementation - from continuations and heap-based stacks to mount/unmount mechanics, pinning problems, and production trade-offs."
 draft = false
+versionNote = "**JDK scope.** [JEP 444](https://openjdk.org/jeps/444) describes Java 21. [JEP 491](https://openjdk.org/jeps/491) changed monitor pinning in JDK 24. Native calls can still pin carriers."
 ShowToc = true
 TocOpen = true
 slug = "posts/java/100DaysOfJava/day98"
@@ -125,7 +126,7 @@ In Java 21-23, if a virtual thread blocks inside a `synchronized` block, it **pi
 
 Why? Because `synchronized` monitors are tied to the OS thread identity. The JVM couldn't separate the monitor state from the carrier thread. If the virtual thread unmounted, the monitor would be released incorrectly.
 
-**This is a massive problem** if you're working with legacy code full of `synchronized` blocks. Your virtual threads pin constantly, the scheduler compensates by expanding the carrier pool beyond the CPU count, and you end up with hundreds of OS threads anyway.
+**Correction, December 2026.** The earlier text said the scheduler adds carriers to compensate for pinning. [JEP 444](https://openjdk.org/jeps/444) distinguishes pinning from other blocking operations for which it may expand the pool. Frequent, long blocking calls inside monitors can exhaust the available carriers on JDK 21–23.
 
 The workaround in Java 21: replace `synchronized` with `ReentrantLock`, which properly unmounts virtual threads. But that's a non-trivial refactor if you have thousands of synchronized methods.
 
@@ -195,7 +196,7 @@ Before this deep dive, I treated virtual threads as a drop-in replacement for th
 
 **For new I/O-bound services:** Virtual threads by default. The simplicity of thread-per-request code with the scalability of async systems is worth it.
 
-**For existing services:** Check for `synchronized` blocks first. If we're on Java 24+, virtual threads are safe. If we're stuck on Java 21-23, I need to profile for pinning (`-Djdk.tracePinnedThreads=full`) and decide if the refactor to `ReentrantLock` is worth it.
+**For existing services:** On JDK 21–23, profile for pinning with `-Djdk.tracePinnedThreads=full` before changing locks. From JDK 24, check for remaining native or foreign calls and measure contention separately.
 
 **For CPU-bound tasks:** Stick with platform threads or parallel streams. Virtual threads add overhead without benefit.
 

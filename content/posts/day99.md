@@ -3,6 +3,7 @@ category = ["Java", "100DaysOfJava"]
 date = 2026-02-13T00:00:00Z
 description = "A reproducible comparison of virtual-thread and event-loop HTTP servers, including the test machine, commands, results, and limits of one benchmark run."
 draft = false
+versionNote = "**Reproduction limit.** These numbers come from one Windows machine. [Revision 890f9d0](https://github.com/dhrubo55/virtual-thread-eventloop-test/tree/890f9d0) includes the servers but lacks the four-phase runner and raw results. The selector spins for roughly 10 ms per request while the virtual thread sleeps. Treat the figures as historical observations. The precise setup and reported throughput cannot be independently reconciled from this revision."
 ShowToc = true
 TocOpen = false
 slug = "posts/java/100DaysOfJava/day99"
@@ -18,7 +19,7 @@ caption = "day99"
 image = ""
 relative = false
 +++
-
+The [public source](https://github.com/dhrubo55/virtual-thread-eventloop-test/tree/890f9d0) lets you inspect both servers. The original results below describe one workload.
 After [Day 98]({{< relref "posts/day-98.md" >}}), I wanted to test a narrower question: when does a virtual-thread server behave differently from an event-loop server?
 
 I built one server for each model and published the code and benchmark scripts. The comparison does not establish a universal winner. It shows how the models behave under one recorded workload and makes that workload repeatable.
@@ -30,7 +31,7 @@ I built one server for each model and published the code and benchmark scripts. 
 - Recorded machine: Windows, 16 CPU cores, 31.82 GB RAM, and 183 GB free disk
 - Server heap: 4 GB for each implementation
 - Load generator: Bombardier with 14 worker threads
-- Commands and raw-analysis steps: `benchmarks/README.md` and `benchmarks/QUICK-REFERENCE.md` in the repository
+- Reproduction limit: the original runner, analysis steps and raw measurements are unavailable in the linked revision.
 
 The recorded results are a sample run, not a production load test. Hardware, network topology, request mix, warmup, heap size, and connection behavior can change the outcome.
 
@@ -480,7 +481,7 @@ public class EventLoopHttpServer {
 }
 ```
 
-The event-loop server listens on port 8081. This command is a quick exploratory run; the recorded comparison later in the article comes from the repository's multi-phase benchmark suite.
+The event-loop server listens on port 8081. This exploratory command uses a different workload from the recorded comparison below.
 
 ```bash
 bombardier -c 10000 -d 30s http://localhost:8081/
@@ -632,11 +633,11 @@ Event loops handle I/O multiplexing. Virtual threads handle business logic. Best
 
 ## Benchmarks and Repo: Putting Both to the Test
 
-To validate the trade-offs with real numbers, I added a benchmark suite to a small project that runs both implementations side by side. The repo is **virtual-thread-eventloop-test** and is set up so you can run the same tests and draw your own conclusions.
+The recorded comparison used a four-phase benchmark. The linked project lets you run a smaller experiment with the two servers.
 
 ### Repo Layout
 
-Here is the project link [GITHUB](https://github.com/dhrubo55/virtual-thread-eventloop-test) .The project contains two HTTP servers and a 4-phase benchmark suite:
+The [public project](https://github.com/dhrubo55/virtual-thread-eventloop-test/tree/890f9d0) contains two HTTP servers.
 
 - **`VirtualThreadsHttpServer`** (port 8080)   Java 21 `HttpServer` with `Executors.newVirtualThreadPerTaskExecutor()`. Each request runs on a virtual thread and does ~10 ms simulated blocking work (e.g. DB/REST). Simple sequential handler.
 - **`EventLoopHttpServer`** (port 8081)   Single-thread NIO server: one `Selector`, non-blocking `ServerSocketChannel`/`SocketChannel`, and the same 10 ms work simulated inside the event loop (no virtual threads). Pure reactor style.
@@ -645,7 +646,7 @@ Both servers expose the same JSON endpoint and the same simulated workload so th
 
 ### Benchmark Suite (4 Phases)
 
-The **benchmarks** folder holds a hypothesis-driven suite that measures throughput, latency, and resource use:
+The original benchmark measured throughput, latency and resource use in four phases.
 
 | Phase | What it does | Goal |
 |-------|----------------|------|
@@ -654,7 +655,7 @@ The **benchmarks** folder holds a hypothesis-driven suite that measures throughp
 | **Phase 3: Spike** | Baseline (1K conn) → spike (10K conn) → back to 1K, repeated cycles | Observe recovery and stability. |
 | **Phase 4: Endurance** | Constant load (e.g. 5K connections) for several hours per server | Check for memory growth and long-term stability. |
 
-Load is generated with **Bombardier** (Go-based HTTP benchmark). The repo includes `bombardier.exe` in the scripts for Windows, so you can run the suite natively. The suite can collect JFR, JMX (e.g. VisualVM), and system metrics; the **analyze-and-report** script turns raw results into CSVs and a **FINAL-REPORT.md** in `benchmark-results/.../analysis/`.
+The run used **Bombardier** to generate load. The public source does not include the original analysis scripts.
 
 ### Results From a Sample Run
 
@@ -668,14 +669,9 @@ From one full run (Phase 1–3; Phase 2 summary and report):
 
 So for this “many connections, small fixed delay per request” scenario, the single-thread event loop gave higher throughput, while virtual threads stayed in the same ballpark and remained predictable. Your mileage will depend on hardware, OS, and actual workload (e.g. real DB or HTTP calls).
 
-### How to Run It Yourself
+### What you can run today
 
-1. **Clone/build:** Open the **virtual-thread-eventloop-test** repo, build with Maven (`mvn package`). Use JDK 21+.
-2. **Start both servers** with enough heap (e.g. `-Xmx4096m`) and JMX if you want VisualVM. Virtual threads on 8080, event loop on 8081.
-3. **Run the benchmark orchestrator** from the `benchmarks` folder (see `README.md` and `QUICK-REFERENCE.md`). The suite uses Bombardier for load generation (e.g. `bombardier.exe` on Windows); ensure both servers are reachable from the machine running the benchmark.
-4. **Analyze:** Run the analysis script to generate `FINAL-REPORT.md` and the CSV summaries under `benchmark-results/.../analysis/`.
-
-The README in **benchmarks** explains the hypothesis template (predict VT vs EL before running), what to monitor in VisualVM, and how to interpret throughput, latency percentiles, and breaking points. Repeating the suite on your own machine is a good way to see how the two models behave under your constraints.
+**Correction, December 2026.** Earlier instructions pointed to a `benchmarks` directory missing from the public repository. Try the [smaller local comparison](/guides/java-concurrency/#local-comparison) instead. It cannot reproduce the original run. A loop that spends 10 ms per request on one thread would handle roughly 100 such requests per second at most. Resolving the difference from the reported peak requires the exact code and measurements used for that run.
 
 ## Choosing a model
 

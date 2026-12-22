@@ -89,3 +89,10 @@ test('corrections and version limits are distinct from a technical review', () =
   assert.ok(links(audio).includes('/case-studies/#production-call-intelligence'));
   assert.ok(audio.includes('April 29, 2025') && !audio.includes('Reviewed on'));
 });
+
+test('guide order uses published sources independently of Atlas topics', () => {
+  guideRoute('java-concurrency', [95, 96, 97, 98, 99]);
+  guideRoute('java-ai-workflow', [88, 92]);
+  assert.ok(page(day(98)).includes('https://openjdk.org/jeps/491'));
+  assert.ok(page(day(99)).includes('890f9d0'));
+});
