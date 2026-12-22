@@ -19,6 +19,7 @@
   line-height: 1.7;
 }
 .guide-list h2 { font-size: 1.2em; margin-bottom: .4em; }
+.java-graph-page .guide-list { border-top: 0; margin-top: 0; }
 .guide-list ul { list-style: none; padding: 0; }
 .guide-list a, .java-graph-page > p a { text-decoration: underline; text-underline-offset: .2em; }
 .guide-list li + li { margin-top: .35em; }

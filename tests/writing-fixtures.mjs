@@ -145,3 +145,15 @@ test('withholding a guide also removes inline references and member links', t =>
     assert.ok(!read(path).includes('/guides/java-concurrency/'), path);
   }
 });
+
+test('topics with colliding punctuation have separate destinations and populated terms still work', t => {
+  const read = preview(t, {
+    'posts/sharp.md': sample('topics: ["C#"]\ntags: ["language"]'),
+    'posts/plus.md': sample('topics: ["C++"]')
+  });
+  const html = read('topics/index.html');
+  const ids = Array.from(html.matchAll(/<h2 id=["']?([^"'\s>]+)/g), m => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(html.includes('C#') && html.includes('C++'));
+  assert.ok(read('tags/index.html').includes('/tags/language/'));
+});

@@ -7,15 +7,25 @@
     {{ $groups.Add . (slice $page) }}
   {{ end }}
 {{ end }}
+{{ $topics := slice }}
+{{ $anchors := slice }}
+{{ range $label, $posts := $groups.Values }}
+  {{ $id := anchorize $label }}
+  {{ if or (not $id) (in $anchors $id) }}
+    {{ $id = printf "topic_%d_%s" (len $topics) $id }}
+  {{ end }}
+  {{ $anchors = $anchors | append $id }}
+  {{ $topics = $topics | append (dict "id" $id "label" $label "posts" $posts) }}
+{{ end }}
 <div class="post-content">
   <nav class="writing-links" aria-label="Topics">
-    {{ range $label, $_ := $groups.Values }}
-      <a href="#{{ $label | anchorize }}">{{ $label }}</a>
+    {{ range $topics }}
+      <a href="#{{ .id }}">{{ .label }}</a>
     {{ end }}
   </nav>
-  {{ range $label, $posts := $groups.Values }}
-    <h2 id="{{ $label | anchorize }}">{{ $label }}</h2>
-    <ul>{{ range $posts }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  {{ range $topics }}
+    <h2 id="{{ .id }}">{{ .label }}</h2>
+    <ul>{{ range .posts }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
   {{ end }}
 </div>
 {{ end }}
