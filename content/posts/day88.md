@@ -3,6 +3,7 @@ category = ["Java", "Spring Boot", "AI", "Google Cloud"]
 date = 2025-04-29T00:00:00Z
 description = "How a Spring Boot workflow uses Google Vertex AI and Gemini 1.5 for multilingual call transcription, evaluation, and failure handling."
 draft = false
+versionNote = "**Historical example.** The Gemini 1.5 model names and settings below describe the 2025 implementation. Check [Google’s model lifecycle table](https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en) before adapting the code. This article does not validate a replacement model. The [production case study](/case-studies/#production-call-intelligence) explains how retries and evaluation fit the workflow."
 ShowToc = true
 TocOpen = true
 slug = "posts/java/100DaysOfJava/day88"

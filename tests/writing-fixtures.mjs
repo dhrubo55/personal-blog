@@ -83,3 +83,11 @@ test('one article can have two continuations and unpublished guides stay out', t
     assert.ok(!read(path).includes('/guides/unlisted/'));
   }
 });
+
+test('review dates are explicit and bounded by publication and today', t => {
+  const read = preview(t, { 'posts/review.md': sample('reviewedOn: "2025-12-03"') });
+  assert.ok(read('posts/review/index.html').includes('Reviewed on December 3, 2025'));
+  for (const date of ['2025-02-30', '2025-11-30', '2099-01-01']) {
+    preview(t, { 'posts/review.md': sample('reviewedOn: "' + date + '"') }, [], /reviewedOn/);
+  }
+});

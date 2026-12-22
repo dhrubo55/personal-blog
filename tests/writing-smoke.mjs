@@ -77,3 +77,15 @@ function guideRoute(slug, days) {
 test('memory guide closes the loop from the real Day 66 path', () => {
   guideRoute('java-memory-leak', [66, 60, 68, 67, 63]);
 });
+
+test('corrections and version limits are distinct from a technical review', () => {
+  const loop = page(day(6));
+  assert.equal(loop.split('<main')[1].match(/Update, May 2026/g)?.length, 1);
+  assert.ok(loop.includes('July 1, 2021') && !loop.includes('Reviewed on'));
+  const audio = page(day(88));
+  const note = audio.indexOf('Historical example');
+  assert.ok(note > 0 && note < audio.indexOf('class=toc') && note < audio.indexOf('<pre'));
+  assert.ok(links(audio).includes('https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en'));
+  assert.ok(links(audio).includes('/case-studies/#production-call-intelligence'));
+  assert.ok(audio.includes('April 29, 2025') && !audio.includes('Reviewed on'));
+});
