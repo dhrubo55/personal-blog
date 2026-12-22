@@ -1,146 +1,128 @@
-% Hybrid Format Resume - Mohibul Hassan Chowdhury
-% Optimized for ATS + Senior-Level Positioning
+% Resume - Mohibul Hassan Chowdhury
+% One page. Forward Deployed Engineer version. Source of truth for static/resume.pdf (US Letter).
+% Letter: pdflatex resume.tex
+% A4:     pdflatex -jobname=resume-a4 "\def\afour{}\input{resume.tex}"
+% Uses only packages from a basic LaTeX install (no geometry, titlesec, enumitem or hyperref).
 
-\documentclass[letterpaper,11pt]{article}
+\documentclass[11pt]{article}
 
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage[pdftex]{hyperref}
-\usepackage{tabularx}
+\usepackage{calc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+% Paper size and margins
+\ifdefined\afour
+  \setlength{\paperwidth}{210mm}\setlength{\paperheight}{297mm}
+\else
+  \setlength{\paperwidth}{8.5in}\setlength{\paperheight}{11in}
+\fi
+\setlength{\pdfpagewidth}{\paperwidth}
+\setlength{\pdfpageheight}{\paperheight}
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\setlength{\oddsidemargin}{0.7in-1in}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\textwidth}{\paperwidth-1.4in}
+\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}
+\setlength{\topmargin}{0.55in-1in}
+\setlength{\textheight}{\paperheight-1.1in}
+\setlength{\footskip}{0pt}
 
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
+% Links and metadata with pdfTeX primitives (hyperref is not in the basic install)
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link/A<</Type/Action/S/URI/URI(#1)>>}#2\pdfendlink}
+\pdfinfo{/Title (Mohibul Hassan Chowdhury - Resume) /Author (Mohibul Hassan Chowdhury)}
 
+% Correct text extraction for applicant tracking systems
+\input{glyphtounicode}
+\pdfgentounicode=1
 
-\raggedbottom
+\pagestyle{empty}
 \raggedright
-\setlength{\tabcolsep}{0in}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-6pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\linespread{1.06}
 
-% Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{#1 \vspace{-2pt}}
+% Section heading with a rule underneath
+\renewcommand{\section}[1]{%
+  \par\vspace{10pt}%
+  {\large\scshape\bfseries #1\strut\par}%
+  \nointerlineskip\vspace{1pt}\hrule height 0.4pt\vspace{5pt}%
 }
 
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-6pt}
-}
+% Bullet list
+\renewenvironment{itemize}{%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.1em}\setlength{\labelwidth}{0.8em}%
+    \setlength{\labelsep}{0.3em}\setlength{\itemsep}{3.5pt}%
+    \setlength{\parsep}{0pt}\setlength{\topsep}{3pt}%
+    \setlength{\partopsep}{0pt}}%
+}{\end{list}}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+% Skills row: inline bold label, then values. No table or aligned column, so text
+% extraction keeps each label with its values (a column of labels is read as a block).
+\newcommand{\skill}[2]{\par\hangindent=1.1em\hangafter=1\textbf{#1:} #2\par\vspace{1.5pt}}
+
+% Role heading on one line: organisation, title, dates
+\newcommand{\role}[3]{\par\textbf{#1} \textbar{} \textit{#2}\hfill #3\par}
 
 \begin{document}
 
-%----------HEADING-----------------
-\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-  \textbf{\href{https://mohibul.me/}{\Large Mohibul Hassan Chowdhury}} & Email: \href{mailto:mohibulhassan100@gmail.com}{mohibulhassan100@gmail.com}\\
-  \href{https://mohibul.me/}{Portfolio: mohibul.me} & GitHub: \href{http://github.com/dhrubo55}{github.com/dhrubo55}\\
-  \href{https://www.linkedin.com/in/mohibulhassan}{LinkedIn: linkedin.com/in/mohibulhassan} & Mobile: +88 01891962583
-\end{tabular*}
+%---------- HEADING ----------
+\begin{center}
+  {\LARGE\bfseries Mohibul Hassan Chowdhury}\par\vspace{4pt}
+  Forward Deployed Engineer \textbar{} Customer deployments, LLM features, Java and Vue\par\vspace{3pt}
+  \small
+  Dhaka, Bangladesh \textbar{} Remote, or relocation with visa sponsorship \textbar{} +880 1891 962583\par
+  \href{mailto:mohibulhassan100@gmail.com}{mohibulhassan100@gmail.com} \textbar{} \href{https://mohibul.me/}{mohibul.me} \textbar{} \href{https://github.com/dhrubo55}{github.com/dhrubo55} \textbar{} \href{https://www.linkedin.com/in/mohibulhassan}{linkedin.com/in/mohibulhassan}
+\end{center}
+\vspace{-6pt}
 
-%-----------PROFESSIONAL SUMMARY-----------------
-\section{Professional Summary}
-\vspace{2pt}
-\small{Senior Software Engineer II with 7+ years building high-reliability SaaS and distributed backend systems. Drive architecture for a CPaaS/contact-center platform serving 24,000+ users at 99.99\% uptime. Architected production Google Vertex AI/Gemini call-intelligence capabilities and led database, reliability, telephony, and payment initiatives that reduced production risk and infrastructure cost. Strong in system design, production debugging, and technical leadership.}
+\small
 
-%-----------EXPERIENCE-----------------
-\section{Professional Experience}
-\resumeSubHeadingListStart
+%---------- SUMMARY ----------
+\section{Summary}
+Software engineer with seven years building Java services and web applications. I deploy AI features directly with customers of a contact-center platform with 24,000+ users, and build the product behind them.
 
-\resumeSubheading
-{Cefalo (Offshore branch of Cefalo AS, Norway)}{Dhaka, Bangladesh}
-{Senior Software Engineer II}{Sep 2022 - Present}
-\resumeItemListStart
-\resumeItem{\textbf{Production AI Call Transcription:} Architected and shipped Google Vertex AI/Gemini transcription for call recordings with single and batch processing, multilingual prompting, credential management, confidence-based evaluation, resilient failure handling across backend and administration workflows, provider-reliability evaluation, and bring-your-own-key pricing trade-offs.}
-\resumeItem{\textbf{Conversation Intelligence:} Designed transcript-derived summaries across backend, database, administration, and agent workflows, including revision-aware staleness, append-only lifecycle state, batch processing, retries, feature flags, and notifications.}
-\resumeItem{\textbf{Database Cleanup \& Migration:} Analyzed approximately 68M records and cross-system dependencies; led a phased migration with validation and rollback safeguards that removed 8 write triggers and 4 unused tables, eliminated approximately 1.8M unnecessary writes/month, reclaimed an estimated 50 to 100 GB on affected database instances, and contributed to an estimated USD 600 to 1,200/year in infrastructure savings.}
-\resumeItem{\textbf{Subscription \& Payments:} Built subscription and payment capabilities across frontend and backend, including new/lost/net analytics, payment forecasts, search and filtering, and lifecycle operations; later reviewed architecture for a new payment platform intended to expand customer buying and payment options.}
-\resumeItem{\textbf{Telephony \& Production Reliability:} Serve as a subject-matter expert for telephony and production reliability, tracing complex failures across Java services, Erlang state machines, SQL, anonymization, transcription, dialing, and messaging workflows to resolve correctness, privacy, and reliability issues.}
-\resumeItem{\textbf{Technical Leadership:} Provide technical leadership through architecture and code reviews across Java, Erlang, AI, messaging, payment, and telephony systems; identify failure-mode, API-boundary, correctness, and scalability risks before merge and guide engineers toward simpler, safer designs.}
-\resumeItemListEnd
+%---------- EXPERIENCE ----------
+\section{Experience}
+\role{Cefalo, Dhaka}{Senior Software Engineer II, embedded with Telemagic (Norway)}{Sep 2022 -- Present}
+Promoted twice: joined as Software Engineer, Senior from Sep 2023, Senior II from Jan 2026.\par
+\begin{itemize}
+  \item \textbf{Customer deployments:} Personally deployed Gemini transcription and call summaries for five of Telemagic's customer organizations. Handled setup and troubleshooting with them and documented deployment for Operations.
+  \item \textbf{Provider and pricing advice:} Compared AI providers on price, reliability and speaker separation, and recommended Gemini, which Telemagic adopted. Proposed pricing that Telemagic adapted into the packages it now sells.
+  \item \textbf{AI call summaries:} Built the feature across Java services, the agent UI and the admin UI, with structured output, batch processing, retries and live status updates.
+  \item \textbf{AI coaching (in alpha):} Proposed the idea, designed the architecture and led the two-engineer build. Pushed for alpha testing with real customer data before rollout.
+  \item \textbf{Cross-system debugging:} Took over the Erlang dialer when its lead developer left. Traced locked customer records across Java, SQL and Erlang to a counter that exceeded a MySQL column limit, and shipped the fix with regression tests.
+  \item \textbf{Call-list sorting:} Shipped a customer requirement across a Vue admin UI, a Java API and the Erlang dialer.
+  \item \textbf{Client communication:} Won approval for an eight-quarter modernization plan covering nine repositories. Mentored an engineer who now runs client discussions independently.
+\end{itemize}
 
-\resumeSubheading
-{Brain Station 23}{Dhaka, Bangladesh}
-{Software Engineer}{Dec 2020 - Sept 2022}
-\resumeItemListStart
-\resumeItem{\textbf{Backend System Design:} Built production-grade Spring Boot REST APIs using Spring Data Java Persistence API (JPA) / Hibernate with strong domain modeling and transactional integrity}
-\resumeItem{\textbf{Multi-Tenant Security Architecture:} Designed and implemented custom authentication and authorization system supporting hierarchical roles across tenant boundaries}
-\resumeItem{\textbf{Payment Systems Integration:} Integrated Stripe billing workflows (product catalog, transactions, provisioning) ensuring accurate financial flows}
-\resumeItem{\textbf{Quality Engineering:} Expanded automated test coverage (JUnit, Mockito), reducing production defects and accelerating delivery velocity}
-\resumeItem{\textbf{Enterprise Platform Contribution:} Contributed to AbbviePro multi-tenant healthcare platform (Adobe Experience Manager) with Java backend and AngularJS frontend}
-\resumeItemListEnd
+\vspace{6pt}
+\role{Brain Station 23, Dhaka}{Software Engineer}{Dec 2020 -- Sep 2022}
+\begin{itemize}
+  \item Built Java and AngularJS features for an AbbVie healthcare platform. Designed multi-tenant authentication and role-based authorization, and integrated Stripe billing.
+  \item Built Spring Boot REST APIs with JPA/Hibernate for a bank's internet banking service.
+\end{itemize}
 
-\resumeSubheading
-{Welldev}{Dhaka, Bangladesh}
-{Junior Software Engineer}{Sept 2019 - Nov 2020}
-\resumeItemListStart
-\resumeItem{\textbf{Frontend Engineering:} Built responsive chatbot interface using Vue.js/Nuxt.js with structured state management (Vuex/VuexORM)}
-\resumeItem{\textbf{Backend API Development:} Developed RESTful services using Spring Boot and PostgreSQL}
-\resumeItem{\textbf{UI System Design:} Built Storybook component library to standardize UI and accelerate development}
-\resumeItem{\textbf{DevOps Foundations:} Dockerized development environments to ensure reproducible builds and reduce onboarding friction}
-\resumeItemListEnd
+\vspace{6pt}
+\role{Welldev, Dhaka}{Junior Software Engineer}{Sep 2019 -- Nov 2020}
+\begin{itemize}
+  \item Built Spring Boot and PostgreSQL APIs and a Vue and Nuxt chat interface for a chatbot product.
+\end{itemize}
 
-\resumeSubHeadingListEnd
+%---------- SKILLS ----------
+\section{Skills}
+\skill{AI}{Gemini on Vertex AI, structured output, speech-to-text, Spring AI, RAG, Claude Code}
+\skill{Languages}{Java, TypeScript, JavaScript, SQL, Erlang}
+\skill{Backend and web}{REST APIs, Jersey (JAX-RS), Spring Boot, Vue, AngularJS, Stripe}
+\skill{Data and delivery}{MySQL, PostgreSQL, Docker, Jenkins, GitHub Actions, JUnit, Mockito}
 
-%--------TECHNICAL SKILLS------------
-\section{Technical Skills}
-\begin{tabularx}{\textwidth}{l X}
-\textbf{Languages} & Java, SQL, Erlang, Python, TypeScript, JavaScript \\
-\textbf{Backend \& APIs} & Spring Boot, Spring Security, Spring AI, Jersey (JAX-RS), Spring Data JPA/Hibernate, JDBC, REST APIs \\
-\textbf{Distributed Systems} & System Design, Microservices, High Availability, Data Modeling, Idempotency, Consistent Hashing \\
-\textbf{AI/LLM} & Google Vertex AI, Gemini, AWS Bedrock, RAG, PGVector, LLM Integration, Speech-to-Text, Structured Output, Batch AI Pipelines \\
-\textbf{Data \& Performance} & MySQL, SQL Optimization, Database Migration, JMH, JMX, VisualVM, Eclipse MAT, Heap Analysis, GC Tuning \\
-\textbf{Cloud \& DevOps} & AWS (EKS, Bedrock), Docker, GitHub Actions, CI/CD \\
-\textbf{Telephony} & WebRTC, SIP/PJSIP, Asterisk, Contact-Center/CCaaS/CPaaS Systems \\
-\textbf{Security \& Testing} & TLS/JSSE, OAuth2, JWT, JUnit, Mockito, Integration Testing, Selenium \\
-\textbf{Frontend} & Vue.js, Nuxt.js, TypeScript, AngularJS \\
-\end{tabularx}
-
-%-----------INDEPENDENT PROJECTS-----------------
-\section{Selected Technical Projects \& Expertise}
-\resumeSubHeadingListStart
-\resumeItem{\textbf{AI/LLM Systems:} Designed Spring AI agent architectures with streaming chat, JDBC-backed persistent memory, Retrieval-Augmented Generation (RAG) with PGVector, tool invocation, AWS Bedrock/Google Vertex AI orchestration, and EKS deployment.}
-\resumeItem{\textbf{JVM Performance \& Security:} Applied JMH, JMX, VisualVM, Eclipse MAT, and garbage-collection tuning for performance analysis; implemented TLS/JSSE, OAuth2/JWT authentication, and secure sandboxing patterns.}
-\resumeItem{\textbf{Distributed Systems:} Applied idempotent API patterns, consistent hashing, microservices decomposition, and high-availability design across Java and Erlang systems.}
-\resumeSubHeadingListEnd
-
-\section{Technical Writing \& Independent Work}
-\resumeSubHeadingListStart
-\resumeItem{Baeldung contributor and creator of 100DaysOfJava / Java Learning Atlas, publishing practical material on JVM internals, performance, concurrency, security, distributed systems, and Spring AI/RAG.}
-\resumeSubHeadingListEnd
-
-%-----------EDUCATION-----------------
-\section{Education}
-\resumeSubHeadingListStart
-\resumeSubheading
-{BRAC University}{Dhaka, Bangladesh}
-{Bachelor of Science in Computer Science}{2019}
-\resumeSubHeadingListEnd
+%---------- PROJECTS, WRITING AND EDUCATION ----------
+\section{Projects, Writing and Education}
+\textbf{Spring AI agent (AWS workshop build):} Streaming chat, tool calling and RAG on \href{https://github.com/dhrubo55/java-ai-agent-amazon-workshop}{Amazon EKS}\par\vspace{1.5pt}
+\textbf{Baeldung author:} Java concurrency, the Compiler API and JAX-RS (\href{https://www.baeldung.com/author/mohibulhassan100}{baeldung.com/author/mohibulhassan100})\par\vspace{1.5pt}
+\textbf{BRAC University}, Bachelor of Science in Computer Science, 2019\par
 
 \end{document}
