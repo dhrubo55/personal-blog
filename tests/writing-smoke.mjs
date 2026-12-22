@@ -96,3 +96,15 @@ test('guide order uses published sources independently of Atlas topics', () => {
   assert.ok(page(day(98)).includes('https://openjdk.org/jeps/491'));
   assert.ok(page(day(99)).includes('890f9d0'));
 });
+
+const note = '/posts/stale-summary-example/';
+test('a short note appears once in each dated collection and the notes index', () => {
+  for (const html of [writing, page('/til/')]) assert.equal(links(html).filter(x => x === note).length, 1);
+  assert.equal(index.filter(x => x.permalink === note).length, 1);
+  assert.ok(writing.includes('Short note'));
+  for (const [file, tag] of [['index.xml', 'guid'], ['atom.xml', 'id']]) {
+    const feed = read(file);
+    assert.equal(feed.split('<' + tag + '>https://mohibul.me' + note + '</' + tag + '>').length, 2);
+    assert.ok(!feed.includes('<' + tag + '>https://mohibul.me/til/'));
+  }
+});

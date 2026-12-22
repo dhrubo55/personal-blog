@@ -5,6 +5,7 @@
     <a href="/search/">Search articles</a>
     <a href="/topics/">Browse by topic</a>
     <a href="/java/100daysofjava/graph/">Java Atlas</a>
+    <a href="/til/">Short notes</a>
   </nav>
 </header>
 {{ partial "guides.html" . }}
@@ -27,7 +28,7 @@
         {{ range .Pages }}
         <div class="archive-entry">
           <h3 class="archive-entry-title"><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></h3>
-          <div class="archive-meta">{{ partial "post_meta.html" . }}</div>
+          <div class="archive-meta">{{ if eq .Params.format "til" }}Short note · {{ end }}{{ partial "post_meta.html" . }}</div>
         </div>
         {{ end }}
       </div>

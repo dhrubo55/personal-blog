@@ -91,3 +91,10 @@ test('review dates are explicit and bounded by publication and today', t => {
     preview(t, { 'posts/review.md': sample('reviewedOn: "' + date + '"') }, [], /reviewedOn/);
   }
 });
+
+test('a draft note is absent from the notes list, feeds and discovery', t => {
+  const read = preview(t, { 'posts/private-note.md': sample('draft: true\nformat: til') }, ['-D']);
+  for (const path of ['blog/index.html', 'til/index.html', 'index.json', 'index.xml', 'atom.xml']) {
+    assert.ok(!read(path).includes('/posts/private-note/'), path);
+  }
+});

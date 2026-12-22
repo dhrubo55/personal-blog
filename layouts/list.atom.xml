@@ -8,6 +8,9 @@
 {{- end -}}
 {{- $pages = where $pages "Title" "!=" "" -}}
 {{- $pages = where $pages "Date.IsZero" false -}}
+{{- if or .IsHome (eq .Section "posts") -}}
+  {{- $pages = intersect $pages (partialCached "writing-pages.html" site) -}}
+{{- end -}}
 {{- $atom := .OutputFormats.Get "ATOM" -}}
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} - {{ end }}{{ .Site.Title }}{{ end }}</title>

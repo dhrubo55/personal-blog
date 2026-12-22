@@ -40,6 +40,9 @@
 {{- end }}
 {{- $pages = where $pages "Title" "!=" "" }}
 {{- $pages = where $pages "Date.IsZero" false }}
+{{- if or .IsHome (eq .Section "posts") }}
+  {{- $pages = intersect $pages (partialCached "writing-pages.html" site) }}
+{{- end }}
 {{- $limit := site.Config.Services.RSS.Limit }}
 {{- if ge $limit 1 }}
 {{- $pages = $pages | first $limit }}

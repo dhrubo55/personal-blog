@@ -1,0 +1,14 @@
+{{ define "main" }}
+<header class="page-header"><h1>{{ .Title }}</h1></header>
+<div class="post-content">
+  {{ $posts := where (partialCached "writing-pages.html" site) "Section" "posts" }}
+  {{ range where $posts "Params.format" "til" }}
+    <article>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <p>{{ .Summary }}</p>
+    </article>
+  {{ end }}
+  {{ partial "browse.html" . }}
+</div>
+{{ end }}
