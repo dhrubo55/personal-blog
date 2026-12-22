@@ -1,0 +1,21 @@
+/* Native navigation keeps links, history and fragment focus intact. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root) {
+    animation: navigation-out 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: navigation-in 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+
+@keyframes navigation-out { to { opacity: 0; } }
+@keyframes navigation-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  @view-transition { navigation: none; }
+}

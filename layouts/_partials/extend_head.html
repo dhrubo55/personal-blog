@@ -1,3 +1,5 @@
+{{- $navigation := resources.Get "css/navigation.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $navigation.RelPermalink }}" integrity="{{ $navigation.Data.Integrity }}">
 <!-- Cloudflare Web Analytics -->
 <!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "392941b3f13c4678bb21cdb0fadafe91"}'></script> -->
 <!-- End Cloudflare Web Analytics -->
