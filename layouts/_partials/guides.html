@@ -1,0 +1,6 @@
+{{ with where (partialCached "writing-pages.html" site) "Section" "guides" }}
+<nav class="guide-list" aria-label="Guides">
+  <h2>Start here</h2>
+  <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+</nav>
+{{ end }}

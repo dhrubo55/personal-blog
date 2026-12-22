@@ -56,3 +56,30 @@ test('preview flags cannot reveal excluded posts in discovery', t => {
   assert.ok(!read('topics/index.html').includes('/posts/empty-topic/'));
   assert.ok(!read('index.json').includes('java-atlas-retrospective'));
 });
+
+const guide = (sources, fields = '') => '---\ntitle: Test guide\n' + fields + '\nsteps: ' +
+  JSON.stringify(sources.map(source => ({ source, goal: 'Read the example.' }))) + '\n---\n';
+const member = 'posts/day-60-generating-jvm-heap-dump-programmatically.md';
+
+for (const [reason, sources] of Object.entries({
+  empty: [], missing: ['posts/absent.md'], repeated: [member, member], excluded: ['posts/hidden.md'],
+  draft: ['posts/day95.md'], wrongType: ['projects.md']
+})) {
+  test('reject ' + reason + ' guide step', t => {
+    preview(t, {
+      'guides/broken.md': guide(sources), 'posts/hidden.md': sample('searchHidden: true')
+    }, ['-D'], new RegExp('broken.*' + (sources.at(-1) || 'empty')));
+  });
+}
+
+test('one article can have two continuations and unpublished guides stay out', t => {
+  const read = preview(t, {
+    'guides/another.md': guide([member]),
+    'guides/unlisted.md': guide([], 'robotsNoIndex: true')
+  });
+  const html = read('posts/java/100daysofjava/day60/index.html');
+  assert.ok(html.includes('/guides/another/#checklist') && html.includes('/guides/java-memory-leak/'));
+  for (const path of ['index.json', 'blog/index.html', '404.html', 'java/100daysofjava/graph/index.html']) {
+    assert.ok(!read(path).includes('/guides/unlisted/'));
+  }
+});

@@ -39,6 +39,7 @@ outputs:
   term: [HTML, RSS, ATOM]
 params:
   env: production
+  mainSections: [posts]
   fuseOpts:
     threshold: 0.3
     minMatchCharLength: 2

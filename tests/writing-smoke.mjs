@@ -57,3 +57,23 @@ test('discovery works independently of guides and retains Atlas labels', () => {
   assert.ok(!related.includes(day(66)));
   for (const path of related) assert.ok(page(path).includes('post-single'));
 });
+
+function guideRoute(slug, days) {
+  const guide = '/guides/' + slug + '/';
+  for (const html of [writing, page(atlas), read('404.html')]) assert.ok(links(html).includes(guide), guide);
+  const steps = links(page(guide)).filter(x => days.map(day).includes(x));
+  assert.deepEqual(steps, days.map(day));
+  assert.ok(page(guide).includes('id=checklist'));
+  steps.forEach((path, i) => {
+    const html = page(path);
+    const continuation = links(html.match(/<nav class=continuation[^>]*>(.*?)<\/nav>/s)?.[1] || '');
+    assert.ok(continuation.includes(guide) && continuation.includes(steps[i + 1] || guide + '#checklist'), path);
+    assert.ok(html.includes('class=form') && html.includes('class=paginav'));
+    const related = links(html.match(/<nav class=related[^>]*>(.*?)<\/nav>/s)?.[1] || '');
+    assert.ok(!related.some(link => continuation.includes(link)));
+  });
+}
+
+test('memory guide closes the loop from the real Day 66 path', () => {
+  guideRoute('java-memory-leak', [66, 60, 68, 67, 63]);
+});

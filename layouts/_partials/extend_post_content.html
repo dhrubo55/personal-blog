@@ -1,6 +1,26 @@
 {{- if eq .Type "posts" }}
 <div class="post-content reading-links">
-  {{ partial "related.html" (dict "page" . "skip" (slice)) }}
+  {{ $skip := slice }}
+  {{ range where (partialCached "writing-pages.html" site) "Section" "guides" }}
+    {{ $guide := . }}
+    {{ $steps := partialCached "guide-steps.html" . .Path }}
+    {{ range $i, $step := $steps }}
+      {{ if eq $step.url $.RelPermalink }}
+      <nav class="continuation" aria-label="{{ $guide.Title }}">
+        <p><a href="{{ $guide.RelPermalink }}">{{ $guide.Title }}</a> · Step {{ add $i 1 }} of {{ len $steps }}</p>
+        {{ if lt (add $i 1) (len $steps) }}
+          {{ with index $steps (add $i 1) }}
+            {{ $skip = $skip | append .url }}
+            <p>Next exercise · <a href="{{ .url }}">{{ .title }}</a><br>{{ .goal }}</p>
+          {{ end }}
+        {{ else }}
+          <p><a href="{{ $guide.RelPermalink }}#checklist">Return to the checklist</a></p>
+        {{ end }}
+      </nav>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ partial "related.html" (dict "page" . "skip" $skip) }}
 </div>
 <div class="form">
   {{ partial "form.html" . }}

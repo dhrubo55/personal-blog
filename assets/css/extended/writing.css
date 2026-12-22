@@ -12,6 +12,19 @@
 }
 .search-line input { flex: 1 1 12em; min-width: 0; }
 .search-line button { font: inherit; }
+.guide-list, .continuation {
+  padding-block: 1.25em;
+  margin-block: 1.5em;
+  border-block: 1px solid var(--border);
+  line-height: 1.7;
+}
+.guide-list h2 { font-size: 1.2em; margin-bottom: .4em; }
+.guide-list ul { list-style: none; padding: 0; }
+.guide-list a, .java-graph-page > p a { text-decoration: underline; text-underline-offset: .2em; }
+.guide-list li + li { margin-top: .35em; }
+.guide-steps li { padding-bottom: .6em; }
+.guide-steps a { font-weight: 700; }
+.continuation p:last-child { margin-bottom: 0; }
 .searchResults a { width: 100%; overflow-wrap: anywhere; }
 .site-page .main :is(a, button, input, summary):focus-visible {
   outline: 2px solid var(--primary);

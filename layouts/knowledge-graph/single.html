@@ -18,7 +18,9 @@
   <p class="java-graph-help">Scroll to zoom. Drag to pan. Select a node for details.</p>
   </header>
 
+  {{ partial "guides.html" . }}
   {{ partial "story-link.html" "posts/java-atlas-retrospective.md" }}
+  {{ .Content }}
   <details class="java-graph-explainer-details">
     <summary>How to read the map</summary>
   <section class="java-graph-explainer" aria-label="How to read this graph">

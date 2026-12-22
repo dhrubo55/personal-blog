@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ if in (partialCached "writing-pages.html" site) . }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <p>{{ .Summary }}</p>
+  </header>
+  <div class="post-content">
+    <ol class="guide-steps">
+      {{ range partialCached "guide-steps.html" . .Path }}
+        <li><a href="{{ .url }}">{{ .title }}</a><br>{{ .goal }}</li>
+      {{ end }}
+    </ol>
+    {{ .Content }}
+    <h2 id="checklist">Checklist</h2>
+    <ul>{{ range .Params.checklist }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+    {{ partial "browse.html" . }}
+  </div>
+</article>
+{{ end }}
+{{ end }}
