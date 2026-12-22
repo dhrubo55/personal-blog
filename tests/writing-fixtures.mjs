@@ -1,9 +1,9 @@
 // Run separately with the pinned Hugo on PATH. Only disposable content is copied.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 function preview(t, files, flags = [], failure) {
@@ -12,7 +12,10 @@ function preview(t, files, flags = [], failure) {
   const source = join(dir, 'content');
   const output = join(dir, 'site');
   cpSync('content', source, { recursive: true });
-  for (const [path, content] of Object.entries(files)) writeFileSync(join(source, path), content);
+  for (const [path, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(source, path)), { recursive: true });
+    writeFileSync(join(source, path), content);
+  }
   const build = spawnSync('hugo', ['--contentDir', source, '--destination', output, '--minify', ...flags], { encoding: 'utf8' });
   const log = build.stdout + build.stderr;
   if (failure) {
@@ -97,4 +100,28 @@ test('a draft note is absent from the notes list, feeds and discovery', t => {
   for (const path of ['blog/index.html', 'til/index.html', 'index.json', 'index.xml', 'atom.xml']) {
     assert.ok(!read(path).includes('/posts/private-note/'), path);
   }
+  assert.ok(!read('posts/private-note/index.html').includes('/cards/private-note'));
+});
+
+test('explicit images win and a changed headline invalidates only its own card', t => {
+  const files = {
+    'posts/cover.md': sample('cover: { image: /icons/apple-touch-icon.png }\nimages: [/icons/favicon-32x32.png]'),
+    'posts/image.md': sample('images: [/icons/favicon-32x32.png]'),
+    'posts/bundle/index.md': sample(''),
+    'posts/bundle/featured.png': readFileSync('static/icons/favicon-16x16.png')
+  };
+  const first = preview(t, files);
+  for (const [path, suffix] of [['cover', 'icons/apple-touch-icon.png'], ['image', 'icons/favicon-32x32.png'], ['bundle', 'posts/bundle/featured.png']]) {
+    const html = first('posts/' + path + '/index.html');
+    assert.ok(html.includes('"image":"https://mohibul.me/' + suffix + '"'), path);
+    assert.equal(html.split('content="https://mohibul.me/' + suffix + '"').length, 3);
+  }
+  assert.ok(first('about/index.html').includes('/icons/android-chrome-512x512.png'));
+  const path = 'posts/stale-summary-example.md';
+  const second = preview(t, { ...files, [path]: readFileSync('content/' + path, 'utf8').replace('already be stale', 'be out of date') });
+  const changes = JSON.parse(first('index.json')).filter(item => item.permalink.startsWith('/posts/')).filter(item => {
+    const image = read => read(item.permalink + 'index.html').match(/"image":"([^"]+)"/)?.[1];
+    return image(first) !== image(second);
+  });
+  assert.deepEqual(changes.map(x => x.permalink), ['/posts/stale-summary-example/']);
 });

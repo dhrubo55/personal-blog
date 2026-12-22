@@ -21,6 +21,12 @@
     {{ end }}
   {{ end }}
   {{ partial "related.html" (dict "page" . "skip" $skip) }}
+  {{ if and (in (partialCached "writing-pages.html" site) .) (not (in .Plain "Cite this article")) }}
+    <p class="citation"><strong>Cite this article</strong><br>
+      {{ site.Params.author }}. “{{ .Title }}” · {{ .PublishDate.Format "2006-01-02" }} ·
+      <a href="{{ .Permalink }}">{{ .Permalink }}</a>
+    </p>
+  {{ end }}
 </div>
 <div class="form">
   {{ partial "form.html" . }}

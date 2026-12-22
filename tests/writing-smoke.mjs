@@ -108,3 +108,32 @@ test('a short note appears once in each dated collection and the notes index', (
     assert.ok(!feed.includes('<' + tag + '>https://mohibul.me/til/'));
   }
 });
+
+const site = 'https://mohibul.me';
+function checkCard(url) {
+  const html = page(url);
+  const posting = Array.from(html.matchAll(/<script type=["']?application\/ld\+json["']?>(.*?)<\/script>/gs),
+    m => JSON.parse(m[1])).find(obj => obj['@type'] === 'BlogPosting');
+  assert.equal(posting.url, site + url);
+  assert.match(posting.image, /^https:\/\/mohibul\.me\/cards\/.*\.png$/);
+  for (const tag of ['og:image', 'twitter:image']) {
+    const match = html.match(new RegExp(tag + '["\\x27]? content=["\\x27]?([^"\\x27 >]+)', 'g'));
+    assert.equal(match?.length, 1);
+    assert.ok(match[0].endsWith(posting.image), url);
+  }
+  const png = readFileSync(join(root, new URL(posting.image).pathname));
+  assert.equal(png.toString('ascii', 1, 4), 'PNG');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  const cite = html.match(/<p class=citation>(.*?)<\/p>/s)?.[1] || '';
+  assert.ok(cite.includes(posting.author.name) && cite.includes(posting.datePublished.slice(0, 10)), url);
+  assert.deepEqual(links(cite), [url]);
+  assert.equal(html.split('Cite this article').length, 2);
+  assert.ok(!html.split('<body')[1].includes(posting.image));
+  return posting.image;
+}
+
+test('social cards, structured data and selectable citations agree', () => {
+  const paths = index.map(x => x.permalink).filter(path => path.startsWith('/posts/'));
+  assert.ok(paths.includes(note) && paths.includes(day(99)) && paths.includes(day(88)));
+  assert.equal(new Set(paths.map(checkCard)).size, paths.length);
+});

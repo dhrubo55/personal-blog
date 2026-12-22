@@ -1,6 +1,7 @@
 .history
 .npm-cache
 .tools
+/resources/_gen/
 public
 .hugo_build.lock
 /cook/refs/

@@ -3,6 +3,14 @@ locale: "en-US"
 title: "Mohibul Hassan"
 copyright: "© 2026 Mohibul Hassan Chowdhury. All rights reserved."
 theme: "hugo-PaperMod"
+module:
+  mounts:
+  - source: assets
+    target: assets
+  - source: static/fonts/dm-sans-bold.ttf
+    target: assets/fonts/dm-sans-bold.ttf
+  - source: static/icons/android-chrome-192x192.png
+    target: assets/card-mark.png
 pagination:
   pagerSize: 5
 enableRobotsTXT: true

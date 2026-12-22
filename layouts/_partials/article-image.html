@@ -1,0 +1,28 @@
+{{- $image := "" -}}
+{{- if .Params.cover.image -}}
+  {{- $image = .Params.cover.image -}}
+  {{- if .Params.cover.relative }}{{ $image = path.Join .RelPermalink $image }}{{ end -}}
+{{- else if or .Params.images (.Resources.GetMatch "{*feature*,*cover*,*thumbnail*}") -}}
+  {{- with index (partial "templates/_funcs/get-page-images" .) 0 }}{{ $image = .Permalink }}{{ end -}}
+{{- else if and .IsPage (eq .Section "posts") (in (partialCached "writing-pages.html" site) .) -}}
+  {{- $font := resources.Get "fonts/dm-sans-bold.ttf" -}}
+  {{- $mark := (resources.Get "card-mark.png").Resize "72x72" -}}
+  {{- $base := $mark.Filter (images.Padding 482 76 76 1052 "#191e20") -}}
+  {{- $label := "Engineering notes" -}}
+  {{- with (partialCached "writing-topics.html" . .Path).labels }}{{ $label = index . 0 }}{{ end -}}
+  {{- $title := .Title -}}
+  {{- if in .RelPermalink "/100daysofjava/" -}}
+    {{- $title = index hugo.Data.java_card_titles (path.Base .RelPermalink) | default $title -}}
+  {{- end -}}
+  {{- $title = .Params.cardTitle | default $title | plainify | truncate 80 | htmlUnescape -}}
+  {{- $size := cond (gt (strings.RuneCount $title) 56) 58 70 -}}
+  {{- $card := $base.Filter
+      (images.Text $label (dict "font" $font "color" "#ff9277" "size" 36 "x" 76 "y" 64))
+      (images.Text $title (dict "font" $font "color" "#faf9f6" "size" $size "x" 76 "y" 175 "linespacing" 12))
+      (images.Text "mohibul.me" (dict "font" $font "color" "#faf9f6" "size" 38 "x" 76 "y" 495)) -}}
+  {{- $path := printf "cards/%s.png" (strings.TrimPrefix "/posts/" .RelPermalink | strings.TrimRight "/" | replaceRE "/" "-") -}}
+  {{- $image = ($card | resources.Copy $path | fingerprint).Permalink -}}
+{{- else -}}
+  {{- $image = index site.Params.images 0 -}}
+{{- end -}}
+{{- return ($image | absURL) -}}

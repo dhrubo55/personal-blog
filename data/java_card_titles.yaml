@@ -1,0 +1,43 @@
+day3: Default values with Objects.requireNonNullElse
+day4: Closing resources with try-with-resources
+day6: Why my first Java loop benchmark misled me
+day7: String literals, the pool and intern()
+day8: Formatting strings with MessageFormat
+day10: Chaining Java functions
+day11: Fetching data with HttpClient, Supplier and Consumer
+day12: Removing file extensions with Files.walk()
+day13: Counting files by type with Collectors
+day16: When two interfaces define the same method
+day17: When deleting a Java comment breaks the build
+day20: Alternatives to Optional.get()
+day21: Filtering scheduled days with Optional
+day23: Finding the next working day with TemporalAdjuster
+day25: Lazy initialization of a shared object
+day33: Fetching a joke with CompletableFuture
+day35: Representing a pair in Java
+day36: Banning transitive dependencies
+day39: Local time, UTC and daylight saving
+day42: Finding annotations on classes and fields
+day46: Building a thread-safe object pool
+day47: Detecting deadlocks with ThreadMXBean
+day49: Reading and writing ZIP files with FileSystem
+day51: From Iterator to Spliterator to Stream
+day57: Choosing a random number generator in Java
+day67: Common causes of Java memory leaks
+day68: Inspecting a heap dump with VisualVM and MAT
+day69: Measuring Java performance with JMH
+day70: Benchmarking array copies with JMH
+day76: How the Java service provider interface works
+day77: Building an allocator with Unsafe
+day78: Allocating memory with the Java 22 FFM API
+day80: Consistent hashing with TreeMap
+day81: Custom stream operations with Spliterator
+day84: Hot reloading Java classes
+day85: Idempotent file uploads with Spring Boot
+day86: Isolating Java code with processes and modules
+day91: Memory-mapped files in Java 21
+day92: Building an agent in a Spring AI workshop
+day93: Keeping sensitive parameters out of logs
+day94: Investigating Java startup time
+day97: Advanced Java concurrency patterns
+day98: Virtual threads and continuations on the heap

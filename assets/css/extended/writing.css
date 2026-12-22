@@ -25,6 +25,7 @@
 .guide-steps li { padding-bottom: .6em; }
 .guide-steps a { font-weight: 700; }
 .continuation p:last-child { margin-bottom: 0; }
+.reading-links .citation { margin-top: 2em; font-size: .94em; }
 .searchResults a { width: 100%; overflow-wrap: anywhere; }
 .site-page .main :is(a, button, input, summary):focus-visible {
   outline: 2px solid var(--primary);
