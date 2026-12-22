@@ -1,0 +1,21 @@
+{{ define "main" }}
+<header class="page-header"><h1>{{ .Title }}</h1></header>
+{{ $groups := newScratch }}
+{{ range partialCached "writing-pages.html" site }}
+  {{ $page := . }}
+  {{ range (partialCached "writing-topics.html" . .Path).labels }}
+    {{ $groups.Add . (slice $page) }}
+  {{ end }}
+{{ end }}
+<div class="post-content">
+  <nav class="writing-links" aria-label="Topics">
+    {{ range $label, $_ := $groups.Values }}
+      <a href="#{{ $label | anchorize }}">{{ $label }}</a>
+    {{ end }}
+  </nav>
+  {{ range $label, $posts := $groups.Values }}
+    <h2 id="{{ $label | anchorize }}">{{ $label }}</h2>
+    <ul>{{ range $posts }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  {{ end }}
+</div>
+{{ end }}

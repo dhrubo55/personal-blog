@@ -1,0 +1,10 @@
+{{ define "main" }}
+<header class="page-header"><h1>{{ .Title }}</h1></header>
+{{ with .Data.Terms.Alphabetical }}
+<ul class="terms-tags">
+  {{ range . }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <sup>{{ .Count }}</sup></a></li>{{ end }}
+</ul>
+{{ else }}
+  {{ partial "browse.html" . }}
+{{ end }}
+{{ end }}

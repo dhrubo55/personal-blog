@@ -9,21 +9,10 @@
 {{- $scratch.Set "dayToId" (dict) -}}
 {{- $scratch.Set "topicLast" (dict) -}}
 {{- $scratch.Set "topicCounts" (dict) -}}
-{{- $scratch.Set "topicOverrideMap" (dict) -}}
 {{- $scratch.Set "aliasMap" (dict) -}}
 {{- $scratch.Set "removeEdgeMap" (dict) -}}
 
-{{- $overrides := .Site.Data.java_graph_overrides -}}
-
-{{- with $overrides.topicOverrides -}}
-  {{- range . -}}
-    {{- $nodeID := trim (printf "%v" .nodeId) " " -}}
-    {{- $topic := trim (printf "%v" .topic) " " -}}
-    {{- if and (ne $nodeID "") (ne $topic "") -}}
-      {{- $scratch.SetInMap "topicOverrideMap" $nodeID $topic -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
+{{- $overrides := hugo.Data.java_graph_overrides -}}
 
 {{- with $overrides.aliases -}}
   {{- range . -}}
@@ -48,7 +37,7 @@
   {{- end -}}
 {{- end -}}
 
-{{- $allPosts := where .Site.RegularPages "Type" "posts" -}}
+{{- $allPosts := where (partialCached "writing-pages.html" site) "Type" "posts" -}}
 {{- range $post := $allPosts -}}
   {{- $slug := lower (printf "%v" $post.Params.slug) -}}
   {{- $path := lower $post.RelPermalink -}}
@@ -58,40 +47,8 @@
     {{- $idRaw := partial "java_graph/node_id.html" (dict "page" $post) -}}
     {{- $id := trim (printf "%s" $idRaw) " " -}}
 
-    {{- $categories := slice -}}
-    {{- with $post.Params.category -}}
-      {{- $categoryType := printf "%T" . -}}
-      {{- if or (eq $categoryType "[]string") (eq $categoryType "[]interface {}") -}}
-        {{- range . -}}
-          {{- $value := trim ((printf "%v" .) | htmlUnescape) " " -}}
-          {{- if and (ne $value "") (ne $value "[]") -}}
-            {{- $categories = append $value $categories -}}
-          {{- end -}}
-        {{- end -}}
-      {{- else -}}
-        {{- $value := trim ((printf "%v" .) | htmlUnescape) " " -}}
-        {{- if and (ne $value "") (ne $value "[]") -}}
-          {{- $categories = append $value $categories -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
-    {{- with $post.Params.categories -}}
-      {{- $categoryType := printf "%T" . -}}
-      {{- if or (eq $categoryType "[]string") (eq $categoryType "[]interface {}") -}}
-        {{- range . -}}
-          {{- $value := trim ((printf "%v" .) | htmlUnescape) " " -}}
-          {{- if and (ne $value "") (ne $value "[]") -}}
-            {{- $categories = append $value $categories -}}
-          {{- end -}}
-        {{- end -}}
-      {{- else -}}
-        {{- $value := trim ((printf "%v" .) | htmlUnescape) " " -}}
-        {{- if and (ne $value "") (ne $value "[]") -}}
-          {{- $categories = append $value $categories -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
-
+    {{- $topics := partialCached "writing-topics.html" $post $post.Path -}}
+    {{- $categories := $topics.categories -}}
     {{- $summary := trim ($post.Summary | plainify | htmlUnescape) " " -}}
     {{- if eq $summary "" -}}
       {{- $summary = truncate 240 ($post.Plain | plainify | htmlUnescape) -}}
@@ -107,46 +64,7 @@
       {{- end -}}
     {{- end -}}
 
-    {{- $explicitTopics := slice -}}
-    {{- with $post.Params.topic -}}
-      {{- $topicType := printf "%T" . -}}
-      {{- if or (eq $topicType "[]string") (eq $topicType "[]interface {}") -}}
-        {{- range . -}}
-          {{- $value := trim ((printf "%v" .) | htmlUnescape) " " -}}
-          {{- if ne $value "" -}}
-            {{- $explicitTopics = append $value $explicitTopics -}}
-          {{- end -}}
-        {{- end -}}
-      {{- else -}}
-        {{- $value := trim ((printf "%v" .) | htmlUnescape) " " -}}
-        {{- if ne $value "" -}}
-          {{- $explicitTopics = append $value $explicitTopics -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
-    {{- with $post.Params.topics -}}
-      {{- $topicType := printf "%T" . -}}
-      {{- if or (eq $topicType "[]string") (eq $topicType "[]interface {}") -}}
-        {{- range . -}}
-          {{- $value := trim ((printf "%v" .) | htmlUnescape) " " -}}
-          {{- if ne $value "" -}}
-            {{- $explicitTopics = append $value $explicitTopics -}}
-          {{- end -}}
-        {{- end -}}
-      {{- else -}}
-        {{- $value := trim ((printf "%v" .) | htmlUnescape) " " -}}
-        {{- if ne $value "" -}}
-          {{- $explicitTopics = append $value $explicitTopics -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
-
-    {{- $topicRaw := partial "java_graph/classify_topic" (dict "title" $post.Title "summary" $summary "content" $post.Plain "categories" $categories "topics" $explicitTopics) -}}
-    {{- $topic := trim ((printf "%s" $topicRaw) | htmlUnescape) " " -}}
-    {{- with index ($scratch.Get "topicOverrideMap") $id -}}
-      {{- $topic = . -}}
-    {{- end -}}
-
+    {{- $topic := index $topics.labels 0 -}}
     {{- $node := dict
       "id" $id
       "title" ($post.Title | htmlUnescape)

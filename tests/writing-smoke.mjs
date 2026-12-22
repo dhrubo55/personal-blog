@@ -30,3 +30,30 @@ test('Atlas preserves the day series independently of the retrospective', () => 
     '/posts/posts/java/100daysofjava/day100-spliterator/'
   ]);
 });
+
+const day = n => '/posts/' + (n >= 88 ? 'posts/' : '') + 'java/100daysofjava/day' + n + '/';
+const writing = page('/blog/');
+const index = JSON.parse(read('index.json'));
+
+test('discovery works independently of guides and retains Atlas labels', () => {
+  const topics = page('/topics/');
+  for (const path of ['/search/', '/topics/', atlas]) assert.ok(links(writing).includes(path));
+  for (const html of [read('404.html'), page('/tags/'), page('/categories/'), page('/search/')]) {
+    for (const path of ['/blog/', '/topics/']) assert.ok(links(html).includes(path));
+  }
+  assert.ok(read('404.html').includes('href=/search/'));
+  assert.ok(!writing.includes('assets/js/search.') && !page(day(66)).includes('assets/js/search.'));
+  assert.ok(page('/search/').includes('assets/js/search.'));
+  assert.equal(index.length, new Set(index.map(x => x.permalink)).size);
+  assert.ok(index.some(x => x.permalink === '/case-studies/'));
+  assert.match(index.find(x => x.permalink === day(66)).content, /heap dump/i);
+  for (const node of graph.nodes) {
+    assert.ok(links(topics).includes(node.url), node.url);
+    assert.ok(index.find(x => x.permalink === node.url).topics.includes(node.topic), node.title);
+  }
+  assert.equal(graph.nodes.find(n => n.day === 99).topic, 'I/O & Networking');
+  const related = links(page(day(66)).match(/<nav class=related[^>]*>(.*?)<\/nav>/s)?.[1] || '');
+  assert.equal(related.length, 2);
+  assert.ok(!related.includes(day(66)));
+  for (const path of related) assert.ok(page(path).includes('post-single'));
+});

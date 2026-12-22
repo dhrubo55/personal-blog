@@ -1,0 +1,20 @@
+{{- $topics := (partialCached "writing-topics.html" .page .page.Path).explicit -}}
+{{- $skip := .skip | append .page.RelPermalink -}}
+{{- $related := slice -}}
+{{- if $topics -}}
+  {{- $posts := where (partialCached "writing-pages.html" site) "Section" "posts" -}}
+  {{- range sort (sort $posts "RelPermalink") "Date" "desc" -}}
+    {{- if in $skip .RelPermalink }}{{ continue }}{{ end -}}
+    {{- if intersect $topics (partialCached "writing-topics.html" . .Path).explicit -}}
+      {{- $related = $related | append . -}}
+      {{- $skip = $skip | append .RelPermalink -}}
+      {{- if eq (len $related) 2 }}{{ break }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{ with $related }}
+<nav class="related" aria-label="Related articles">
+  <h2>Related articles</h2>
+  <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+</nav>
+{{ end }}

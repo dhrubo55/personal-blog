@@ -1,0 +1,7 @@
+{{- $items := slice -}}
+{{- range partialCached "writing-pages.html" site -}}
+  {{- $topics := partialCached "writing-topics.html" . .Path -}}
+  {{- $items = $items | append (dict "title" (.Title | htmlUnescape) "content" .Plain
+    "summary" (.Summary | plainify | htmlUnescape) "permalink" .RelPermalink "topics" $topics.labels) -}}
+{{- end -}}
+{{- $items | jsonify -}}

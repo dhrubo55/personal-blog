@@ -25,7 +25,9 @@ function Assert-FileContains {
 }
 
 Assert-FileContains $config 'LLMS:' 'LLMS output format is missing.'
-Assert-FileContains $config 'home: \[HTML, RSS, ATOM, LLMS\]' 'Home output does not include LLMS.'
+foreach ($format in 'HTML', 'RSS', 'ATOM', 'LLMS', 'JSON') {
+    Assert-FileContains $config ("^\s+home:\s+\[.*\b" + $format + '\b') "Missing home output $format."
+}
 Assert-FileContains $config 'publisherType: Person' 'Person schema config is missing.'
 Assert-FileContains $config 'author: Mohibul Hassan Chowdhury' 'Author config is missing.'
 Assert-FileContains $llms '^# \{\{ site\.Title \}\}' 'LLMS template title is missing.'

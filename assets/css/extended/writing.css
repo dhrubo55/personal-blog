@@ -1,0 +1,19 @@
+.writing-links, .search-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .65em 1.5em;
+  margin: 1em 0;
+}
+.writing-links a, .search-line button {
+  color: var(--primary);
+  text-decoration: underline var(--accent);
+  text-underline-offset: .25em;
+}
+.search-line input { flex: 1 1 12em; min-width: 0; }
+.search-line button { font: inherit; }
+.searchResults a { width: 100%; overflow-wrap: anywhere; }
+.site-page .main :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}

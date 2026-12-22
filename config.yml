@@ -33,12 +33,17 @@ outputFormats:
     noUgly: true
     notAlternative: true
 outputs:
-  home: [HTML, RSS, ATOM, LLMS]
+  home: [HTML, RSS, ATOM, LLMS, JSON]
   section: [HTML, RSS, ATOM]
   taxonomy: [HTML, RSS, ATOM]
   term: [HTML, RSS, ATOM]
 params:
   env: production
+  fuseOpts:
+    threshold: 0.3
+    minMatchCharLength: 2
+    limit: 12
+    keys: [title, summary, topics, content]
   motionVariant: expressive
   title: Mohibul Hassan
   author: Mohibul Hassan Chowdhury

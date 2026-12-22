@@ -43,3 +43,16 @@ test('Atlas story works independently of the database investigation', t => {
   assert.ok(read('posts/java-atlas-retrospective/index.html').includes('/java/100daysofjava/graph/'));
   assert.equal(JSON.parse(read('java/100daysofjava/graph/index.json')).nodes.length, 101);
 });
+
+test('preview flags cannot reveal excluded posts in discovery', t => {
+  const files = {'posts/unclassified.md': sample(''), 'posts/empty-topic.md': sample('topics: ["  "]')};
+  const exclusions = ['searchHidden: true', 'robotsNoIndex: true', 'draft: true', 'publishDate: 2099-01-01', 'expiryDate: 2025-12-02'];
+  exclusions.forEach((flag, i) => files['posts/withheld-' + i + '.md'] = sample(flag + '\ntopics: ["JVM & Performance"]'));
+  const read = preview(t, files, ['-D', '-F', '-E']);
+  for (const path of ['index.json', 'topics/index.html', 'blog/index.html', 'posts/java/100daysofjava/day66/index.html']) {
+    assert.ok(!read(path).includes('withheld-'), path);
+  }
+  assert.ok(read('index.json').includes('/posts/unclassified/'));
+  assert.ok(!read('topics/index.html').includes('/posts/empty-topic/'));
+  assert.ok(!read('index.json').includes('java-atlas-retrospective'));
+});

@@ -1,0 +1,29 @@
+{{- $categories := slice -}}
+{{- $labels := slice -}}
+{{- range $key := slice "category" "categories" "topic" "topics" -}}
+  {{- with index $.Params $key -}}
+    {{- $values := . -}}
+    {{- if not (reflect.IsSlice .) }}{{ $values = slice . }}{{ end -}}
+    {{- range $values -}}
+      {{- with strings.TrimSpace (. | htmlUnescape) -}}
+        {{- if hasPrefix $key "cat" -}}
+          {{- $categories = $categories | append . -}}
+        {{- else -}}
+          {{- $labels = $labels | append . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $series := in (lower (printf "%v %s %v" .Params.slug .RelPermalink $categories)) "100daysofjava" -}}
+{{- $explicit := $labels -}}
+{{- if $series -}}
+  {{- $id := partial "java_graph/node_id.html" (dict "page" .) | strings.TrimSpace -}}
+  {{- $topic := partial "java_graph/classify_topic" (dict "title" .Title "summary" (.Summary | plainify | htmlUnescape) "content" .Plain "categories" $categories "topics" $labels) | htmlUnescape | strings.TrimSpace -}}
+  {{- range where hugo.Data.java_graph_overrides.topicOverrides "nodeId" $id -}}
+    {{- with strings.TrimSpace .topic }}{{ $topic = . }}{{ end -}}
+  {{- end -}}
+  {{- $labels = slice $topic -}}
+  {{- if $explicit }}{{ $explicit = $labels }}{{ end -}}
+{{- end -}}
+{{- return (dict "categories" $categories "labels" (uniq $labels) "explicit" $explicit) -}}

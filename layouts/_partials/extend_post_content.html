@@ -1,4 +1,7 @@
 {{- if eq .Type "posts" }}
+<div class="post-content reading-links">
+  {{ partial "related.html" (dict "page" . "skip" (slice)) }}
+</div>
 <div class="form">
   {{ partial "form.html" . }}
 </div>

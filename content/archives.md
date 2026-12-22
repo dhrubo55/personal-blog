@@ -2,5 +2,5 @@
 title: Blog Posts
 layout: archives
 url: "/blog/"
-summary: Archive of my blog posts arranged chronologicall
+summary: Browse articles by date, search the archive or explore a topic.
 ---
