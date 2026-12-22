@@ -10,6 +10,12 @@ At 360 CSS pixels the case study listed totals and rollback safeguards without a
 
 ## Evidence still needed
 
+### Layout checks
+
+On Day 99, compare the first data table and code sample at 320, 360, 768 and 1440 CSS pixels in both themes. Recheck at 400% browser zoom from 1280 pixels. Tab to the table, scroll it with the arrow keys, select code, then check Copy against the code column without line numbers. Nested samples should stay inside their parent. At 1440 the paragraph measures 790 pixels and the wide examples measure 1100. At 320 the content stays within 276 pixels and the table scrolls locally. Chrome passed these viewport, selection and copy checks using an isolated clipboard stub.
+
+### Production stories
+
 Before a trigger story can go live, identify one real writer and downstream consumer, the observation that would have stopped removal, how it was ruled out, the team's sequence, Mohibul's role, rollback boundary and measurement window. Separate the full cleanup's 68 million records, eight triggers, four tables and roughly 1.8 million monthly writes from the estimated storage and annual savings. Ask a reviewer which decision they would challenge, one stop condition and one estimate.
 
 For the next production brief, sketch revision A, summary A, revision B and a late retry of A. Ask which result should remain visible. Confirm actual behavior and disclosure limits before describing any implementation. Keep the synthetic exercise separate from the production account.

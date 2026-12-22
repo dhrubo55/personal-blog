@@ -79,7 +79,19 @@ body.site-page::selection{background:var(--marker);color:var(--primary)}
 .site-page .chroma :is(.lnt,.ln,.c,.ch,.cm,.c1,.cs){color:#b8bfd6}
 /* Older Hugo output uses inline colors for line numbers rather than classes. */
 .site-page .highlight pre code>span[style*="user-select"]{color:#b8bfd6!important}
-.site-page .post-content:not(:has(.support-shell)) table:not(.lntable):not(.highlight table){display:block;width:max-content;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:15px;line-height:1.65;margin:28px 0}
+.site-page .data-table { margin-block:28px; overflow-x:auto; }
+.site-page .data-table:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
+.site-page .post-content .data-table table { display:table; width:100%; margin:0; border-collapse:collapse; font-size:15px; line-height:1.65; }
+.site-page .data-table :is(th,td) { min-width:9em; }
+.site-page .post-content .highlight { min-width:0; }
+@media (min-width: 854px) {
+  .site-page .post-content:not(:has(.support-shell)) > :is(figure,.highlight,pre,.data-table,p:has(> img:only-child)) {
+    --extra: min(155px, (100vw - 100% - 64px) / 2);
+    width: calc(100% + 2 * var(--extra));
+    max-width: none;
+    margin-inline: calc(-1 * var(--extra));
+  }
+}
 .site-page .post-content:not(:has(.support-shell)) table:not(.lntable):not(.highlight table) :is(th,td){padding:12px 16px;border-bottom:1px solid var(--border)}
 .site-page .post-content:not(:has(.support-shell)) table:not(.lntable):not(.highlight table) th{background:var(--entry);color:var(--primary);text-align:left}
 .site-page .post-content:not(:has(.support-shell)) .lntable{font-size:14px;max-width:100%;display:block;overflow-x:auto;background:#202629}
