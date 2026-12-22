@@ -36,9 +36,9 @@ The term Heapdump describes **the JVM mechanism that generates a dump of all the
 
 Create heap dumps at regular intervals or when the application experiences an out-of-memory error. Heap dumps can be analyzed using tools like Eclipse Memory Analyzer (MAT) or VisualVM.
 
-![](https://res.cloudinary.com/dlsxyts6o/image/upload/v1679904629/images-from-blog/Screenshot_2023-03-20_232646_hztwtf.png)
+![VisualVM Monitor with the Heap Dump button circled above the heap chart](https://res.cloudinary.com/dlsxyts6o/image/upload/v1679904629/images-from-blog/Screenshot_2023-03-20_232646_hztwtf.png)
 
-Fig 1: VisualVM
+In VisualVM, the orange line shows heap capacity rising while the blue line for used memory levels off for part of the sample. At the last reading, about 1.62 GB of a 3.75 GB heap is in use. Capacity growth alone cannot tell us which objects remain reachable. Choose **Heap Dump** above the chart and inspect the references that keep those objects alive.
 
 ### Analyze heap dumps
 

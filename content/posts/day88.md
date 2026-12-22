@@ -38,7 +38,9 @@ The workflow had five requirements:
 
 I built a workflow that looks something like this:
 
-![Architecture](https://res.cloudinary.com/dlsxyts6o/image/upload/v1746182920/spring-boot-gemini-audio-transcription.png)
+![Recording to transcript through a Spring Boot queue, Cloud Storage and Vertex AI](https://res.cloudinary.com/dlsxyts6o/image/upload/v1746182920/spring-boot-gemini-audio-transcription.png)
+
+A user selects a recording and the controller queues a job. Scheduled jobs can also start conversion. While the service processes the recording, the client polls for status. The database stores the transcript with speaker labels, timestamps and confidence scores. The interface updates when the status changes.
 
 1.  **Audio Ingestion & Preparation**: The backend receives audio files and converts them to FLAC format. I chose FLAC because it preserves audio quality while keeping file sizes manageable.
 2.  **Cloud Storage**: These FLAC files get uploaded to Google Cloud Storage. This step is crucial - it lets Gemini access potentially large audio files without timing out or hitting memory limits.

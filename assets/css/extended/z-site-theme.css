@@ -53,7 +53,10 @@ body.site-page::selection{background:var(--marker);color:var(--primary)}
 .site-page :is(.post-description,.page-header>p){font-size:18px;line-height:1.7;color:var(--secondary);margin-top:20px;max-width:66ch}
 .site-page .post-meta{margin-top:24px;font-size:13px;line-height:1.9;color:var(--secondary)}
 .site-page .post-meta a{color:var(--primary);text-decoration:underline;text-underline-offset:4px}
-.site-page .post-content{font:400 18px/1.85 "DM Sans",sans-serif;color:var(--content);overflow-wrap:break-word}
+.site-page .post-content{font:400 1.125rem/1.85 "DM Sans",sans-serif;color:var(--content);overflow-wrap:anywhere}
+.site-page .post-content code { font-family:Consolas,"Lucida Console",monospace; font-variant-ligatures:none; }
+.site-page .post-content :not(pre)>code { white-space:normal; overflow-wrap:anywhere; }
+.site-page .post-header > p { margin-top:1.25em; }
 .site-page .post-content:not(:has(.support-shell)) :is(p,ul,ol){margin-bottom:1.4em}
 .site-page .post-content:not(:has(.support-shell)) li{margin-top:.35em}
 .site-page .post-content:not(:has(.support-shell)) :is(h1,h2,h3,h4,h5,h6){font-family:"DM Sans",sans-serif;color:var(--primary);font-weight:700;text-wrap:pretty;line-height:1.35;letter-spacing:-.5px}
@@ -72,7 +75,7 @@ body.site-page::selection{background:var(--marker);color:var(--primary)}
 .site-page .post-content:not(:has(.support-shell)) figcaption{color:var(--secondary);font-size:14px}
 .site-page .post-content:not(:has(.support-shell)) :not(pre)>code{background:var(--code-bg);color:var(--primary);padding:3px 6px;border-radius:3px;font-size:.84em}
 .site-page .post-content:not(:has(.support-shell)) :is(pre,.highlight){border-radius:5px;background:#202629;color:#edf0ed}
-.site-page .post-content:not(:has(.support-shell)) pre{padding:42px 20px 18px;font-size:14px;line-height:1.75;overflow-x:auto;max-width:100%}
+.site-page .post-content:not(:has(.support-shell)) pre{padding:42px 20px 18px;font-size:.9375rem;line-height:1.75;overflow-x:auto;max-width:100%}
 .site-page .post-content:not(:has(.support-shell)) pre code{font:inherit;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:transparent;color:inherit;padding:0;white-space:pre}
 .site-page .post-content:not(:has(.support-shell)) .highlight pre{margin:0}
 .site-page .copy-code{display:block;font:12px/1.4 "DM Sans",sans-serif;background:#363e42;color:#edf0ed;padding:6px 10px;border:1px solid #68777e;border-radius:4px;cursor:pointer}
@@ -81,7 +84,7 @@ body.site-page::selection{background:var(--marker);color:var(--primary)}
 .site-page .highlight pre code>span[style*="user-select"]{color:#b8bfd6!important}
 .site-page .data-table { margin-block:28px; overflow-x:auto; }
 .site-page .data-table:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
-.site-page .post-content .data-table table { display:table; width:100%; margin:0; border-collapse:collapse; font-size:15px; line-height:1.65; }
+.site-page .post-content .data-table table { display:table; width:100%; margin:0; border-collapse:collapse; font-size:.9375rem; line-height:1.65; }
 .site-page .data-table :is(th,td) { min-width:9em; }
 .site-page .post-content .highlight { min-width:0; }
 @media (min-width: 854px) {
@@ -230,10 +233,10 @@ body.site-page.java-graph-layout{--java-graph-bg:var(--theme);--java-graph-bg-so
   .site-page :is(.post-header,.page-header){margin:10px 0 32px}
   .site-page .post-title{font-size:34px;line-height:1.16;letter-spacing:-1px}
   .site-page .page-header h1{font-size:46px}
-  .site-page .post-content{font-size:17px;line-height:1.8}
+  .site-page .post-content{font-size:1.0625rem;line-height:1.8}
   .site-page .post-content:not(:has(.support-shell)) h2{font-size:25px}
   .site-page .post-content:not(:has(.support-shell)) h3{font-size:21px}
-  .site-page .post-content:not(:has(.support-shell)) pre{font-size:13px;padding:42px 16px 16px}
+  .site-page .post-content:not(:has(.support-shell)) pre{font-size:.875rem;padding:42px 16px 16px}
   .site-page .post-description{font-size:17px}
   .site-page .toc{padding-inline:16px}
   .site-page .toc .inner{font-size:13px}
@@ -250,4 +253,7 @@ body.site-page.java-graph-layout{--java-graph-bg:var(--theme);--java-graph-bg-so
   .site-page .java-graph-inspector{padding:20px}
 }
 @media(max-width:380px){.site-page .menu{gap:0 8px}}
-@media(prefers-reduced-motion:reduce){.site-page *{scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .site-page *{scroll-behavior:auto!important;transition:none!important}
+  .site-page .java-graph-page{animation:none}
+}
