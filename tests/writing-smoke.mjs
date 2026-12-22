@@ -20,3 +20,13 @@ test('case study alias resolves and only an available investigation is linked', 
   assert.ok(links(page('/projects/')).includes('/case-studies/'));
   checkStory('/case-studies/', 'retiring-database-triggers', '/case-studies/#database-cleanup-and-migration');
 });
+
+const graph = JSON.parse(read(atlas + 'index.json'));
+test('Atlas preserves the day series independently of the retrospective', () => {
+  checkStory(atlas, 'java-atlas-retrospective');
+  assert.equal(graph.nodes.length, 101);
+  assert.deepEqual(graph.nodes.filter(n => n.day === 100).map(n => n.url).sort(), [
+    '/posts/posts/java/100daysofjava/day100-capstone.md/',
+    '/posts/posts/java/100daysofjava/day100-spliterator/'
+  ]);
+});

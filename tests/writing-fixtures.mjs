@@ -34,3 +34,12 @@ test('eligible investigation links both ways without changing the alias', t => {
   assert.ok(read('case-studies/index.html').includes('/posts/retiring-database-triggers/'));
   assert.ok(read('posts/retiring-database-triggers/index.html').includes('/case-studies/#database-cleanup-and-migration'));
 });
+
+test('Atlas story works independently of the database investigation', t => {
+  const read = preview(t, {
+    'posts/java-atlas-retrospective.md': readFileSync('content/posts/java-atlas-retrospective.md', 'utf8').replace('draft: true', 'draft: false')
+  });
+  assert.ok(read('java/100daysofjava/graph/index.html').includes('/posts/java-atlas-retrospective/'));
+  assert.ok(read('posts/java-atlas-retrospective/index.html').includes('/java/100daysofjava/graph/'));
+  assert.equal(JSON.parse(read('java/100daysofjava/graph/index.json')).nodes.length, 101);
+});
