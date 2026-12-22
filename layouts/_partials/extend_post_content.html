@@ -23,10 +23,10 @@
   {{ partial "related.html" (dict "page" . "skip" $skip) }}
   {{ if in (partialCached "writing-pages.html" site) . }}
     {{ if not (in .Plain "Cite this article") }}
-    <p class="citation"><strong>Cite this article</strong><br>
-      {{ site.Params.author }}. “{{ .Title }}” · {{ .PublishDate.Format "2006-01-02" }} ·
-      <a href="{{ .Permalink }}">{{ .Permalink }}</a>
-    </p>
+      <p class="citation"><strong>Cite this article</strong><br>
+        {{ site.Params.author }}. “{{ .Title }}” · {{ .PublishDate.Format "2006-01-02" }} ·
+        <a href="{{ .Permalink }}">{{ .Permalink }}</a>
+      </p>
     {{ end }}
     <p class="correction">
       <a href="mailto:mohibulhassan100@gmail.com?subject=Correction%20for%20{{ .Permalink }}">Suggest a correction</a>

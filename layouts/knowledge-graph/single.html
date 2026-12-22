@@ -19,7 +19,7 @@
   </header>
 
   {{ partial "guides.html" . }}
-  {{ partial "story-link.html" "posts/java-atlas-retrospective.md" }}
+  {{ partial "writing-link.html" "posts/java-atlas-retrospective.md" }}
   {{ .Content }}
   <details class="java-graph-explainer-details">
     <summary>How to read the map</summary>
@@ -122,7 +122,7 @@
     <h2>Fallback list</h2>
     <p>If interactive rendering is unavailable, use this list of posts.</p>
     <ul>
-      {{- $posts := where .Site.RegularPages "Type" "posts" -}}
+      {{- $posts := where (partialCached "writing-pages.html" site) "Type" "posts" -}}
       {{- range $post := sort $posts "Date" "desc" -}}
         {{- $slug := lower (printf "%v" $post.Params.slug) -}}
         {{- $path := lower $post.RelPermalink -}}

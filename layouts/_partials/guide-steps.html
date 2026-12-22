@@ -6,11 +6,13 @@
   {{- $post := site.GetPage .source -}}
   {{- if or (not $post) (not (in $posts $post)) (ne (replace $post.File.Path "\\" "/") .source) -}}
     {{- errorf "%s: missing or ineligible step %s" $.Path .source -}}
+  {{- else if ne (len (where $posts "RelPermalink" $post.RelPermalink)) 1 -}}
+    {{- errorf "%s: ambiguous step %s" $.Path .source -}}
   {{- else if in $seen $post.RelPermalink -}}
     {{- errorf "%s: repeated step %s" $.Path .source -}}
   {{- else -}}
     {{- $seen = $seen | append $post.RelPermalink -}}
-    {{- $steps = $steps | append (dict "title" $post.Title "url" $post.RelPermalink "goal" .goal) -}}
+    {{- $steps = $steps | append (dict "title" $post.Title "label" $post.Params.seriesLabel "url" $post.RelPermalink "goal" .goal) -}}
   {{- end -}}
 {{- end -}}
 {{- return $steps -}}

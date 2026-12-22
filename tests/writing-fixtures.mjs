@@ -135,3 +135,13 @@ test('article punctuation cannot introduce another mail recipient', t => {
   assert.ok(href && !href.includes('bcc'));
   assert.equal(new URL(href).searchParams.get('subject'), 'Correction for https://mohibul.me/posts/punctuation/');
 });
+
+test('withholding a guide also removes inline references and member links', t => {
+  const path = 'guides/java-concurrency.md';
+  const read = preview(t, {
+    [path]: readFileSync('content/' + path, 'utf8').replace('weight: 2', 'draft: true')
+  });
+  for (const path of ['posts/posts/java/100daysofjava/day99/index.html', 'blog/index.html', 'index.json', '404.html']) {
+    assert.ok(!read(path).includes('/guides/java-concurrency/'), path);
+  }
+});

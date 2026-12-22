@@ -669,9 +669,11 @@ From one full run (Phase 1–3; Phase 2 summary and report):
 
 So for this “many connections, small fixed delay per request” scenario, the single-thread event loop gave higher throughput, while virtual threads stayed in the same ballpark and remained predictable. Your mileage will depend on hardware, OS, and actual workload (e.g. real DB or HTTP calls).
 
-### What you can run today
+### Can you reproduce these figures?
 
-**Correction, December 2026.** Earlier instructions pointed to a `benchmarks` directory missing from the public repository. Try the [smaller local comparison](/guides/java-concurrency/#local-comparison) instead. It cannot reproduce the original run. A loop that spends 10 ms per request on one thread would handle roughly 100 such requests per second at most. Resolving the difference from the reported peak requires the exact code and measurements used for that run.
+**Correction, December 2026.** Earlier instructions pointed to a `benchmarks` directory missing from the public repository. A loop that spends 10 ms per request on one thread would handle roughly 100 such requests per second at most. Resolving the difference from the reported peak requires the exact code and measurements used for that run.
+
+{{< writing-link "guides/java-concurrency.md" >}}
 
 ## Choosing a model
 

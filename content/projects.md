@@ -37,7 +37,7 @@ These examples separate production responsibilities from public technical invest
 
 **Limitations.** Storage and cost figures are estimates. This case study does not claim that an outage or a single defect caused the accumulated data.
 
-{{< story "posts/retiring-database-triggers.md" >}}
+{{< writing-link "posts/retiring-database-triggers.md" >}}
 
 ## Virtual threads and event loops
 
