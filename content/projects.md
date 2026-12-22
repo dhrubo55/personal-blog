@@ -37,6 +37,8 @@ These examples separate production responsibilities from public technical invest
 
 **Limitations.** Storage and cost figures are estimates. This case study does not claim that an outage or a single defect caused the accumulated data.
 
+{{< story "posts/retiring-database-triggers.md" >}}
+
 ## Virtual threads and event loops
 
 **Technical investigation.** I built two small HTTP servers and a benchmark suite to compare virtual threads with an event-loop design. The article records the machine details, commands, results, and limits of the sample run.

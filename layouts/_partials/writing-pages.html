@@ -1,0 +1,9 @@
+{{- $paths := slice -}}
+{{- range site.RegularPages -}}
+  {{- if and (or (in (slice "posts" "guides") .Section) (eq .RelPermalink "/case-studies/"))
+      (strings.TrimSpace .Title) (not .Draft) (not .Params.searchHidden) (not .Params.robotsNoIndex)
+      (not (.PublishDate.After now)) (or .ExpiryDate.IsZero (.ExpiryDate.After now)) -}}
+    {{- $paths = $paths | append .Path -}}
+  {{- end -}}
+{{- end -}}
+{{- return (where site.RegularPages "Path" "in" $paths) -}}

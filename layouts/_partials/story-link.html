@@ -1,0 +1,5 @@
+{{- with site.GetPage . -}}
+  {{- if in (partialCached "writing-pages.html" site) . -}}
+    <p><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+  {{- end -}}
+{{- end -}}
