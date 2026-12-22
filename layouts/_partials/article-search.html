@@ -1,0 +1,21 @@
+{{- if eq .Layout "archives" }}
+  {{- $search := resources.Get "js/fastsearch.js" | js.Build (dict "params" (dict "fuseOpts" site.Params.fuseOpts)) | resources.Minify }}
+  {{- $bundle := slice (resources.Get "js/fuse.basic.min.js") (resources.Get "js/license.js") $search | resources.Concat "assets/js/search.js" | fingerprint }}
+  <script defer src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}"></script>
+{{- end }}
+<div id="searchbox" class="searchbox" role="search">
+  <div class="search-line">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="10.5" cy="10.5" r="7.5"/>
+      <path d="m16 16 5 5"/>
+    </svg>
+    <input id="searchInput" type="search" aria-label="Search articles" placeholder="Search articles" autocomplete="off" maxlength="80" aria-controls="searchResults"{{ if eq .Layout "archives" }} data-lazy{{ end }}>
+    <button type="button" id="resetSearch" hidden>Clear</button>
+  </div>
+  <p id="searchStatus" role="status" aria-live="polite"></p>
+  <ul id="searchResults" class="searchResults" aria-label="Search results"></ul>
+</div>
+<noscript>
+  <style>#searchbox { display: none; }</style>
+  <p>Search needs JavaScript. Browse by topic or date below.</p>
+</noscript>

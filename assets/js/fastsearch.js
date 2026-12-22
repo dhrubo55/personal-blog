@@ -3,14 +3,21 @@ import { fuseOpts } from '@params';
 const field = document.getElementById('searchInput');
 const list = document.getElementById('searchResults');
 const status = document.getElementById('searchStatus');
+const clearButton = document.getElementById('resetSearch');
 let fuse;
+let loading = false;
 
 function search() {
   list.replaceChildren();
-  if (!fuse) return;
+  clearButton.hidden = !field.value;
   const query = field.value.trim();
   if (query.length < fuseOpts.minmatchcharlength) {
-    status.textContent = 'Enter at least two characters.';
+    status.textContent = query ? 'Enter at least two characters.' : '';
+    return;
+  }
+  if (!fuse) {
+    if (!loading) loadIndex();
+    status.textContent = 'Loading articles…';
     return;
   }
   const results = fuse.search(query, { limit: fuseOpts.limit });
@@ -32,7 +39,7 @@ function reset() {
 }
 
 field.addEventListener('input', search);
-document.getElementById('resetSearch').addEventListener('click', reset);
+clearButton.addEventListener('click', reset);
 document.getElementById('searchbox').addEventListener('keydown', event => {
   if (event.key === 'Escape') reset();
   if (event.target === field && event.key === 'Enter') list.querySelector('a')?.click();
@@ -43,13 +50,12 @@ document.getElementById('searchbox').addEventListener('keydown', event => {
   items[(items.indexOf(event.target) + offset + items.length) % items.length].focus();
 });
 
-status.textContent = 'Loading articles…';
-fetch('../index.json')
-  .then(response => {
+async function loadIndex() {
+  loading = true;
+  try {
+    const response = await fetch('../index.json');
     if (!response.ok) throw new Error();
-    return response.json();
-  })
-  .then(items => {
+    const items = await response.json();
     if (!Array.isArray(items) || !items.every(item => typeof item.title === 'string'
       && typeof item.permalink === 'string' && item.permalink.startsWith('/')
       && new URL(item.permalink, location.href).origin === location.origin
@@ -59,7 +65,18 @@ fetch('../index.json')
       minMatchCharLength: fuseOpts.minmatchcharlength, ignoreLocation: true
     });
     search();
-  })
-  .catch(() => {
-    status.textContent = 'Search is unavailable. Browse by topic or open Writing below.';
-  });
+  } catch {
+    if (field.value.trim() || !field.hasAttribute('data-lazy')) {
+      status.textContent = 'Search is unavailable. Browse by topic or date below.';
+    }
+  } finally {
+    loading = false;
+  }
+}
+
+if (field.hasAttribute('data-lazy')) {
+  search();
+} else {
+  status.textContent = 'Loading articles…';
+  loadIndex();
+}

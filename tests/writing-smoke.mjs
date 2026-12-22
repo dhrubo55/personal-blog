@@ -37,13 +37,19 @@ const index = JSON.parse(read('index.json'));
 
 test('discovery works independently of guides and retains Atlas labels', () => {
   const topics = page('/topics/');
-  for (const path of ['/search/', '/topics/', atlas]) assert.ok(links(writing).includes(path));
+  for (const path of ['/topics/', atlas, '/til/']) assert.ok(links(writing).includes(path));
+  assert.ok(!links(writing).includes('/search/'));
   for (const html of [read('404.html'), page('/tags/'), page('/categories/'), page('/search/')]) {
     for (const path of ['/blog/', '/topics/']) assert.ok(links(html).includes(path));
   }
   assert.ok(read('404.html').includes('href=/search/'));
-  assert.ok(!writing.includes('assets/js/search.') && !page(day(66)).includes('assets/js/search.'));
-  assert.ok(page('/search/').includes('assets/js/search.'));
+  for (const html of [writing, page('/search/')]) {
+    assert.equal(html.match(/<input\b[^>]*type=["']?search\b/g)?.length, 1);
+    assert.equal(html.match(/<script\b[^>]*assets\/js\/search\./g)?.length, 1);
+    assert.ok(html.includes('id=searchResults') && html.includes('role=status'));
+  }
+  assert.ok(writing.indexOf('id=searchInput') < writing.indexOf('class=guide-list'));
+  assert.ok(!writing.includes('../index.json') && !page(day(66)).includes('assets/js/search.'));
   assert.equal(index.length, new Set(index.map(x => x.permalink)).size);
   assert.ok(index.some(x => x.permalink === '/case-studies/'));
   assert.match(index.find(x => x.permalink === day(66)).content, /heap dump/i);

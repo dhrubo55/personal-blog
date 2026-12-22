@@ -1,4 +1,4 @@
-.writing-links, .search-line {
+.writing-links {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -10,8 +10,18 @@
   text-decoration: underline var(--accent);
   text-underline-offset: .25em;
 }
-.search-line input { flex: 1 1 12em; min-width: 0; }
-.search-line button { font: inherit; }
+.search-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 1.25em;
+}
+.search-line svg { position: absolute; left: 1em; color: var(--secondary); pointer-events: none; }
+.site-page .searchbox .search-line input { width: 100%; min-width: 0; padding-inline: 3rem 4.5rem; }
+.search-line input::-webkit-search-cancel-button { appearance: none; }
+.search-line button { position: absolute; right: .5em; padding: .6em; font: inherit; }
+#searchStatus:not(:empty) { margin-top: .75em; color: var(--secondary); }
+.searchResults:empty { margin: 0; }
 .guide-list, .continuation {
   padding-block: 1.25em;
   margin-block: 1.5em;
