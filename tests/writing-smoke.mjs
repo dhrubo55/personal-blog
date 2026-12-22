@@ -137,3 +137,19 @@ test('social cards, structured data and selectable citations agree', () => {
   assert.ok(paths.includes(note) && paths.includes(day(99)) && paths.includes(day(88)));
   assert.equal(new Set(paths.map(checkCard)).size, paths.length);
 });
+
+test('correction links encode only the article URL and keep the address readable', () => {
+  for (const path of [day(7), day(88), note]) {
+    const html = page(path);
+    const href = links(html).find(x => x.startsWith('mailto:') && x.includes('?subject='));
+    assert.match(href, /https%3a%2f%2f/i, path);
+    const mail = new URL(href);
+    assert.equal(mail.pathname, 'mohibulhassan100@gmail.com');
+    assert.deepEqual([...mail.searchParams], [['subject', 'Correction for ' + site + path]]);
+    assert.ok(html.includes('Suggest a correction') && html.includes('>' + mail.pathname + '<'));
+    assert.ok(html.includes('class=form') && html.includes('class=paginav'));
+  }
+  if (!existsSync(join(root, 'ai/index.html'))) {
+    assert.ok(!links(page('/about/')).includes('/ai/') && !links(page(day(88))).includes('/ai/'));
+  }
+});

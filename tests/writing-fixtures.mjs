@@ -125,3 +125,13 @@ test('explicit images win and a changed headline invalidates only its own card',
   });
   assert.deepEqual(changes.map(x => x.permalink), ['/posts/stale-summary-example/']);
 });
+
+test('article punctuation cannot introduce another mail recipient', t => {
+  const read = preview(t, {
+    'posts/punctuation.md': sample('').replace('Sample', '"Why? &bcc=other@example.invalid #1"')
+  });
+  const html = read('posts/punctuation/index.html');
+  const href = html.match(/mailto:[^"'\s>]+\?subject=[^"'\s>]+/)?.[0];
+  assert.ok(href && !href.includes('bcc'));
+  assert.equal(new URL(href).searchParams.get('subject'), 'Correction for https://mohibul.me/posts/punctuation/');
+});
