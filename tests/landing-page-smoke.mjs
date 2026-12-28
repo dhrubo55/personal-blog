@@ -46,7 +46,7 @@ test('each technology badge has a locally served SVG logo and a readable name', 
 });
 
 test('the chosen timeline, writing list, notebook links and contact cards survive the combination', () => {
-  for (const value of ['Cefalo', 'Brain Station 23', 'Welldev', 'Telemagic', '68 million record cleanup', '8 write triggers', '4 unused tables', 'Java Learning Atlas', 'Latent Abstractions']) {
+  for (const value of ['Cefalo', 'Brain Station 23', 'Welldev', 'Telemagic', '68 million record cleanup', '8 write triggers', '4 unused tables', 'Java Learning Atlas']) {
     assert.ok(plain.includes(value), `Missing selected content: ${value}`);
   }
   assert.equal((html.match(/class=["']?lp-post(?:["'\s>])/g) || []).length, 4);
@@ -77,13 +77,22 @@ test('paginated archives retain the skip link used by their shared footer script
   assert.match(main, /tabindex=["']?-1(?:["'\s>])/);
 });
 
-test('Latent Abstractions has a dedicated newsletter section between writing and contact', () => {
+test('the writing list leads to Chaos Surfer and its public signup page', () => {
   const start = section('newsletter');
   assert.ok(start > section('writing') && start < section('contact'), 'Newsletter must follow writing and precede contact');
+  const writing = html.slice(section('writing'), start);
+  const entry = writing.match(/<a\b[^>]*href=["']?#newsletter["']?[^>]*>.*?<\/a>/s)?.[0] || '';
+  assert.match(entry, /Chaos Surfer/);
   const newsletter = html.slice(start, section('contact'));
-  assert.match(newsletter, /Latent Abstractions/);
-  const link = newsletter.match(/<a\b[^>]*class=["']?lp-newsletter__link["']?[^>]*>/)?.[0] || '';
-  if (link) assert.match(link, /href=["']?https:\/\//, 'Newsletter link must use a confirmed HTTPS publication URL');
-  assert.ok(!plain.includes('Chaos;'), 'Homepage must use the current newsletter name');
-  assert.match(html, /class=["']?lp-place lp-place--mail["']? href=["']?#newsletter/);
+  assert.match(newsletter, /<h2\b[^>]*>Chaos Surfer<\/h2>/);
+  const link = newsletter.match(/<a\b[^>]*class=["']?lp-newsletter__link["']?[^>]*>.*?<\/a>/s)?.[0] || '';
+  assert.match(link, /href=["']?https:\/\/chaossurf\.substack\.com\/subscribe["'\s>]/);
+  assert.match(link, /Subscribe on Substack/);
+});
+
+test('About and the Java retrospective link to the Chaos Surfer publication', () => {
+  for (const path of ['about/index.html', 'posts/posts/java/100daysofjava/day100-capstone.md/index.html']) {
+    const page = readFileSync(join(output, path), 'utf8');
+    assert.match(page, /<a\b[^>]*href=["']?https:\/\/chaossurf\.substack\.com\/["']?[^>]*>Chaos Surfer<\/a>/, path);
+  }
 });

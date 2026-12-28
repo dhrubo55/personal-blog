@@ -94,7 +94,7 @@ I did learn a littl bit more Java from this challenge.I learned APIs I never had
 
 This is not mastery. If anything, it has made me more aware of how much I still do not understand. But it is a better kind of ignorance. It gives me better questions.
 
-That is also why [Chaos;Code;Clarity](https://chaoscodeclarity.substack.com/) my new newsletter where I will explore the chaotically beautiful world of Software Engineering and AI. This feels like a natural next step to me. Not because I am done with Java, and not because this challenge ended in some clean graduation. It feels natural because these posts was already moving there. The part I want to carry forward is the habit underneath it: `think, probe, measure, question the default story`, and `keep following the system until the behavior becomes a little less mysterious`.
+That is also why I started {{< newsletter >}}, my newsletter about software systems and AI. This feels like a natural next step to me. Not because I am done with Java, and not because this challenge ended in some clean graduation. It feels natural because these posts were already moving there. The part I want to carry forward is the habit underneath it: `think, probe, measure, question the default story`, and `keep following the system until the behavior becomes a little less mysterious`.
 
 I started this project to learn more Java. I am closing the numbered series with a better method: begin with a concrete question, inspect the system, measure what changes, and state what the evidence cannot prove.
 

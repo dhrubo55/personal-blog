@@ -6,12 +6,10 @@
         <h2 id="lp-newsletter-title">{{ .title }}</h2>
         <p>{{ .description }}</p>
       </div>
-      {{- with .url }}
-      <a class="lp-newsletter__link" href="{{ . }}" rel="noopener">
+      <a class="lp-newsletter__link" href="{{ .subscribe_url }}" rel="noopener">
         {{ partial "landing/doodle.html" "mail" }}
-        <span>{{ hugo.Data.newsletter.link_text }}</span>
+        <span>{{ .link_text }}</span>
       </a>
-      {{- end }}
     </div>
   </div>
 </section>

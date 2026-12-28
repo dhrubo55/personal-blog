@@ -561,14 +561,15 @@ body.combined-landing { background: var(--landing-bg); }
   align-items: center;
   justify-content: center;
   gap: 12px;
+  max-width: 100%;
   min-height: 48px;
-  padding: 12px 18px;
+  padding: 12px clamp(12px, 4vw, 18px);
   border: 1.5px solid var(--lp-blue);
   border-radius: 5px 9px 6px 8px;
   font-family: var(--lp-note);
-  font-size: 25px;
+  font-size: clamp(20px, 6.25vw, 25px);
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: center;
   color: var(--lp-blue);
 }
 .lp-newsletter__link .doodle { width: 26px; height: 26px; flex-shrink: 0; }

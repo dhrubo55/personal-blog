@@ -80,7 +80,7 @@
           <li>
             <a class="lp-place lp-place--{{ .icon }}" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>
               <span class="lp-place__icon">{{ partial "landing/doodle.html" .icon }}</span>
-              <span class="lp-place__title"><span class="lp-title-ink">{{ replace (htmlEscape .title) ";" ";<wbr>" | safeHTML }}</span></span>
+              <span class="lp-place__title"><span class="lp-title-ink">{{ if eq .url "#newsletter" }}{{ hugo.Data.newsletter.title }}{{ else }}{{ .title }}{{ end }}</span></span>
               <span class="lp-place__sub">{{ .text }}</span>
             </a>
           </li>

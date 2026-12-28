@@ -113,7 +113,7 @@ writing:
   links:
     - { title: "Java Learning Atlas", text: "100 Java posts, by topic", url: "/java/100daysofjava/graph/", icon: "map" }
     - { title: "Case studies", text: "the work, with evidence", url: "/case-studies/", icon: "folder" }
-    - { title: "Latent Abstractions", text: "my newsletter", url: "#newsletter", icon: "mail" }
+    - { text: "my newsletter", url: "#newsletter", icon: "mail" }
     - { title: "Resume", text: "one page, as a PDF", url: "/resume.pdf", icon: "file" }
 
 contact:

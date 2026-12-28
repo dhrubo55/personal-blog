@@ -28,6 +28,8 @@ Read the [case studies](/case-studies/) for scope, evidence, and limitations.
 
 I write investigations that start with a concrete question, show the evidence, and state what the evidence cannot prove. Browse the [technical writing](/blog/) or use the [Java Learning Atlas](/java/100daysofjava/graph/) to follow the 100DaysOfJava series by topic.
 
+I also write {{< newsletter >}}, my newsletter about software systems and AI in production.
+
 ## Work and contact
 
 I welcome conversations about senior engineering roles, backend and AI architecture, reliability work, and focused consulting engagements.
@@ -37,5 +39,3 @@ I welcome conversations about senior engineering roles, backend and AI architect
 - [Email me](mailto:mohibulhassan100@gmail.com)
 - [LinkedIn](https://www.linkedin.com/in/mohibulhassan/)
 - [GitHub](https://github.com/dhrubo55)
-
-I also publish [Chaos;Code;Clarity](https://chaoscodeclarity.substack.com/), a newsletter about software engineering and AI.
